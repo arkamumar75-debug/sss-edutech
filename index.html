@@ -1,0 +1,2259 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSS EduTech - Katalog MPI & Gim Edukasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#0d9488',
+                            600: '#045D56',
+                            700: '#034742',
+                            900: '#02332f',
+                        },
+                        gold: {
+                            400: '#fde047',
+                            500: '#FFD000',
+                            600: '#eab308',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sembunyikan scrollbar bawaan agar terasa seperti Native Mobile App */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-800 antialiased selection:bg-brand-600 selection:text-gold-500 h-[100dvh] w-screen overflow-hidden flex items-center justify-center sm:p-3">
+
+    <!-- ==================== APP SHELL (1 LAYAR PENUH TANPA SCROLL HALAMAN) ==================== -->
+    <div class="w-full h-full max-w-5xl bg-slate-50 sm:rounded-3xl sm:border sm:border-slate-700/60 sm:shadow-2xl flex flex-col overflow-hidden relative">
+
+        <!-- ==================== TOP APP BAR ==================== -->
+        <nav class="shrink-0 z-30 bg-white border-b border-slate-200/80 px-4 sm:px-6 h-14 sm:h-16 flex justify-between items-center">
+            <!-- Logo SSS EduTech -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('beranda')">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#045D56] p-1 flex items-center justify-center shadow-sm border border-gold-500/40 shrink-0">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="18,26 86,8 90,18 22,26" fill="none" stroke="#FFD000" stroke-width="4" stroke-linejoin="round"/>
+                        <polygon points="18,26 94,16 97,26 20,26" fill="none" stroke="#FFD000" stroke-width="4" stroke-linejoin="round"/>
+                        <rect x="18" y="26" width="84" height="84" fill="#045D56" stroke="#FFD000" stroke-width="5"/>
+                        <rect x="30" y="34" width="27" height="27" fill="#0284c7"/>
+                        <circle cx="43.5" cy="47.5" r="10.5" fill="#ffffff"/>
+                        <polygon points="43.5,40 36,43.5 43.5,47 51,43.5" fill="#0284c7"/>
+                        <path d="M38,51.5 Q43.5,53.5 49,51.5" stroke="#0284c7" stroke-width="2" fill="none"/>
+                        <rect x="63" y="34" width="27" height="27" fill="#ef4444"/>
+                        <rect x="68" y="40" width="17" height="11" rx="1" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+                        <polygon points="66,51 87,51 89,54 64,54" fill="#e2e8f0"/>
+                        <rect x="30" y="65" width="27" height="27" fill="#0ea5e9"/>
+                        <rect x="33" y="69" width="21" height="14" rx="2" fill="none" stroke="#0f172a" stroke-width="2"/>
+                        <circle cx="43.5" cy="76" r="3" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+                        <path d="M43.5,76 L43.5,87 M40,83 L47,83" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="63" y="65" width="27" height="27" fill="#67e8f9"/>
+                        <rect x="66" y="70" width="14" height="10" fill="#FFD000"/>
+                        <path d="M71,80 L75,80 L77,84 L69,84 Z" fill="#FFD000"/>
+                        <rect x="82" y="69" width="5" height="15" fill="#FFD000"/>
+                        <text x="60" y="103" text-anchor="middle" fill="#FFD000" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11.5">SSS EduTech</text>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-[#045D56]">SSS <span class="text-amber-500">EduTech</span></span>
+                    <span class="block text-[10px] font-semibold text-teal-700/80 -mt-1">MPI & Gim Edukasi</span>
+                </div>
+            </div>
+
+            <!-- Top Action Buttons -->
+            <div class="flex items-center gap-2">
+                <button onclick="openAdminGate()" class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold text-slate-600 hover:text-brand-600 bg-slate-100 hover:bg-brand-50 rounded-xl transition-colors" title="Kelola Toko (PIN Admin)">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Admin</span>
+                </button>
+
+                <button onclick="toggleCart()" class="relative flex items-center gap-1.5 px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl shadow-xs transition-all">
+                    <i data-lucide="shopping-bag" class="w-4 h-4 text-gold-500"></i>
+                    <span class="hidden sm:inline text-xs">Keranjang</span>
+                    <span id="cart-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-extrabold text-[#02332f] bg-gold-500 rounded-full">0</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ==================== VIEWPORT UTAMA (1 LAYAR FIT) ==================== -->
+        <div class="flex-1 overflow-hidden relative flex flex-col">
+
+            <!-- TAB 1: BERANDA (RINGKAS & FIT 1 LAYAR) -->
+            <section id="tab-beranda" class="tab-view h-full flex flex-col justify-between p-4 sm:p-6 overflow-hidden bg-gradient-to-b from-white to-slate-50">
+                <div class="my-auto max-w-2xl mx-auto text-center space-y-3 sm:space-y-4">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-[11px] font-bold">
+                        <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+                        Kurikulum Merdeka • Lisensi 1–3 Perangkat Digital
+                    </div>
+
+                    <h1 class="font-display text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                        Media Pembelajaran & <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#045D56] via-teal-600 to-amber-500">Gim Edukasi</span> Siap Pakai
+                    </h1>
+
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-xl mx-auto">
+                        Solusi interaktif untuk guru dan sekolah (HTML5, APK Android & PC). Dilengkapi evaluasi otomatis, watermark resmi, serta pembayaran instan via DANA.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                        <button onclick="switchTab('katalog')" class="px-5 py-2.5 sm:py-3 bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-brand-600/20 flex items-center gap-2 transition-all">
+                            <i data-lucide="layout-grid" class="w-4 h-4 text-gold-500"></i>
+                            Buka Katalog Produk
+                        </button>
+                        <button onclick="openDemoModal(products[0])" class="px-4 py-2.5 sm:py-3 bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 text-xs sm:text-sm font-bold rounded-xl flex items-center gap-2 transition-all">
+                            <i data-lucide="play-circle" class="w-4 h-4 text-amber-500"></i>
+                            Coba Demo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 Highlight Fitur Ringkas di Bawah Beranda -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 pt-2 shrink-0">
+                    <div class="p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-200/80 flex items-center gap-2.5 shadow-2xs">
+                        <div class="p-2 bg-emerald-100 text-emerald-700 rounded-xl shrink-0"><i data-lucide="smartphone" class="w-4 h-4"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-slate-800 truncate">1–3 Perangkat</p>
+                            <p class="text-[10px] text-slate-500 truncate">HP, Tab & Laptop</p>
+                        </div>
+                    </div>
+                    <div class="p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-200/80 flex items-center gap-2.5 shadow-2xs">
+                        <div class="p-2 bg-sky-100 text-sky-700 rounded-xl shrink-0"><i data-lucide="wallet" class="w-4 h-4"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-slate-800 truncate">Bayar DANA</p>
+                            <p class="text-[10px] text-slate-500 truncate">Kode Unik Instan</p>
+                        </div>
+                    </div>
+                    <div class="p-2.5 sm:p-3 rounded-2xl bg-white border border-slate-200/80 flex items-center gap-2.5 shadow-2xs">
+                        <div class="p-2 bg-amber-100 text-amber-700 rounded-xl shrink-0"><i data-lucide="shield-check" class="w-4 h-4"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-slate-800 truncate">Anti-Bajak</p>
+                            <p class="text-[10px] text-slate-500 truncate">Watermark & Token</p>
+                        </div>
+                    </div>
+                    <div onclick="switchTab('kustom')" class="cursor-pointer p-2.5 sm:p-3 rounded-2xl bg-[#045D56] text-white flex items-center gap-2.5 shadow-2xs hover:bg-[#034742] transition-colors">
+                        <div class="p-2 bg-gold-500 text-[#02332f] rounded-xl shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-gold-400 truncate">Jasa & Mitra</p>
+                            <p class="text-[10px] text-teal-100 truncate">Kustom & Kontributor</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: KATALOG PRODUK (1 LAYAR DENGAN INTERNAL GRID) -->
+            <section id="tab-katalog" class="tab-view hidden h-full flex flex-col p-3 sm:p-5 overflow-hidden">
+                <div class="shrink-0 space-y-2 pb-3 border-b border-slate-200/70">
+                    <div class="flex items-center gap-2">
+                        <div class="relative flex-1">
+                            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="search-input" oninput="renderProducts()" placeholder="Cari judul MPI atau Gim Edukasi..." class="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+                        <select id="level-filter" onchange="renderProducts()" class="px-2.5 py-1.5 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="Semua">Semua Jenjang</option>
+                            <option value="PAUD / TK">PAUD / TK</option>
+                            <option value="SD / MI">SD / MI</option>
+                            <option value="SMP / MTs">SMP / MTs</option>
+                            <option value="SMA / SMK">SMA / SMK</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="category-filters">
+                        <button onclick="setFilter('Semua')" class="filter-btn active shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white">Semua</button>
+                        <button onclick="setFilter('MPI')" class="filter-btn shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200">MPI</button>
+                        <button onclick="setFilter('Gim Edukasi')" class="filter-btn shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200">Gim Edukasi</button>
+                        <button onclick="setFilter('Bundle')" class="filter-btn shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200">Paket Hemat</button>
+                    </div>
+                </div>
+
+                <div class="flex-1 overflow-y-auto no-scrollbar pt-3">
+                    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"></div>
+
+                    <div id="empty-state" class="hidden text-center py-10 bg-white rounded-2xl border border-slate-200">
+                        <p class="text-sm font-bold text-slate-800 mb-1">Produk tidak ditemukan</p>
+                        <p class="text-xs text-slate-500 mb-3">Coba ubah kata kunci pencarian atau filter jenjang pendidikan.</p>
+                        <button onclick="resetAllFilters()" class="px-4 py-1.5 bg-brand-600 text-white text-xs font-bold rounded-xl">Reset Filter</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: RIWAYAT PESANAN & INVOICE -->
+            <section id="tab-pesanan" class="tab-view hidden h-full flex flex-col p-3 sm:p-5 overflow-hidden">
+                <div class="shrink-0 flex items-center justify-between pb-3 border-b border-slate-200/70">
+                    <div>
+                        <h2 class="font-display font-bold text-base text-slate-900">Riwayat Pesanan & Invoice</h2>
+                        <p class="text-[11px] text-slate-500">Cek detail pembayaran DANA atau kirim ulang konfirmasi ke WhatsApp</p>
+                    </div>
+                    <span id="order-history-badge" class="px-2.5 py-1 bg-brand-50 text-brand-700 border border-brand-200 rounded-xl text-xs font-bold">0 Pesanan</span>
+                </div>
+                <div id="order-history-list" class="flex-1 overflow-y-auto no-scrollbar pt-3 space-y-2.5"></div>
+            </section>
+
+            <!-- TAB 4: GERBANG AKTIVASI LISENSI (1-3 PERANGKAT) -->
+            <section id="tab-aktivasi" class="tab-view hidden h-full flex flex-col p-3 sm:p-5 overflow-hidden">
+                <div class="shrink-0 pb-3 border-b border-slate-200/70">
+                    <h2 class="font-display font-bold text-base text-slate-900">Aktivasi Lisensi & Unduh Produk</h2>
+                    <p class="text-[11px] text-slate-500">Masukkan Email dan Kode Token dari Admin untuk membuka akses & sertifikat lisensi (Maks. 3 Perangkat)</p>
+                </div>
+
+                <div class="flex-1 overflow-y-auto no-scrollbar pt-3">
+                    <div class="max-w-lg mx-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3.5 shadow-2xs">
+                        <div class="p-3 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-medium">ID Perangkat Media Ini:</span>
+                            <span id="current-device-id" class="font-mono font-bold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-lg border border-brand-200">DEV-XXXX</span>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Email Pembeli Terdaftar *</label>
+                            <input type="email" id="act-email" placeholder="Contoh: demo@sssedutech.id" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kode Token Lisensi *</label>
+                            <input type="text" id="act-token" placeholder="Contoh: SSS-DEMO-3DEV-2026" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-xs font-mono uppercase focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <p class="text-[10px] text-slate-400 mt-1">Kode uji coba gratis: <strong class="text-slate-600">demo@sssedutech.id</strong> / <strong class="text-slate-600">SSS-DEMO-3DEV-2026</strong></p>
+                        </div>
+
+                        <button type="button" onclick="verifyDeviceActivation()" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md flex items-center justify-center gap-2">
+                            <i data-lucide="key-round" class="w-4 h-4 text-gold-400"></i>
+                            Verifikasi & Aktifkan Perangkat Ini
+                        </button>
+
+                        <div id="activation-result" class="hidden"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: PORTAL MITRA KONTRIBUTOR & JASA KUSTOM (FIT 1 LAYAR) -->
+            <section id="tab-kustom" class="tab-view hidden h-full flex flex-col p-3 sm:p-5 overflow-hidden">
+                <div class="shrink-0 flex items-center justify-between pb-3 border-b border-slate-200/70">
+                    <div>
+                        <h2 class="font-display font-bold text-base text-slate-900">Portal Mitra Kontributor & Jasa Kustom</h2>
+                        <p class="text-[11px] text-slate-500">Titip jual MPI/Gim Anda dengan sistem bagi hasil otomatis (<span id="public-commission-rate">80% Kreator : 20% SSS EduTech</span>)</p>
+                    </div>
+                    <button onclick="requestCustomOrder()" class="px-3 py-1.5 bg-[#045D56] hover:bg-[#034742] text-gold-400 text-xs font-bold rounded-xl flex items-center gap-1.5 shrink-0">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Jasa Kustom</span>
+                    </button>
+                </div>
+
+                <div class="flex-1 overflow-y-auto no-scrollbar pt-3">
+                    <form onsubmit="submitContributorProduct(event)" class="max-w-xl mx-auto bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 space-y-3 shadow-2xs">
+                        <div class="p-3 bg-brand-50/80 border border-brand-200 rounded-xl flex items-center justify-between text-xs">
+                            <span class="font-semibold text-brand-900">Skema Bagi Hasil Otomatis:</span>
+                            <span id="creator-share-badge" class="px-2.5 py-0.5 bg-brand-600 text-white font-bold rounded-lg">Kreator 80% • Toko 20%</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Nama Kreator / Kontributor *</label>
+                                <input type="text" id="contrib-name" required placeholder="Contoh: Andi Wijaya, S.Pd." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">No. WhatsApp / Akun DANA Pencairan *</label>
+                                <input type="text" id="contrib-contact" required placeholder="0812xxxxxxxx" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Judul MPI / Gim Edukasi *</label>
+                                <input type="text" id="contrib-title" required placeholder="Contoh: MPI Ekosistem Laut" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Kategori & Jenjang *</label>
+                                <div class="flex gap-1.5">
+                                    <select id="contrib-category" class="w-1/2 px-2 py-2 border border-slate-300 rounded-xl text-xs bg-white">
+                                        <option value="MPI">MPI</option>
+                                        <option value="Gim Edukasi">Gim Edukasi</option>
+                                    </select>
+                                    <select id="contrib-level" class="w-1/2 px-2 py-2 border border-slate-300 rounded-xl text-xs bg-white">
+                                        <option value="PAUD / TK">PAUD / TK</option>
+                                        <option value="SD / MI" selected>SD / MI</option>
+                                        <option value="SMP / MTs">SMP / MTs</option>
+                                        <option value="SMA / SMK">SMA / SMK</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Harga Jual yang Diajukan (Rp) *</label>
+                                <input type="number" id="contrib-price" oninput="updateContributorSplitPreview()" required min="10000" step="5000" value="75000" class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Tautan Preview / File Google Drive *</label>
+                                <input type="url" id="contrib-link" required placeholder="https://drive.google.com/..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Deskripsi Singkat & Keunggulan Media *</label>
+                            <textarea id="contrib-desc" required rows="2" placeholder="Jelaskan materi, target kelas, dan fitur interaktif..." class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs"></textarea>
+                        </div>
+
+                        <!-- Simulasi Pembagian Komisi Otomatis -->
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl grid grid-cols-2 gap-2 text-center">
+                            <div>
+                                <span class="text-[10px] text-slate-500 block">Pendapatan Bersih Anda / Terjual</span>
+                                <span id="contrib-net-preview" class="font-display font-extrabold text-sm text-emerald-600">Rp 60.000</span>
+                            </div>
+                            <div class="border-l border-slate-200">
+                                <span class="text-[10px] text-slate-500 block">Komisi Platform SSS EduTech</span>
+                                <span id="contrib-fee-preview" class="font-display font-extrabold text-sm text-brand-700">Rp 15.000</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-md flex items-center justify-center gap-2">
+                            <i data-lucide="upload-cloud" class="w-4 h-4 text-gold-400"></i>
+                            Ajukan Produk ke Katalog SSS EduTech
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
+        <nav class="shrink-0 bg-white border-t border-slate-200 px-1.5 py-1.5 sm:py-2 grid grid-cols-5 gap-1 z-30">
+            <button onclick="switchTab('beranda')" id="nav-beranda" class="bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-brand-600 bg-brand-50/80 font-bold transition-all">
+                <i data-lucide="home" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[10px] sm:text-xs mt-0.5">Beranda</span>
+            </button>
+            <button onclick="switchTab('katalog')" id="nav-katalog" class="bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:text-brand-600 font-medium transition-all">
+                <i data-lucide="layout-grid" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[10px] sm:text-xs mt-0.5">Katalog</span>
+            </button>
+            <button onclick="switchTab('pesanan')" id="nav-pesanan" class="bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:text-brand-600 font-medium transition-all">
+                <i data-lucide="receipt" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[10px] sm:text-xs mt-0.5">Pesanan</span>
+            </button>
+            <button onclick="switchTab('aktivasi')" id="nav-aktivasi" class="bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:text-brand-600 font-medium transition-all">
+                <i data-lucide="key-round" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[10px] sm:text-xs mt-0.5">Aktivasi</span>
+            </button>
+            <button onclick="switchTab('kustom')" id="nav-kustom" class="bottom-nav-btn flex flex-col items-center justify-center py-1 rounded-xl text-slate-500 hover:text-brand-600 font-medium transition-all">
+                <i data-lucide="users" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                <span class="text-[10px] sm:text-xs mt-0.5">Mitra</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <!-- ==================== MODAL: INTERACTIVE DEMO PREVIEW ==================== -->
+    <div id="demo-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 select-none" oncontextmenu="return false;">
+            <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-md text-xs font-bold">LIVE DEMO</span>
+                    <h3 id="demo-title" class="font-bold text-sm sm:text-base truncate max-w-[220px] sm:max-w-md">Preview Produk</h3>
+                </div>
+                <button onclick="closeDemoModal()" class="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-white/10">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 bg-slate-50 relative overflow-hidden">
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.06] -rotate-12 select-none">
+                    <span class="font-display font-black text-4xl sm:text-5xl text-slate-900 tracking-widest">SSS EDUTECH PREVIEW</span>
+                </div>
+                <div id="demo-stage" class="relative z-10 bg-white rounded-xl border-2 border-dashed border-brand-200 p-6 min-h-[260px] flex flex-col justify-between"></div>
+            </div>
+
+            <div class="px-6 py-4 bg-white border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="text-center sm:text-left">
+                    <p class="text-xs text-slate-500">Harga Lisensi Penuh (1–3 Perangkat):</p>
+                    <p id="demo-price" class="font-display font-extrabold text-lg text-brand-600">Rp 0</p>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <button onclick="closeDemoModal()" class="flex-1 sm:flex-none px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Tutup</button>
+                    <button id="demo-add-btn" class="flex-1 sm:flex-none px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold rounded-xl flex items-center justify-center gap-2 shadow-md">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        Beli Produk Ini
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: PRODUCT DETAIL ==================== -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div id="detail-content"></div>
+        </div>
+    </div>
+
+    <!-- ==================== SLIDE-OVER: SHOPPING CART & CHECKOUT ==================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-slate-900/60 backdrop-blur-xs" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-600"></i>
+                    <h2 class="font-display font-bold text-lg text-slate-900">Keranjang Belanja</h2>
+                </div>
+                <button onclick="toggleCart()" class="p-2 text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-200/60">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+            <div id="cart-footer" class="p-6 border-t border-slate-200 bg-slate-50 space-y-3.5 max-h-[68vh] overflow-y-auto">
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Pembeli / Instansi (Untuk Watermark Lisensi) *</label>
+                        <input type="text" id="buyer-name" placeholder="Contoh: Budi Santoso, S.Pd. / SDN 1 Makassar" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Email Pengiriman File (Akses Terbatas) *</label>
+                        <input type="email" id="buyer-email" placeholder="nama@email.com (wajib Gmail aktif)" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Pilih Paket Lisensi Perangkat</label>
+                        <select id="license-type" onchange="updateCartUI()" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="personal">Lisensi Personal (1–3 Perangkat Media Digital) - 1x Harga</option>
+                            <option value="school">Lisensi Sekolah / Lab Komputer (1 Sekolah) - 1.5x Harga</option>
+                            <option value="source">Paket + Source Code Editable - 2x Harga</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Metode Pembayaran</label>
+                        <select id="payment-method" onchange="updateCheckoutButton()" class="w-full px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="dana">E-Wallet DANA (Instan + Kode Unik Verifikasi)</option>
+                            <option value="whatsapp">Tanya Admin via WhatsApp (Transfer Bank / QRIS)</option>
+                        </select>
+                    </div>
+
+                    <!-- Kode Promo / Voucher Diskon -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kode Promo / Voucher (Opsional)</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="promo-code-input" placeholder="Contoh: GURUPENGGERAK" class="flex-1 px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono uppercase focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <button type="button" onclick="applyPromoCode()" class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shrink-0">Pakai</button>
+                        </div>
+                        <p id="promo-feedback" class="hidden text-[11px] font-semibold mt-1"></p>
+                    </div>
+
+                    <!-- Persetujuan Ketentuan Lisensi & Anti-Pembajakan -->
+                    <label class="flex items-start gap-2.5 p-3 bg-amber-50/90 border border-amber-200/90 rounded-xl cursor-pointer select-none">
+                        <input type="checkbox" id="license-agreement" class="mt-0.5 w-4 h-4 rounded border-amber-400 text-brand-600 focus:ring-brand-500 shrink-0">
+                        <span class="text-[11px] text-amber-950 leading-snug">
+                            Saya setuju bahwa lisensi ini berlaku maksimal untuk <strong>1–3 perangkat media digital pribadi</strong> (ber-watermark) dan <strong>dilarang keras membagikan ulang maupun menjual kembali</strong> tanpa izin tertulis <strong>SSS EduTech</strong>.
+                        </span>
+                    </label>
+                </div>
+
+                <div class="pt-2 border-t border-slate-200 space-y-1">
+                    <div id="discount-row" class="hidden flex items-center justify-between text-xs text-emerald-700 font-semibold">
+                        <span>Potongan Voucher (<span id="applied-promo-label"></span>)</span>
+                        <span id="cart-discount">-Rp 0</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-medium text-slate-600">Total Pembayaran</span>
+                        <span id="cart-total" class="font-display font-extrabold text-xl text-brand-600">Rp 0</span>
+                    </div>
+                </div>
+
+                <button id="checkout-btn" onclick="processCheckout()" class="w-full py-3.5 bg-sky-500 hover:bg-sky-600 text-white font-bold rounded-xl shadow-lg shadow-sky-500/20 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="wallet" class="w-4 h-4"></i>
+                    <span>Bayar dengan DANA</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: SERTIFIKAT KEPEMILIKAN LISENSI RESMI ==================== -->
+    <div id="certificate-modal" class="fixed inset-0 z-50 hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+                <span class="text-xs font-bold flex items-center gap-2">
+                    <i data-lucide="award" class="w-4 h-4 text-gold-500"></i>
+                    Sertifikat Lisensi Resmi SSS EduTech
+                </span>
+                <button onclick="closeCertificateModal()" class="p-1 text-slate-400 hover:text-white rounded-lg">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="certificate-printable" class="p-6 sm:p-8 bg-gradient-to-br from-[#02332f] via-[#045D56] to-[#034742] text-white relative overflow-hidden">
+                <div class="border-2 border-gold-500/70 rounded-2xl p-5 sm:p-6 text-center space-y-3 relative z-10 bg-[#02332f]/50 backdrop-blur-xs">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-500/20 border border-gold-500/40 text-gold-400 text-[10px] font-extrabold tracking-widest uppercase">
+                        SSS EduTech • Official License Certificate
+                    </div>
+                    <h3 class="font-display text-xl sm:text-2xl font-extrabold text-gold-400">SERTIFIKAT KEPEMILIKAN LISENSI</h3>
+                    <p class="text-xs text-teal-100">Diberikan secara resmi kepada pemegang hak guna media pembelajaran:</p>
+                    <p id="cert-buyer-name" class="font-display text-lg sm:text-xl font-extrabold text-white border-b border-gold-500/40 pb-2 max-w-md mx-auto">Nama Pembeli</p>
+                    <div class="grid grid-cols-2 gap-2 text-left bg-black/20 p-3 rounded-xl text-[11px] border border-white/10">
+                        <div>
+                            <span class="text-teal-200/70 block">Kode Token Lisensi:</span>
+                            <span id="cert-token" class="font-mono font-bold text-gold-400">SSS-XXXX</span>
+                        </div>
+                        <div>
+                            <span class="text-teal-200/70 block">Kuota Perangkat Media:</span>
+                            <span id="cert-limit" class="font-bold text-white">Maks. 3 Perangkat</span>
+                        </div>
+                        <div>
+                            <span class="text-teal-200/70 block">Email Terdaftar:</span>
+                            <span id="cert-email" class="font-medium text-white truncate block">email@domain.com</span>
+                        </div>
+                        <div>
+                            <span class="text-teal-200/70 block">Tanggal Terbit:</span>
+                            <span id="cert-date" class="font-medium text-white">04 Des 2026</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-teal-200/80 leading-relaxed pt-1">
+                        Sertifikat ini merupakan bukti sah penggunaan produk MPI & Gim Edukasi SSS EduTech untuk keperluan pembelajaran & akreditasi sekolah. Dilarang memperbanyak atau menjual kembali tanpa izin.
+                    </p>
+                </div>
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+                <button onclick="closeCertificateModal()" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-200 rounded-xl">Tutup</button>
+                <button onclick="printCertificate()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl flex items-center gap-1.5 shadow-sm">
+                    <i data-lucide="printer" class="w-4 h-4"></i>
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: PEMBAYARAN DANA ==================== -->
+    <div id="dana-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="px-6 py-4 bg-gradient-to-r from-sky-500 to-blue-600 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-white text-sky-600 font-display font-black text-sm flex items-center justify-center shadow-xs">
+                        DANA
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-base leading-tight">Pembayaran via DANA</h3>
+                        <p id="dana-invoice-badge" class="text-[11px] text-sky-100 font-mono">INV-20261204-000</p>
+                    </div>
+                </div>
+                <button onclick="closeDanaModal()" class="p-1.5 text-white/80 hover:text-white rounded-lg hover:bg-white/10">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-4">
+                <div class="text-center p-4 bg-sky-50/80 border border-sky-100 rounded-2xl">
+                    <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Transfer (Termasuk Kode Unik)</span>
+                    <div class="flex items-center justify-center gap-2 mt-1">
+                        <p id="dana-total-display" class="font-display font-extrabold text-2xl sm:text-3xl text-sky-600">Rp 0</p>
+                        <button onclick="copyDanaNominal()" class="p-1.5 bg-white hover:bg-sky-100 text-sky-600 border border-sky-200 rounded-lg transition-colors" title="Salin Nominal Persis">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <p id="dana-unique-note" class="text-[11px] text-sky-800 mt-1 font-medium">Sudah termasuk 3 digit kode unik verifikasi otomatis</p>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Transfer ke Akun DANA Tujuan:</label>
+                    <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs text-slate-500">Nomor HP / Akun DANA</p>
+                            <p id="dana-number-display" class="font-display font-extrabold text-lg text-slate-900 tracking-wide">0812-3456-7890</p>
+                            <p class="text-xs font-semibold text-sky-600 mt-0.5">a.n. <span id="dana-name-display">Admin SSS EduTech</span></p>
+                        </div>
+                        <button onclick="copyDanaNumber()" class="px-3.5 py-2 bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5 shrink-0 transition-colors">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            Salin Nomor
+                        </button>
+                    </div>
+                </div>
+
+                <div id="dana-qr-container" class="hidden text-center p-3 bg-white border border-slate-200 rounded-xl">
+                    <p class="text-xs font-semibold text-slate-600 mb-2">Atau Scan Kode QR DANA:</p>
+                    <img id="dana-qr-img" src="" alt="QR DANA" class="w-40 h-40 object-contain mx-auto rounded-lg border border-slate-100">
+                </div>
+
+                <div class="bg-amber-50/80 border border-amber-200/80 rounded-xl p-3.5 text-xs text-amber-900 space-y-1">
+                    <p class="font-bold flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                        Petunjuk Konfirmasi:
+                    </p>
+                    <p class="leading-relaxed">1. Transfer <strong>sesuai nominal hingga 3 digit terakhir</strong> agar verifikasi cepat.<br>2. Klik tombol <strong>Konfirmasi & Kirim Bukti</strong> di bawah untuk penerbitan kode aktivasi (1–3 perangkat).</p>
+                </div>
+
+                <div class="flex flex-col gap-2 pt-1">
+                    <button onclick="confirmDanaPaymentWA()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        Saya Sudah Transfer (Konfirmasi WA)
+                    </button>
+                    <button onclick="closeDanaModal()" class="w-full py-2 text-xs font-semibold text-slate-500 hover:text-slate-700">
+                        Kembali ke Keranjang
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: GERBANG PIN ADMIN ==================== -->
+    <div id="admin-pin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-200 p-6 text-center space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center mx-auto border border-brand-200">
+                <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h3 class="font-display font-bold text-lg text-slate-900">Akses Terkunci (Admin)</h3>
+                <p class="text-xs text-slate-500 mt-1">Masukkan PIN Admin untuk mengelola akun DANA, produk, dan penerbitan lisensi.</p>
+            </div>
+            <div>
+                <input type="password" id="admin-pin-input" maxlength="6" placeholder="••••••" onkeydown="if(event.key==='Enter') checkAdminPin()" class="w-full text-center tracking-[0.5em] font-mono text-xl font-bold px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <p class="text-[11px] text-slate-400 mt-1.5">PIN Default Bawaan: <strong class="text-slate-600">123456</strong> (Dapat diubah di dalam panel)</p>
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button onclick="closeAdminPinModal()" class="flex-1 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl">Batal</button>
+                <button onclick="checkAdminPin()" class="flex-1 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm">Buka Panel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: ADMIN / KELOLA TOKO ==================== -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-200">
+            <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-slate-900">Panel Pengelola Toko (Terproteksi PIN)</h3>
+                    <p class="text-xs text-slate-500">Atur DANA, PIN Admin, generator lisensi 1–3 perangkat, log pembeli & katalog</p>
+                </div>
+                <button onclick="closeAdminModal()" class="p-2 text-slate-400 hover:text-slate-700 rounded-xl hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <!-- Pengaturan Akun DANA, WhatsApp & PIN Keamanan Admin -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="space-y-4">
+                        <div class="p-4 bg-brand-50/70 border border-brand-100 rounded-xl space-y-2.5">
+                            <label class="block text-xs font-bold text-brand-900 uppercase tracking-wider">1. WhatsApp Konfirmasi Order</label>
+                            <input type="text" id="seller-wa-input" placeholder="6281234567890" class="w-full px-3.5 py-2 bg-white border border-brand-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <button onclick="saveSellerWA()" class="w-full py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl">Simpan Nomor WA</button>
+                        </div>
+
+                        <div class="p-4 bg-slate-100 border border-slate-200 rounded-xl space-y-2.5">
+                            <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider">Keamanan PIN Admin</label>
+                            <div class="flex gap-2">
+                                <input type="text" id="new-admin-pin" maxlength="6" placeholder="PIN Baru (4-6 digit)" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-mono">
+                                <button onclick="saveAdminPin()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold rounded-xl shrink-0">Ubah PIN</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 bg-sky-50/80 border border-sky-200/80 rounded-xl space-y-2.5">
+                        <label class="block text-xs font-bold text-sky-900 uppercase tracking-wider">2. Akun DANA Penerima</label>
+                        <input type="text" id="seller-dana-number" placeholder="Nomor HP DANA (0812...)" class="w-full px-3.5 py-2 bg-white border border-sky-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <input type="text" id="seller-dana-name" placeholder="Nama Pemilik Akun DANA" class="w-full px-3.5 py-2 bg-white border border-sky-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <input type="url" id="seller-dana-qr" placeholder="URL Gambar QR DANA (Opsional)" class="w-full px-3.5 py-2 bg-white border border-sky-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <button onclick="saveDanaAccount()" class="w-full py-2 bg-sky-500 hover:bg-sky-600 text-white text-xs font-bold rounded-xl">Simpan Akun DANA</button>
+                    </div>
+                </div>
+
+                <!-- Generator Kode Aktivasi 1-3 Perangkat Media Digital + Auto Log -->
+                <div class="p-4 bg-amber-50/80 border border-amber-200 rounded-xl space-y-3">
+                    <div class="flex items-center justify-between">
+                        <label class="block text-xs font-bold text-amber-900 uppercase tracking-wider">3. Terbitkan Lisensi (1–3 Perangkat) & Catat Log</label>
+                        <span class="px-2 py-0.5 bg-amber-200/70 text-amber-900 text-[10px] font-bold rounded">Auto-Log Pembeli</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="text" id="gen-buyer-name" placeholder="Nama Guru / Sekolah *" class="px-3 py-2 bg-white border border-amber-200 rounded-xl text-xs">
+                        <input type="email" id="gen-buyer-email" placeholder="Email Pembeli *" class="px-3 py-2 bg-white border border-amber-200 rounded-xl text-xs">
+                        <select id="gen-device-limit" class="px-3 py-2 bg-white border border-amber-200 rounded-xl text-xs font-semibold">
+                            <option value="1">Maks. 1 Perangkat</option>
+                            <option value="2">Maks. 2 Perangkat</option>
+                            <option value="3" selected>Maks. 3 Perangkat</option>
+                        </select>
+                    </div>
+                    <input type="url" id="gen-download-link" placeholder="Tautan Unduhan Google Drive / Web Produk (Opsional)" class="w-full px-3 py-2 bg-white border border-amber-200 rounded-xl text-xs">
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="generateDeviceToken()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-[#02332f] text-xs font-extrabold rounded-xl shrink-0">Terbitkan Kode</button>
+                        <input type="text" id="gen-token-output" readonly placeholder="Klik 'Terbitkan Kode'..." class="w-full px-3 py-2 bg-white border border-amber-200 rounded-xl text-xs font-mono font-bold text-slate-800">
+                        <button type="button" onclick="copyGeneratedToken()" class="p-2 bg-white hover:bg-amber-100 border border-amber-200 rounded-xl text-amber-800 shrink-0" title="Salin Token">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Riwayat Penerbitan Lisensi (License Log) -->
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h4 class="font-bold text-xs text-slate-800 uppercase tracking-wider">4. Riwayat Penerbitan Lisensi (<span id="license-log-count">0</span>)</h4>
+                        <span class="text-[11px] text-slate-500">Pelacakan Watermark & Perangkat</span>
+                    </div>
+                    <div id="license-log-list" class="space-y-2 max-h-40 overflow-y-auto pr-1 text-xs"></div>
+                </div>
+
+                <!-- Sinkronisasi Cloud Webhook & Backup Data JSON -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 bg-emerald-50/70 border border-emerald-200 rounded-xl space-y-2.5">
+                        <label class="block text-xs font-bold text-emerald-900 uppercase tracking-wider">5. Cloud Sync Lisensi (Opsional)</label>
+                        <p class="text-[11px] text-emerald-800 leading-snug">Tempel URL Web App Google Apps Script agar verifikasi lisensi tersinkronisasi lintas HP/laptop.</p>
+                        <input type="url" id="cloud-webhook-input" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 bg-white border border-emerald-200 rounded-xl text-xs">
+                        <button type="button" onclick="saveCloudWebhook()" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl">Simpan URL Cloud</button>
+                    </div>
+
+                    <div class="p-4 bg-indigo-50/70 border border-indigo-200 rounded-xl space-y-2.5">
+                        <label class="block text-xs font-bold text-indigo-900 uppercase tracking-wider">6. Backup & Restore Toko (JSON)</label>
+                        <p class="text-[11px] text-indigo-800 leading-snug">Cadangkan katalog produk, akun DANA, voucher & log lisensi agar tidak hilang saat ganti HP.</p>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="exportStoreBackup()" class="flex-1 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl">Ekspor Backup</button>
+                            <label class="flex-1 py-2 bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold rounded-xl text-center cursor-pointer">
+                                Impor JSON
+                                <input type="file" accept=".json" onchange="importStoreBackup(event)" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pengelola Kode Promo / Voucher Diskon -->
+                <div class="p-4 bg-purple-50/70 border border-purple-200 rounded-xl space-y-2.5">
+                    <label class="block text-xs font-bold text-purple-900 uppercase tracking-wider">7. Kelola Voucher Diskon</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="text" id="new-promo-code" placeholder="Kode (cth: KKG20)" class="px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs font-mono uppercase">
+                        <select id="new-promo-type" class="px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs">
+                            <option value="percent">Persen (%)</option>
+                            <option value="flat">Nominal (Rp)</option>
+                        </select>
+                        <div class="flex gap-1.5">
+                            <input type="number" id="new-promo-value" placeholder="Nilai (15 / 15000)" class="w-full px-3 py-2 bg-white border border-purple-200 rounded-xl text-xs">
+                            <button type="button" onclick="addPromoCode()" class="px-3 py-2 bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold rounded-xl shrink-0">+</button>
+                        </div>
+                    </div>
+                    <div id="admin-promo-list" class="flex flex-wrap gap-1.5 pt-1"></div>
+                </div>
+
+                <!-- 8. Pengaturan Komisi Mitra Kontributor & Moderasi Produk -->
+                <div class="p-4 bg-teal-50/80 border border-teal-200 rounded-xl space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <label class="block text-xs font-bold text-teal-950 uppercase tracking-wider">8. Mitra Kontributor & Komisi Otomatis</label>
+                            <p class="text-[11px] text-teal-800">Potongan komisi otomatis untuk SSS EduTech dari setiap produk mitra yang terjual.</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <input type="number" id="commission-rate-input" min="5" max="70" value="20" class="w-16 px-2.5 py-1.5 bg-white border border-teal-300 rounded-lg text-xs font-bold text-center">
+                            <span class="text-xs font-bold text-teal-900">%</span>
+                            <button type="button" onclick="saveCommissionRate()" class="px-3 py-1.5 bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold rounded-lg">Simpan</button>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Komisi Terkumpul -->
+                    <div class="grid grid-cols-2 gap-2 p-2.5 bg-white rounded-xl border border-teal-200/80 text-xs">
+                        <div>
+                            <span class="text-[10px] text-slate-500 block">Total Komisi Toko (SSS EduTech)</span>
+                            <span id="admin-total-commission" class="font-display font-extrabold text-sm text-brand-700">Rp 0</span>
+                        </div>
+                        <div class="border-l border-slate-200 pl-2.5">
+                            <span class="text-[10px] text-slate-500 block">Hak Pencairan Mitra Kontributor</span>
+                            <span id="admin-total-payout" class="font-display font-extrabold text-sm text-emerald-600">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <!-- Antrean Persetujuan Produk Kontributor -->
+                    <div>
+                        <h5 class="text-[11px] font-bold text-teal-900 mb-1.5">Antrean Pengajuan Kontributor (<span id="pending-contrib-count">0</span>)</h5>
+                        <div id="pending-contrib-list" class="space-y-2 max-h-40 overflow-y-auto text-xs"></div>
+                    </div>
+                </div>
+
+                <!-- Form Tambah Produk Baru -->
+                <form onsubmit="addNewProduct(event)" class="space-y-4">
+                    <h4 class="font-bold text-sm text-slate-800 border-b border-slate-100 pb-2">Tambah Produk MPI / Gim Edukasi Baru</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Produk *</label>
+                            <input type="text" id="new-title" required placeholder="Contoh: MPI Sistem Tata Surya 3D" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori *</label>
+                            <select id="new-category" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white">
+                                <option value="MPI">MPI</option>
+                                <option value="Gim Edukasi">Gim Edukasi</option>
+                                <option value="Bundle">Bundle</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Jenjang Pendidikan *</label>
+                            <select id="new-level" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm bg-white">
+                                <option value="PAUD / TK">PAUD / TK</option>
+                                <option value="SD / MI">SD / MI</option>
+                                <option value="SMP / MTs">SMP / MTs</option>
+                                <option value="SMA / SMK">SMA / SMK</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Harga Dasar (Rp) *</label>
+                            <input type="number" id="new-price" required min="5000" step="1000" placeholder="75000" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Format File / Platform</label>
+                            <input type="text" id="new-format" placeholder="HTML5, APK Android, EXE" value="HTML5 Web & APK Android" class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">URL Gambar Cover (Opsional)</label>
+                            <input type="url" id="new-image" placeholder="https://..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi & Fitur Utama *</label>
+                        <textarea id="new-desc" required rows="2" placeholder="Jelaskan materi, jumlah soal kuis, dan keunggulan media ini..." class="w-full px-3.5 py-2 border border-slate-300 rounded-xl text-sm"></textarea>
+                    </div>
+                    <div class="flex items-center justify-between pt-2">
+                        <button type="button" onclick="resetDefaultProducts()" class="text-xs text-rose-600 hover:underline font-medium">Reset ke Katalog Bawaan</button>
+                        <button type="submit" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-xl shadow-sm">
+                            + Tambahkan ke Katalog
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Daftar Produk Aktif untuk Dihapus -->
+                <div>
+                    <h4 class="font-bold text-sm text-slate-800 border-b border-slate-100 pb-2 mb-3">Daftar Produk Aktif (<span id="admin-product-count">0</span>)</h4>
+                    <div id="admin-product-list" class="space-y-2 max-h-48 overflow-y-auto pr-1"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm font-medium">
+            <i data-lucide="check-circle" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+            <span id="toast-msg">Berhasil ditambahkan ke keranjang!</span>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        // --- 1. DATA PRODUK DEFAULT (MPI & GIM EDUKASI) ---
+        const defaultProducts = [
+            {
+                id: 'mpi-01',
+                title: 'MPI Eksplorasi Tata Surya & Gerhana',
+                category: 'MPI',
+                level: 'SD / MI',
+                price: 75000,
+                rating: 4.9,
+                sold: 142,
+                format: 'HTML5 Web, APK Android & PC (.exe)',
+                image: 'https://placehold.co/600x400/312e81/e0e7ff?text=MPI+Tata+Surya+3D',
+                description: 'Multimedia Pembelajaran Interaktif IPA Kelas 6 SD dilengkapi simulasi rotasi planet, simulasi gerhana matahari/bulan, narasi audio, dan 20 soal evaluasi interaktif dengan skor otomatis.',
+                features: ['Simulasi Interaktif Orbit Planet', 'Audio Narasi Bahasa Indonesia', 'Bank Soal Kuis & Sertifikat Skor', 'Lisensi 1–3 Perangkat Ber-Watermark'],
+                demoQuestion: {
+                    q: 'Planet manakah yang dikenal sebagai "Planet Merah" dalam sistem tata surya kita?',
+                    options: ['Venus', 'Mars', 'Jupiter', 'Saturnus'],
+                    answer: 1,
+                    explanation: 'Tepat! Mars tampak kemerahan karena kandungan besi oksida (karat) di permukaannya.'
+                }
+            },
+            {
+                id: 'gim-01',
+                title: 'Petualangan Numerasi: Pulau Pecahan',
+                category: 'Gim Edukasi',
+                level: 'SD / MI',
+                price: 85000,
+                rating: 5.0,
+                sold: 98,
+                format: 'APK Android & HTML5 Browser',
+                image: 'https://placehold.co/600x400/065f46/d1fae5?text=Gim+Pulau+Pecahan',
+                description: 'Gim petualangan 2D bergaya RPG untuk melatih konsep pecahan senilai, penjumlahan pecahan, dan desimal. Siswa harus memecahkan teka-teki matematika untuk membuka jembatan harta karun.',
+                features: ['15 Level Bertingkat dengan Boss Quiz', 'Sistem Poin, Nyawa & Papan Peringkat', 'Visual Kartun Ramah Anak', 'Kode Aktivasi 1–3 Perangkat'],
+                demoQuestion: {
+                    q: 'Berapakah hasil dari 1/2 + 1/4?',
+                    options: ['2/6', '3/4', '2/4', '1/6'],
+                    answer: 1,
+                    explanation: 'Hebat! 1/2 sama dengan 2/4, sehingga 2/4 + 1/4 = 3/4.'
+                }
+            },
+            {
+                id: 'mpi-02',
+                title: 'MPI Sistem Peredaran Darah Manusia',
+                category: 'MPI',
+                level: 'SMP / MTs',
+                price: 90000,
+                rating: 4.8,
+                sold: 115,
+                format: 'Articulate HTML5 & SCORM LMS',
+                image: 'https://placehold.co/600x400/881337/ffe4e6?text=MPI+Peredaran+Darah',
+                description: 'Media pembelajaran Biologi interaktif yang memvisualisasikan aliran darah besar dan kecil pada jantung secara real-time. Dilengkapi LKPD digital dan uji kompetensi.',
+                features: ['Animasi Aliran Bilik & Serambi Jantung', 'Kompatibel dengan Moodle / Google Classroom', 'Simulasi Denyut Nadi Aktivitas', 'Lisensi 1–3 Perangkat Terdaftar'],
+                demoQuestion: {
+                    q: 'Ruang jantung manakah yang berfungsi memompa darah kaya oksigen ke seluruh tubuh?',
+                    options: ['Serambi Kanan', 'Bilik Kanan', 'Serambi Kiri', 'Bilik Kiri'],
+                    answer: 3,
+                    explanation: 'Benar! Bilik kiri (ventrikel sinister) memiliki otot paling tebal untuk memompa darah ke seluruh tubuh melalui aorta.'
+                }
+            },
+            {
+                id: 'gim-02',
+                title: 'ChemLab VR/2D: Kuis Reaksi Kimia',
+                category: 'Gim Edukasi',
+                level: 'SMA / SMK',
+                price: 110000,
+                rating: 4.9,
+                sold: 64,
+                format: 'Windows PC & HTML5 Web',
+                image: 'https://placehold.co/600x400/1e3a8a/dbeafe?text=ChemLab+Simulator',
+                description: 'Gim simulasi laboratorium kimia aman tanpa risiko ledakan! Siswa mencampur larutan asam-basa, menguji indikator pH, dan menyetarakan persamaan reaksi.',
+                features: ['Simulasi Pencampuran 25+ Senyawa', 'Indikator Warna pH Real-time', 'Mode Tantangan Waktu', 'Laporan Praktikum Otomatis'],
+                demoQuestion: {
+                    q: 'Jika kertas lakmus merah dicelupkan ke dalam larutan basa (NaOH), perubahan warna apa yang terjadi?',
+                    options: ['Tetap merah', 'Berubah menjadi biru', 'Menjadi tidak berwarna', 'Berubah menjadi hijau'],
+                    answer: 1,
+                    explanation: 'Tepat sekali! Larutan basa akan mengubah kertas lakmus merah menjadi biru.'
+                }
+            },
+            {
+                id: 'gim-03',
+                title: 'Cerdas Hijaiyah & Kosakata Arab',
+                category: 'Gim Edukasi',
+                level: 'PAUD / TK',
+                price: 65000,
+                rating: 4.9,
+                sold: 210,
+                format: 'APK Android & HTML5',
+                image: 'https://placehold.co/600x400/b45309/fef3c7?text=Gim+Cerdas+Hijaiyah',
+                description: 'Gim edukasi interaktif untuk anak usia dini dalam mengenal huruf hijaiyah, harakat dasar, dan tebak suara makhraj dengan animasi ceria.',
+                features: ['Audio Pelafalan Jernih', 'Mini-Game Menangkap Huruf & Puzzle', 'Tombol Navigasi Besar untuk Anak', 'Bebas Iklan 100%'],
+                demoQuestion: {
+                    q: 'Manakah huruf Hijaiyah yang dibaca "BA" dengan satu titik di bawah?',
+                    options: ['ا', 'ب', 'ت', 'ث'],
+                    answer: 1,
+                    explanation: 'Mumtaz! Huruf ب (Ba) memiliki satu titik di bagian bawah.'
+                }
+            },
+            {
+                id: 'bundle-01',
+                title: 'Paket Lengkap 5 MPI & Gim IPA SMP',
+                category: 'Bundle',
+                level: 'SMP / MTs',
+                price: 250000,
+                rating: 5.0,
+                sold: 53,
+                format: 'All-in-One (HTML5, APK, EXE)',
+                image: 'https://placehold.co/600x400/4c1d95/ede9fe?text=Paket+Hemat+5+MPI+IPA',
+                description: 'Hemat lebih dari 40%! Dapatkan 5 produk MPI & Gim Edukasi IPA terlaris (Tata Surya, Peredaran Darah, Ekosistem, Listrik Dinamis, dan Sistem Pencernaan).',
+                features: ['5 Judul MPI & Gim Full Version', 'Gratis Update Materi 1 Tahun', 'Bonus Template Kuis Interaktif', 'Prioritas Dukungan Teknis'],
+                demoQuestion: {
+                    q: 'Dalam rantai makanan: Padi -> Tikus -> Ular -> Elang. Ular berperan sebagai...',
+                    options: ['Produsen', 'Konsumen Tingkat I', 'Konsumen Tingkat II', 'Pengurai'],
+                    answer: 2,
+                    explanation: 'Benar! Tikus adalah konsumen I, dan ular yang memakan tikus adalah konsumen tingkat II.'
+                }
+            }
+        ];
+
+        // --- 2. STATE MANAGEMENT (LOCALSTORAGE) ---
+        let products = JSON.parse(localStorage.getItem('edustore_products')) || defaultProducts;
+        let cart = JSON.parse(localStorage.getItem('edustore_cart')) || [];
+        let sellerWA = localStorage.getItem('edustore_wa') || '6281234567890';
+        let adminPin = localStorage.getItem('edustore_admin_pin') || '123456';
+        let licenseLogs = JSON.parse(localStorage.getItem('edustore_license_logs')) || [
+            {
+                token: 'SSS-DEMO-3DEV-2026',
+                buyer: 'Guru Uji Coba SSS EduTech',
+                email: 'demo@sssedutech.id',
+                limit: 3,
+                link: 'https://drive.google.com',
+                devices: [],
+                date: '04 Des 2026'
+            }
+        ];
+        let danaAccount = JSON.parse(localStorage.getItem('edustore_dana')) || {
+            number: '0812-3456-7890',
+            name: 'Admin SSS EduTech',
+            qrUrl: ''
+        };
+        let orderHistory = JSON.parse(localStorage.getItem('edustore_orders')) || [];
+        let cloudWebhookUrl = localStorage.getItem('edustore_cloud_url') || '';
+        let promoCodes = JSON.parse(localStorage.getItem('edustore_promos')) || [
+            { code: 'GURUPENGGERAK', type: 'percent', value: 15 },
+            { code: 'SSSEDUTECH', type: 'flat', value: 15000 }
+        ];
+        let commissionRate = parseInt(localStorage.getItem('edustore_commission_rate'), 10) || 20;
+        let pendingSubmissions = JSON.parse(localStorage.getItem('edustore_pending_contrib')) || [];
+        let activePromo = null;
+        let selectedCategory = 'Semua';
+        let lastCalculatedTotal = 0;
+        let currentUniqueDigits = 0;
+        let currentInvoiceCode = '';
+        let currentDanaTransferAmount = 0;
+
+        // --- UTILITY HELPERS ---
+        function formatRupiah(num) {
+            return 'Rp ' + (Number(num) || 0).toLocaleString('id-ID');
+        }
+
+        function getDeviceId() {
+            let id = localStorage.getItem('edustore_device_id');
+            if (!id) {
+                id = 'DEV-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+                localStorage.setItem('edustore_device_id', id);
+            }
+            return id;
+        }
+
+        function copyTextFallback(text, successMsg) {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+            } else {
+                fallbackCopy(text, successMsg);
+            }
+        }
+
+        function fallbackCopy(text, successMsg) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Gagal menyalin otomatis. Silakan salin manual.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+            const activeSection = document.getElementById('tab-' + tabName);
+            if (activeSection) activeSection.classList.remove('hidden');
+
+            document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
+                btn.classList.remove('text-brand-600', 'bg-brand-50/80', 'font-bold');
+                btn.classList.add('text-slate-500', 'font-medium');
+            });
+            const activeBtn = document.getElementById('nav-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-slate-500', 'font-medium');
+                activeBtn.classList.add('text-brand-600', 'bg-brand-50/80', 'font-bold');
+            }
+            lucide.createIcons();
+        }
+
+        // --- 3. INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('seller-wa-input').value = sellerWA;
+            document.getElementById('seller-dana-number').value = danaAccount.number;
+            document.getElementById('seller-dana-name').value = danaAccount.name;
+            document.getElementById('seller-dana-qr').value = danaAccount.qrUrl || '';
+            document.getElementById('cloud-webhook-input').value = cloudWebhookUrl;
+            document.getElementById('commission-rate-input').value = commissionRate;
+            document.getElementById('current-device-id').textContent = getDeviceId();
+            updateContributorSplitPreview();
+            renderProducts();
+            renderOrderHistory();
+            updateCartUI();
+            lucide.createIcons();
+        });
+
+        // --- 4. FILTER & RENDER KATALOG ---
+        function setFilter(category) {
+            selectedCategory = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.textContent.trim() === category || (category === 'Bundle' && btn.textContent.trim() === 'Paket Hemat')) {
+                    btn.className = 'filter-btn active shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white';
+                } else {
+                    btn.className = 'filter-btn shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200';
+                }
+            });
+            renderProducts();
+        }
+
+        function resetAllFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('level-filter').value = 'Semua';
+            setFilter('Semua');
+        }
+
+        function renderProducts() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase().trim();
+            const levelFilter = document.getElementById('level-filter')?.value || 'Semua';
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+
+            const filtered = products.filter(p => {
+                const matchCat = selectedCategory === 'Semua' || p.category === selectedCategory;
+                const matchLvl = levelFilter === 'Semua' || p.level === levelFilter;
+                const matchSearch = !query || p.title.toLowerCase().includes(query) || p.description.toLowerCase().includes(query);
+                return matchCat && matchLvl && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => `
+                <div class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs hover:shadow-md transition-all flex flex-col">
+                    <div class="relative h-36 overflow-hidden bg-slate-100 cursor-pointer" onclick="openDetailModal('${p.id}')">
+                        <img src="${p.image}" alt="${p.title}" onerror="this.src='https://placehold.co/600x400/045D56/FFD000?text=SSS+EduTech'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        <div class="absolute top-2.5 left-2.5 flex gap-1.5">
+                            <span class="px-2 py-0.5 bg-brand-600/95 text-white text-[10px] font-bold rounded-md backdrop-blur-xs">${p.category}</span>
+                            <span class="px-2 py-0.5 bg-white/95 text-slate-800 text-[10px] font-bold rounded-md">${p.level}</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] text-slate-500 mb-1">
+                                <span class="flex items-center gap-1 font-semibold text-amber-500">
+                                    <i data-lucide="star" class="w-3 h-3 fill-amber-400"></i> ${p.rating}
+                                </span>
+                                <span class="truncate max-w-[130px] text-[10px] font-medium text-teal-700">${p.author ? 'Oleh: ' + p.author : 'Official SSS EduTech'}</span>
+                            </div>
+
+                            <h3 onclick="openDetailModal('${p.id}')" class="font-display font-bold text-sm text-slate-900 group-hover:text-brand-600 transition-colors cursor-pointer line-clamp-1 mb-1">
+                                ${p.title}
+                            </h3>
+                            <p class="text-[11px] text-slate-500 line-clamp-2 mb-2.5">${p.description}</p>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-[9px] text-slate-400 font-medium">Lisensi 1–3 Perangkat</p>
+                                <p class="font-display font-extrabold text-sm sm:text-base text-brand-600">${formatRupiah(p.price)}</p>
+                            </div>
+                            <div class="flex items-center gap-1">
+                                <button onclick="openDemoById('${p.id}')" class="p-2 bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-600 rounded-xl transition-colors" title="Coba Demo">
+                                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                                </button>
+                                <button onclick="addToCart('${p.id}')" class="px-2.5 py-2 bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-bold rounded-xl flex items-center gap-1 transition-all">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    Beli
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // --- 5. DETAIL & DEMO MODAL ---
+        function openDetailModal(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+
+            const content = document.getElementById('detail-content');
+            content.innerHTML = `
+                <div class="relative">
+                    <img src="${p.image}" alt="${p.title}" onerror="this.src='https://placehold.co/600x400/045D56/FFD000?text=SSS+EduTech'" class="w-full h-56 sm:h-64 object-cover">
+                    <button onclick="closeDetailModal()" class="absolute top-4 right-4 p-2 bg-slate-900/70 text-white hover:bg-slate-900 rounded-xl backdrop-blur-xs">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                    <div class="absolute bottom-4 left-4 flex gap-2">
+                        <span class="px-3 py-1 bg-brand-600 text-white text-xs font-bold rounded-lg">${p.category}</span>
+                        <span class="px-3 py-1 bg-white/95 text-slate-800 text-xs font-bold rounded-lg">${p.level}</span>
+                    </div>
+                </div>
+                <div class="p-6 space-y-4">
+                    <div>
+                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mb-1">${p.title}</h2>
+                        <p class="text-xs text-slate-500">Format: <strong class="text-slate-700">${p.format}</strong> • Terjual ${p.sold}x</p>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">${p.description}</p>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider mb-2.5">Fitur Utama Produk:</h4>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            ${(p.features || []).map(f => `
+                                <li class="flex items-start gap-2 text-xs text-slate-700">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                                    <span>${f}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div>
+                            <span class="text-xs text-slate-500">Harga Lisensi (1–3 Perangkat):</span>
+                            <p class="font-display font-extrabold text-2xl text-brand-600">${formatRupiah(p.price)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <button onclick="closeDetailModal(); openDemoById('${p.id}')" class="flex-1 sm:flex-none px-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold rounded-xl flex items-center justify-center gap-1.5">
+                                <i data-lucide="play-circle" class="w-4 h-4 text-brand-600"></i>
+                                Coba Demo
+                            </button>
+                            <button onclick="addToCart('${p.id}'); closeDetailModal()" class="flex-1 sm:flex-none px-5 py-3 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1.5 shadow-md">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('detail-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+        }
+
+        function openDemoById(id) {
+            const p = products.find(item => item.id === id);
+            if (p) openDemoModal(p);
+        }
+
+        function openDemoModal(product) {
+            if (!product) return;
+            document.getElementById('demo-title').textContent = product.title;
+            document.getElementById('demo-price').textContent = formatRupiah(product.price);
+
+            const addBtn = document.getElementById('demo-add-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id);
+                closeDemoModal();
+            };
+
+            const qData = product.demoQuestion || {
+                q: `Simulasi Kuis Interaktif: Apakah "${product.title}" mendukung pembelajaran aktif di kelas?`,
+                options: ['Ya, Sangat Mendukung!', 'Tentu Saja'],
+                answer: 0,
+                explanation: 'Benar! Media ini dirancang untuk meningkatkan interaktivitas siswa.'
+            };
+
+            const stage = document.getElementById('demo-stage');
+            stage.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between text-xs text-slate-400 mb-3">
+                        <span>Simulasi Evaluasi Interaktif (${product.level})</span>
+                        <span class="px-2 py-0.5 bg-brand-50 text-brand-600 font-semibold rounded">Soal 1 / 1</span>
+                    </div>
+                    <p class="font-display font-bold text-base sm:text-lg text-slate-800 mb-4">${qData.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="demo-options">
+                        ${qData.options.map((opt, idx) => `
+                            <button onclick="checkDemoAnswer(${idx}, ${qData.answer}, '${qData.explanation.replace(/'/g, "\\'")}')" class="demo-opt-btn text-left p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 text-sm font-medium text-slate-700 transition-all flex items-center gap-2.5">
+                                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                                <span>${opt}</span>
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+                <div id="demo-feedback" class="hidden mt-4 p-3.5 rounded-xl text-xs leading-relaxed"></div>
+            `;
+
+            document.getElementById('demo-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function checkDemoAnswer(selectedIdx, correctIdx, explanation) {
+            const buttons = document.querySelectorAll('.demo-opt-btn');
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === correctIdx) {
+                    btn.className = 'demo-opt-btn text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm font-bold text-emerald-900 flex items-center gap-2.5';
+                } else if (idx === selectedIdx) {
+                    btn.className = 'demo-opt-btn text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-sm font-medium text-rose-900 flex items-center gap-2.5';
+                }
+            });
+
+            const fb = document.getElementById('demo-feedback');
+            const isCorrect = selectedIdx === correctIdx;
+            fb.className = `mt-4 p-3.5 rounded-xl text-xs leading-relaxed ${isCorrect ? 'bg-emerald-100/80 text-emerald-900 border border-emerald-200' : 'bg-amber-100/80 text-amber-900 border border-amber-200'}`;
+            fb.innerHTML = `<strong>${isCorrect ? '🎉 Jawaban Benar!' : '💡 Kurang Tepat!'}</strong> ${explanation}`;
+            fb.classList.remove('hidden');
+        }
+
+        function closeDemoModal() {
+            document.getElementById('demo-modal').classList.add('hidden');
+        }
+
+        // --- 6. SHOPPING CART, DANA & WHATSAPP CHECKOUT ---
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+            updateCartUI();
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const exists = cart.some(item => item.id === productId);
+            if (exists) {
+                showToast('Produk sudah ada di dalam keranjang!');
+                return;
+            }
+
+            cart.push({
+                id: product.id,
+                title: product.title,
+                category: product.category,
+                price: product.price,
+                image: product.image,
+                author: product.author || null,
+                authorContact: product.authorContact || null
+            });
+            localStorage.setItem('edustore_cart', JSON.stringify(cart));
+            updateCartUI();
+            showToast(`"${product.title}" ditambahkan ke keranjang!`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            localStorage.setItem('edustore_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function getLicenseMultiplier() {
+            const type = document.getElementById('license-type').value;
+            if (type === 'school') return 1.5;
+            if (type === 'source') return 2;
+            return 1;
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-badge').textContent = cart.length;
+            const container = document.getElementById('cart-items');
+            const footer = document.getElementById('cart-footer');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-14 h-14 bg-slate-100 text-slate-400 rounded-2xl flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="shopping-bag" class="w-7 h-7"></i>
+                        </div>
+                        <p class="font-bold text-slate-700 text-sm">Keranjang masih kosong</p>
+                        <p class="text-xs text-slate-500 mt-1">Pilih produk MPI atau Gim Edukasi dari katalog.</p>
+                    </div>
+                `;
+                footer.classList.add('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            const multiplier = getLicenseMultiplier();
+            let total = 0;
+
+            container.innerHTML = cart.map(item => {
+                const itemPrice = item.price * multiplier;
+                total += itemPrice;
+                return `
+                    <div class="flex items-center gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200/80">
+                        <img src="${item.image}" alt="${item.title}" onerror="this.src='https://placehold.co/100x100/045D56/FFD000?text=SSS'" class="w-14 h-14 rounded-lg object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <span class="text-[10px] font-bold text-brand-600 uppercase">${item.category}</span>
+                            <h4 class="font-bold text-xs text-slate-800 truncate">${item.title}</h4>
+                            <p class="font-display font-extrabold text-sm text-slate-900 mt-0.5">${formatRupiah(itemPrice)}</p>
+                        </div>
+                        <button onclick="removeFromCart('${item.id}')" class="p-2 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition-colors" title="Hapus">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            let discountAmount = 0;
+            const discountRow = document.getElementById('discount-row');
+            if (activePromo) {
+                discountAmount = activePromo.type === 'percent'
+                    ? Math.round(total * (activePromo.value / 100))
+                    : Math.min(total, activePromo.value);
+                document.getElementById('applied-promo-label').textContent = activePromo.code;
+                document.getElementById('cart-discount').textContent = `-${formatRupiah(discountAmount)}`;
+                discountRow.classList.remove('hidden');
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            const netTotal = Math.max(0, total - discountAmount);
+            document.getElementById('cart-total').textContent = formatRupiah(netTotal);
+            lastCalculatedTotal = netTotal;
+            lucide.createIcons();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-code-input').value.trim().toUpperCase();
+            const fb = document.getElementById('promo-feedback');
+            if (!input) {
+                activePromo = null;
+                fb.classList.add('hidden');
+                updateCartUI();
+                return;
+            }
+            const found = promoCodes.find(p => p.code === input);
+            if (!found) {
+                activePromo = null;
+                fb.className = 'text-[11px] font-semibold mt-1 text-rose-600';
+                fb.textContent = 'Kode promo tidak valid atau sudah berakhir.';
+                fb.classList.remove('hidden');
+            } else {
+                activePromo = found;
+                const label = found.type === 'percent' ? `${found.value}%` : formatRupiah(found.value);
+                fb.className = 'text-[11px] font-semibold mt-1 text-emerald-600';
+                fb.textContent = `Voucher "${found.code}" aktif! Potongan ${label}.`;
+                fb.classList.remove('hidden');
+                showToast(`Voucher ${found.code} berhasil diterapkan!`);
+            }
+            updateCartUI();
+        }
+
+        function updateCheckoutButton() {
+            const method = document.getElementById('payment-method').value;
+            const btn = document.getElementById('checkout-btn');
+            if (method === 'dana') {
+                btn.className = 'w-full py-3.5 bg-sky-500 hover:bg-sky-600 text-white font-bold rounded-xl shadow-lg shadow-sky-500/20 transition-all flex items-center justify-center gap-2';
+                btn.innerHTML = `<i data-lucide="wallet" class="w-4 h-4"></i><span>Bayar dengan DANA</span>`;
+            } else {
+                btn.className = 'w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2';
+                btn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i><span>Pesan Sekarang via WhatsApp</span>`;
+            }
+            lucide.createIcons();
+        }
+
+        function generateInvoiceData() {
+            const now = new Date();
+            const ymd = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`;
+            currentUniqueDigits = Math.floor(101 + Math.random() * 898);
+            currentInvoiceCode = `INV-${ymd}-${currentUniqueDigits}`;
+            currentDanaTransferAmount = lastCalculatedTotal + currentUniqueDigits;
+        }
+
+        function processCheckout() {
+            const name = document.getElementById('buyer-name').value.trim();
+            const email = document.getElementById('buyer-email').value.trim();
+            const agreed = document.getElementById('license-agreement').checked;
+
+            if (!name || !email) {
+                showToast('Harap isi Nama (untuk watermark) dan Email pengiriman terlebih dahulu!');
+                return;
+            }
+
+            if (!agreed) {
+                showToast('Harap centang persetujuan Ketentuan Lisensi & Hak Cipta!');
+                return;
+            }
+
+            generateInvoiceData();
+
+            const method = document.getElementById('payment-method').value;
+            const finalAmount = method === 'dana' ? currentDanaTransferAmount : lastCalculatedTotal;
+
+            // Hitung otomatis komisi toko vs hak bersih kontributor untuk produk mitra
+            let platformCommissionEarned = 0;
+            let contributorPayoutEarned = 0;
+            const multiplier = getLicenseMultiplier();
+            cart.forEach(item => {
+                const itemTotal = item.price * multiplier;
+                if (item.author) {
+                    const fee = Math.round(itemTotal * (commissionRate / 100));
+                    platformCommissionEarned += fee;
+                    contributorPayoutEarned += (itemTotal - fee);
+                } else {
+                    platformCommissionEarned += itemTotal;
+                }
+            });
+
+            const orderRecord = {
+                invoice: currentInvoiceCode,
+                date: new Date().toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                buyer: name,
+                email: email,
+                items: cart.map(c => c.title),
+                method: method === 'dana' ? 'DANA' : 'WhatsApp / Bank',
+                amount: finalAmount,
+                platformCommission: platformCommissionEarned,
+                contributorPayout: contributorPayoutEarned,
+                status: 'Menunggu Konfirmasi'
+            };
+            orderHistory.unshift(orderRecord);
+            localStorage.setItem('edustore_orders', JSON.stringify(orderHistory));
+            renderOrderHistory();
+
+            if (method === 'dana') {
+                openDanaModal();
+            } else {
+                checkoutWhatsApp('Transfer Bank / QRIS via Admin', lastCalculatedTotal);
+            }
+        }
+
+        function openDanaModal() {
+            document.getElementById('dana-invoice-badge').textContent = currentInvoiceCode;
+            document.getElementById('dana-total-display').textContent = formatRupiah(currentDanaTransferAmount);
+            document.getElementById('dana-number-display').textContent = danaAccount.number;
+            document.getElementById('dana-name-display').textContent = danaAccount.name;
+            document.getElementById('dana-unique-note').textContent = 'Sudah termasuk 3 digit kode unik verifikasi otomatis';
+
+            const qrContainer = document.getElementById('dana-qr-container');
+            const qrImg = document.getElementById('dana-qr-img');
+            if (danaAccount.qrUrl && danaAccount.qrUrl.trim() !== '') {
+                qrImg.src = danaAccount.qrUrl;
+                qrContainer.classList.remove('hidden');
+            } else {
+                qrContainer.classList.add('hidden');
+            }
+
+            document.getElementById('dana-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeDanaModal() {
+            document.getElementById('dana-modal').classList.add('hidden');
+        }
+
+        function copyDanaNumber() {
+            const cleanNumber = danaAccount.number.replace(/[^0-9]/g, '');
+            copyTextFallback(cleanNumber, `Nomor DANA ${danaAccount.number} disalin!`);
+        }
+
+        function copyDanaNominal() {
+            copyTextFallback(String(currentDanaTransferAmount), `Nominal transfer ${formatRupiah(currentDanaTransferAmount)} disalin!`);
+        }
+
+        function confirmDanaPaymentWA() {
+            closeDanaModal();
+            checkoutWhatsApp(`Transfer DANA ke ${danaAccount.number} (a.n. ${danaAccount.name})`, currentDanaTransferAmount);
+        }
+
+        function checkoutWhatsApp(paymentInfo, finalNominal) {
+            const name = document.getElementById('buyer-name').value.trim();
+            const email = document.getElementById('buyer-email').value.trim();
+            const licenseSelect = document.getElementById('license-type');
+            const licenseLabel = licenseSelect.options[licenseSelect.selectedIndex].text;
+            const itemLines = cart.map((item, idx) => `${idx + 1}. ${item.title}`).join('\n');
+
+            const msg = `Halo Admin *SSS EduTech*, saya telah melakukan pemesanan produk digital:\n\n` +
+                `*No. Invoice:* ${currentInvoiceCode}\n` +
+                `*Daftar Produk:*\n${itemLines}\n\n` +
+                `*Paket Lisensi:* ${licenseLabel}\n` +
+                `*Metode Bayar:* ${paymentInfo}\n` +
+                `*Total Transfer:* ${formatRupiah(finalNominal)}\n` +
+                `*Pemegang Watermark:* ${name}\n` +
+                `*Email Pengiriman:* ${email}\n\n` +
+                `Saya menyetujui ketentuan lisensi maksimal 1–3 perangkat media digital dan tidak menyebarluaskan ulang. Mohon diproses kode aktivasinya. Terima kasih!`;
+
+            window.open(`https://wa.me/${sellerWA}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function requestCustomOrder() {
+            const msg = `Halo Admin *SSS EduTech*, saya tertarik untuk konsultasi pembuatan *MPI / Gim Edukasi Kustom*. Mohon informasi detail alur pemesanan dan estimasi biayanya. Terima kasih!`;
+            window.open(`https://wa.me/${sellerWA}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function renderOrderHistory() {
+            const badge = document.getElementById('order-history-badge');
+            const list = document.getElementById('order-history-list');
+            if (!badge || !list) return;
+
+            badge.textContent = `${orderHistory.length} Pesanan`;
+            if (orderHistory.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12 bg-white rounded-2xl border border-slate-200">
+                        <p class="text-sm font-bold text-slate-700">Belum ada riwayat pesanan</p>
+                        <p class="text-xs text-slate-500 mt-1 mb-3">Transaksi checkout DANA atau WhatsApp Anda akan tersimpan otomatis di sini.</p>
+                        <button onclick="switchTab('katalog')" class="px-4 py-2 bg-brand-600 text-white text-xs font-bold rounded-xl">Mulai Belanja</button>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = orderHistory.map((ord, idx) => `
+                <div class="p-4 bg-white rounded-2xl border border-slate-200/90 shadow-2xs space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="font-mono font-bold text-xs text-brand-700">${ord.invoice}</span>
+                            <span class="block text-[10px] text-slate-400">${ord.date}</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${ord.status}</span>
+                    </div>
+                    <div class="text-xs text-slate-700">
+                        <p class="font-semibold line-clamp-1">${ord.items.join(', ')}</p>
+                        <p class="text-[11px] text-slate-500">Pemegang Watermark: ${ord.buyer} (${ord.email})</p>
+                    </div>
+                    <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block">Total (${ord.method})</span>
+                            <span class="font-display font-extrabold text-sm text-sky-600">${formatRupiah(ord.amount)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            ${ord.method === 'DANA' ? `<button onclick="reopenOrderDana(${idx})" class="px-3 py-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-[11px] font-bold rounded-xl">Info DANA</button>` : ''}
+                            <button onclick="reconfirmOrderWA(${idx})" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-xl">Konfirmasi WA</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function reopenOrderDana(idx) {
+            const ord = orderHistory[idx];
+            if (!ord) return;
+            currentInvoiceCode = ord.invoice;
+            currentDanaTransferAmount = ord.amount;
+            lastCalculatedTotal = ord.amount;
+            currentUniqueDigits = 0;
+            openDanaModal();
+            document.getElementById('dana-unique-note').textContent = 'Transfer persis sesuai nominal invoice di atas';
+        }
+
+        function reconfirmOrderWA(idx) {
+            const ord = orderHistory[idx];
+            if (!ord) return;
+            const msg = `Halo Admin *SSS EduTech*, saya ingin konfirmasi ulang pesanan:\n\n` +
+                `*No. Invoice:* ${ord.invoice}\n` +
+                `*Produk:* ${ord.items.join(', ')}\n` +
+                `*Total Transfer:* ${formatRupiah(ord.amount)} (${ord.method})\n` +
+                `*Pemegang Lisensi:* ${ord.buyer} (${ord.email})\n\n` +
+                `Mohon dicek dan diterbitkan kode aktivasinya. Terima kasih!`;
+            window.open(`https://wa.me/${sellerWA}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // --- 7. GERBANG AKTIVASI & KUNCI MAKSIMAL 3 PERANGKAT ---
+        async function verifyDeviceActivation() {
+            const email = document.getElementById('act-email').value.trim().toLowerCase();
+            const token = document.getElementById('act-token').value.trim().toUpperCase();
+            const resBox = document.getElementById('activation-result');
+            const deviceId = getDeviceId();
+
+            if (!email || !token) {
+                showToast('Masukkan Email Pembeli dan Kode Lisensi!');
+                return;
+            }
+
+            let record = licenseLogs.find(item => item.token === token && item.email.toLowerCase() === email);
+
+            // Jika tidak ditemukan di lokal dan Cloud Webhook aktif, cek ke server Cloud
+            if (!record && cloudWebhookUrl) {
+                try {
+                    resBox.className = 'p-3 rounded-xl border border-brand-200 bg-brand-50 text-brand-800 text-xs';
+                    resBox.textContent = 'Memeriksa lisensi ke server Cloud SSS EduTech...';
+                    resBox.classList.remove('hidden');
+                    const resp = await fetch(`${cloudWebhookUrl}?action=verify&email=${encodeURIComponent(email)}&token=${encodeURIComponent(token)}&deviceId=${encodeURIComponent(deviceId)}`);
+                    const cloudData = await resp.json();
+                    if (cloudData && cloudData.valid) {
+                        record = {
+                            token,
+                            buyer: cloudData.buyer || email,
+                            email,
+                            limit: cloudData.limit || 3,
+                            link: cloudData.link || '',
+                            devices: cloudData.devices || [deviceId],
+                            date: cloudData.date || new Date().toLocaleDateString('id-ID')
+                        };
+                        licenseLogs.unshift(record);
+                        localStorage.setItem('edustore_license_logs', JSON.stringify(licenseLogs));
+                    }
+                } catch (err) {
+                    console.warn('Cloud sync fallback to local:', err);
+                }
+            }
+
+            if (!record) {
+                resBox.className = 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 text-xs space-y-1';
+                resBox.innerHTML = `<p class="font-bold">❌ Kode Lisensi atau Email Tidak Cocok!</p><p>Pastikan kode lisensi dan email sesuai dengan yang didaftarkan saat pembelian di SSS EduTech.</p>`;
+                resBox.classList.remove('hidden');
+                return;
+            }
+
+            if (!record.devices) record.devices = [];
+            const alreadyRegistered = record.devices.includes(deviceId);
+
+            if (!alreadyRegistered && record.devices.length >= record.limit) {
+                resBox.className = 'p-4 rounded-xl border border-rose-200 bg-rose-50 text-rose-900 text-xs space-y-1';
+                resBox.innerHTML = `<p class="font-bold">🚫 Batas Maksimal ${record.limit} Perangkat Tercapai!</p><p>Kode lisensi ini sudah aktif di ${record.devices.length} perangkat media digital lain (${record.devices.join(', ')}). Hubungi Admin SSS EduTech untuk reset perangkat.</p>`;
+                resBox.classList.remove('hidden');
+                return;
+            }
+
+            if (!alreadyRegistered) {
+                record.devices.push(deviceId);
+                localStorage.setItem('edustore_license_logs', JSON.stringify(licenseLogs));
+            }
+
+            const downloadBtnHtml = record.link
+                ? `<a href="${record.link}" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg shadow-xs">Unduh / Buka Media</a>`
+                : '';
+
+            resBox.className = 'p-4 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-950 text-xs space-y-2';
+            resBox.innerHTML = `
+                <p class="font-bold text-emerald-800">✅ Aktivasi Berhasil (${record.devices.length} dari ${record.limit} Kuota Perangkat)</p>
+                <p><strong>Pemegang Watermark:</strong> ${record.buyer}</p>
+                <p><strong>ID Perangkat Terdaftar:</strong> <span class="font-mono">${deviceId}</span></p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                    ${downloadBtnHtml}
+                    <button type="button" onclick="openCertificateModal('${record.token}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#045D56] hover:bg-[#034742] text-gold-400 font-bold rounded-lg shadow-xs">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        Lihat Sertifikat Lisensi
+                    </button>
+                </div>
+            `;
+            resBox.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        // --- SERTIFIKAT KEPEMILIKAN LISENSI ---
+        function openCertificateModal(token) {
+            const rec = licenseLogs.find(item => item.token === token);
+            if (!rec) return;
+            document.getElementById('cert-buyer-name').textContent = rec.buyer;
+            document.getElementById('cert-token').textContent = rec.token;
+            document.getElementById('cert-limit').textContent = `Maks. ${rec.limit} Perangkat Digital`;
+            document.getElementById('cert-email').textContent = rec.email;
+            document.getElementById('cert-date').textContent = rec.date;
+            document.getElementById('certificate-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+
+        function printCertificate() {
+            const content = document.getElementById('certificate-printable').innerHTML;
+            const win = window.open('', '_blank', 'width=800,height=600');
+            if (!win) {
+                showToast('Izinkan pop-up browser untuk mencetak sertifikat PDF.');
+                return;
+            }
+            win.document.write(`
+                <html><head><title>Sertifikat Lisensi - SSS EduTech</title>
+                <script src="https://cdn.tailwindcss.com"><\/script>
+                </head><body class="p-8 bg-slate-100 flex items-center justify-center min-h-screen">
+                <div class="max-w-xl w-full bg-[#045D56] text-white rounded-2xl p-6 shadow-xl">${content}</div>
+                <script>setTimeout(() => { window.print(); }, 500);<\/script>
+                </body></html>
+            `);
+            win.document.close();
+        }
+
+        // --- 8. ADMIN GATE (PIN), KELOLA TOKO, GENERATOR TOKEN & LOG ---
+        function openAdminGate() {
+            document.getElementById('admin-pin-input').value = '';
+            document.getElementById('admin-pin-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+            lucide.createIcons();
+        }
+
+        function closeAdminPinModal() {
+            document.getElementById('admin-pin-modal').classList.add('hidden');
+        }
+
+        function checkAdminPin() {
+            const entered = document.getElementById('admin-pin-input').value.trim();
+            if (entered === adminPin) {
+                closeAdminPinModal();
+                openAdminModal();
+            } else {
+                showToast('PIN Admin salah! Coba lagi.');
+                document.getElementById('admin-pin-input').value = '';
+            }
+        }
+
+        function saveAdminPin() {
+            const newPin = document.getElementById('new-admin-pin').value.replace(/[^0-9]/g, '');
+            if (newPin.length < 4 || newPin.length > 6) {
+                showToast('PIN baru harus terdiri dari 4–6 digit angka!');
+                return;
+            }
+            adminPin = newPin;
+            localStorage.setItem('edustore_admin_pin', adminPin);
+            document.getElementById('new-admin-pin').value = '';
+            showToast('PIN Keamanan Admin berhasil diperbarui!');
+        }
+
+        function openAdminModal() {
+            renderAdminProductList();
+            renderLicenseLogs();
+            renderAdminPromoList();
+            renderContributorAdminPanel();
+            document.getElementById('admin-modal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function saveSellerWA() {
+            const val = document.getElementById('seller-wa-input').value.replace(/[^0-9]/g, '');
+            if (!val) {
+                showToast('Nomor WhatsApp tidak valid!');
+                return;
+            }
+            sellerWA = val;
+            localStorage.setItem('edustore_wa', sellerWA);
+            showToast('Nomor WhatsApp penjual berhasil diperbarui!');
+        }
+
+        function saveDanaAccount() {
+            const number = document.getElementById('seller-dana-number').value.trim();
+            const name = document.getElementById('seller-dana-name').value.trim();
+            const qrUrl = document.getElementById('seller-dana-qr').value.trim();
+
+            if (!number || !name) {
+                showToast('Nomor HP dan Nama Pemilik Akun DANA wajib diisi!');
+                return;
+            }
+
+            danaAccount = { number, name, qrUrl };
+            localStorage.setItem('edustore_dana', JSON.stringify(danaAccount));
+            showToast('Pengaturan akun DANA penerima berhasil disimpan!');
+        }
+
+        function generateDeviceToken() {
+            const buyerRaw = document.getElementById('gen-buyer-name').value.trim();
+            const emailRaw = document.getElementById('gen-buyer-email').value.trim();
+            const limit = parseInt(document.getElementById('gen-device-limit').value, 10);
+            const linkRaw = document.getElementById('gen-download-link').value.trim();
+
+            if (!buyerRaw || !emailRaw) {
+                showToast('Isi Nama Pembeli dan Email Pembeli agar tercatat di Log Lisensi!');
+                return;
+            }
+
+            const buyerPrefix = buyerRaw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5) || 'GURU';
+            const randPart = Math.random().toString(36).substring(2, 6).toUpperCase();
+            const token = `SSS-${buyerPrefix}-${limit}DEV-${randPart}`;
+
+            document.getElementById('gen-token-output').value = token;
+
+            const today = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+            const newLog = {
+                token,
+                buyer: buyerRaw,
+                email: emailRaw,
+                limit,
+                link: linkRaw,
+                devices: [],
+                date: today
+            };
+            licenseLogs.unshift(newLog);
+            localStorage.setItem('edustore_license_logs', JSON.stringify(licenseLogs));
+            renderLicenseLogs();
+
+            if (cloudWebhookUrl) {
+                fetch(cloudWebhookUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'register', ...newLog })
+                }).catch(err => console.warn('Cloud push error:', err));
+            }
+
+            showToast(`Kode lisensi (${limit} perangkat) diterbitkan & dicatat!`);
+        }
+
+        function saveCloudWebhook() {
+            cloudWebhookUrl = document.getElementById('cloud-webhook-input').value.trim();
+            localStorage.setItem('edustore_cloud_url', cloudWebhookUrl);
+            showToast(cloudWebhookUrl ? 'URL Cloud Sync berhasil disimpan!' : 'URL Cloud Sync dinonaktifkan.');
+        }
+
+        function exportStoreBackup() {
+            const backupPayload = {
+                brand: 'SSS EduTech',
+                exportedAt: new Date().toISOString(),
+                sellerWA,
+                danaAccount,
+                products,
+                licenseLogs,
+                promoCodes,
+                commissionRate,
+                pendingSubmissions
+            };
+            const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup-sss-edutech-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('File backup JSON berhasil diunduh!');
+        }
+
+        function importStoreBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data.products) {
+                        products = data.products;
+                        localStorage.setItem('edustore_products', JSON.stringify(products));
+                    }
+                    if (data.licenseLogs) {
+                        licenseLogs = data.licenseLogs;
+                        localStorage.setItem('edustore_license_logs', JSON.stringify(licenseLogs));
+                    }
+                    if (data.danaAccount) {
+                        danaAccount = data.danaAccount;
+                        localStorage.setItem('edustore_dana', JSON.stringify(danaAccount));
+                        document.getElementById('seller-dana-number').value = danaAccount.number;
+                        document.getElementById('seller-dana-name').value = danaAccount.name;
+                    }
+                    if (data.sellerWA) {
+                        sellerWA = data.sellerWA;
+                        localStorage.setItem('edustore_wa', sellerWA);
+                        document.getElementById('seller-wa-input').value = sellerWA;
+                    }
+                    if (data.promoCodes) {
+                        promoCodes = data.promoCodes;
+                        localStorage.setItem('edustore_promos', JSON.stringify(promoCodes));
+                    }
+                    if (data.commissionRate) {
+                        commissionRate = data.commissionRate;
+                        localStorage.setItem('edustore_commission_rate', String(commissionRate));
+                        document.getElementById('commission-rate-input').value = commissionRate;
+                        updateContributorSplitPreview();
+                    }
+                    if (data.pendingSubmissions) {
+                        pendingSubmissions = data.pendingSubmissions;
+                        localStorage.setItem('edustore_pending_contrib', JSON.stringify(pendingSubmissions));
+                    }
+                    renderProducts();
+                    renderAdminProductList();
+                    renderLicenseLogs();
+                    renderAdminPromoList();
+                    renderContributorAdminPanel();
+                    showToast('Data toko berhasil dipulihkan dari file backup!');
+                } catch (err) {
+                    showToast('Format file backup JSON tidak valid!');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function addPromoCode() {
+            const code = document.getElementById('new-promo-code').value.trim().toUpperCase();
+            const type = document.getElementById('new-promo-type').value;
+            const value = parseInt(document.getElementById('new-promo-value').value, 10);
+            if (!code || !value || value <= 0) {
+                showToast('Isi kode dan nominal/persen diskon dengan benar!');
+                return;
+            }
+            promoCodes = promoCodes.filter(p => p.code !== code);
+            promoCodes.push({ code, type, value });
+            localStorage.setItem('edustore_promos', JSON.stringify(promoCodes));
+            document.getElementById('new-promo-code').value = '';
+            document.getElementById('new-promo-value').value = '';
+            renderAdminPromoList();
+            showToast(`Voucher "${code}" berhasil ditambahkan!`);
+        }
+
+        function deletePromoCode(code) {
+            promoCodes = promoCodes.filter(p => p.code !== code);
+            localStorage.setItem('edustore_promos', JSON.stringify(promoCodes));
+            renderAdminPromoList();
+            showToast(`Voucher "${code}" dihapus.`);
+        }
+
+        function renderAdminPromoList() {
+            const container = document.getElementById('admin-promo-list');
+            if (!container) return;
+            container.innerHTML = promoCodes.map(p => `
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white border border-purple-200 rounded-lg text-[11px] font-mono font-bold text-purple-900">
+                    ${p.code} (${p.type === 'percent' ? p.value + '%' : formatRupiah(p.value)})
+                    <button type="button" onclick="deletePromoCode('${p.code}')" class="text-rose-500 hover:text-rose-700 font-sans">×</button>
+                </span>
+            `).join('');
+        }
+
+        // --- PORTAL MITRA KONTRIBUTOR & KALKULATOR KOMISI OTOMATIS ---
+        function updateContributorSplitPreview() {
+            const creatorPct = 100 - commissionRate;
+            const rateLabel = document.getElementById('public-commission-rate');
+            const badge = document.getElementById('creator-share-badge');
+            if (rateLabel) rateLabel.textContent = `${creatorPct}% Kreator : ${commissionRate}% SSS EduTech`;
+            if (badge) badge.textContent = `Kreator ${creatorPct}% • Toko ${commissionRate}%`;
+
+            const priceInput = document.getElementById('contrib-price');
+            if (!priceInput) return;
+            const price = Math.max(0, parseInt(priceInput.value, 10) || 0);
+            const platformFee = Math.round(price * (commissionRate / 100));
+            const creatorNet = price - platformFee;
+            document.getElementById('contrib-net-preview').textContent = formatRupiah(creatorNet);
+            document.getElementById('contrib-fee-preview').textContent = formatRupiah(platformFee);
+        }
+
+        function submitContributorProduct(e) {
+            e.preventDefault();
+            const author = document.getElementById('contrib-name').value.trim();
+            const contact = document.getElementById('contrib-contact').value.trim();
+            const title = document.getElementById('contrib-title').value.trim();
+            const category = document.getElementById('contrib-category').value;
+            const level = document.getElementById('contrib-level').value;
+            const price = parseInt(document.getElementById('contrib-price').value, 10);
+            const link = document.getElementById('contrib-link').value.trim();
+            const description = document.getElementById('contrib-desc').value.trim();
+
+            const submission = {
+                id: 'sub-' + Date.now(),
+                author,
+                contact,
+                title,
+                category,
+                level,
+                price,
+                link,
+                description,
+                submittedAt: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+            };
+
+            pendingSubmissions.unshift(submission);
+            localStorage.setItem('edustore_pending_contrib', JSON.stringify(pendingSubmissions));
+            e.target.reset();
+            document.getElementById('contrib-price').value = 75000;
+            updateContributorSplitPreview();
+            showToast('Pengajuan produk berhasil dikirim! Menunggu verifikasi Admin.');
+
+            const msg = `Halo Admin *SSS EduTech*, saya mengajukan karya *${category}* sebagai Mitra Kontributor:\n\n` +
+                `*Kreator:* ${author} (${contact})\n` +
+                `*Judul:* ${title} (${level})\n` +
+                `*Harga Jual:* ${formatRupiah(price)} (Bagi hasil ${100 - commissionRate}% Kreator : ${commissionRate}% Toko)\n` +
+                `*Link File:* ${link}\n\n` +
+                `Mohon ditinjau di Panel Admin agar tayang di katalog. Terima kasih!`;
+            window.open(`https://wa.me/${sellerWA}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function saveCommissionRate() {
+            const val = parseInt(document.getElementById('commission-rate-input').value, 10);
+            if (isNaN(val) || val < 1 || val > 90) {
+                showToast('Masukkan persentase komisi antara 1% - 90%!');
+                return;
+            }
+            commissionRate = val;
+            localStorage.setItem('edustore_commission_rate', String(commissionRate));
+            updateContributorSplitPreview();
+            renderContributorAdminPanel();
+            showToast(`Komisi platform diatur ke ${commissionRate}%!`);
+        }
+
+        function approveContributorSubmission(subId) {
+            const sub = pendingSubmissions.find(s => s.id === subId);
+            if (!sub) return;
+
+            const approvedProd = {
+                id: 'mitra-' + Date.now(),
+                title: sub.title,
+                category: sub.category,
+                level: sub.level,
+                price: sub.price,
+                rating: 5.0,
+                sold: 0,
+                author: sub.author,
+                authorContact: sub.contact,
+                driveLink: sub.link,
+                format: 'HTML5 / APK (Mitra Kontributor)',
+                image: `https://placehold.co/600x400/045D56/FFD000?text=${encodeURIComponent(sub.title.substring(0, 20))}`,
+                description: sub.description,
+                features: [
+                    `Karya Resmi Mitra: ${sub.author}`,
+                    'Lisensi 1–3 Perangkat Ber-Watermark',
+                    'Terverifikasi Kualitas oleh SSS EduTech'
+                ],
+                demoQuestion: {
+                    q: `Simulasi Kuis Interaktif untuk "${sub.title}" karya ${sub.author}. Siap digunakan di kelas?`,
+                    options: ['Ya, Siap Digunakan!', 'Sangat Interaktif'],
+                    answer: 0,
+                    explanation: `Benar! Produk mitra ini telah lolos kurasi SSS EduTech.`
+                }
+            };
+
+            products.unshift(approvedProd);
+            localStorage.setItem('edustore_products', JSON.stringify(products));
+
+            pendingSubmissions = pendingSubmissions.filter(s => s.id !== subId);
+            localStorage.setItem('edustore_pending_contrib', JSON.stringify(pendingSubmissions));
+
+            renderProducts();
+            renderAdminProductList();
+            renderContributorAdminPanel();
+            showToast(`Produk "${sub.title}" disetujui & tayang di katalog!`);
+        }
+
+        function rejectContributorSubmission(subId) {
+            pendingSubmissions = pendingSubmissions.filter(s => s.id !== subId);
+            localStorage.setItem('edustore_pending_contrib', JSON.stringify(pendingSubmissions));
+            renderContributorAdminPanel();
+            showToast('Pengajuan kontributor ditolak/dihapus.');
+        }
+
+        function renderContributorAdminPanel() {
+            let totalComm = 0;
+            let totalPayout = 0;
+            orderHistory.forEach(o => {
+                totalComm += (o.platformCommission || 0);
+                totalPayout += (o.contributorPayout || 0);
+            });
+            const commEl = document.getElementById('admin-total-commission');
+            const payEl = document.getElementById('admin-total-payout');
+            if (commEl) commEl.textContent = formatRupiah(totalComm);
+            if (payEl) payEl.textContent = formatRupiah(totalPayout);
+
+            const countEl = document.getElementById('pending-contrib-count');
+            const listEl = document.getElementById('pending-contrib-list');
+            if (!countEl || !listEl) return;
+
+            countEl.textContent = pendingSubmissions.length;
+            if (pendingSubmissions.length === 0) {
+                listEl.innerHTML = `<p class="text-slate-500 text-center py-2 bg-white rounded-xl border border-teal-100">Belum ada pengajuan produk kontributor baru.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = pendingSubmissions.map(sub => {
+                const fee = Math.round(sub.price * (commissionRate / 100));
+                const net = sub.price - fee;
+                return `
+                    <div class="p-2.5 bg-white rounded-xl border border-teal-200 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <p class="font-bold text-slate-900 truncate">${sub.title} <span class="text-brand-600">(${formatRupiah(sub.price)})</span></p>
+                            <p class="text-[11px] text-slate-600 truncate">Oleh: ${sub.author} (${sub.contact}) • ${sub.category} ${sub.level}</p>
+                            <p class="text-[10px] text-emerald-700 font-semibold">Kreator: ${formatRupiah(net)} | Komisi Toko: ${formatRupiah(fee)}</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <a href="${sub.link}" target="_blank" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold" title="Cek File">Cek</a>
+                            <button type="button" onclick="approveContributorSubmission('${sub.id}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold">Setujui</button>
+                            <button type="button" onclick="rejectContributorSubmission('${sub.id}')" class="px-2 py-1 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-lg font-bold">×</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function copyGeneratedToken() {
+            const val = document.getElementById('gen-token-output').value;
+            if (!val) {
+                showToast('Terbitkan kode lisensi terlebih dahulu!');
+                return;
+            }
+            copyTextFallback(val, `Kode lisensi "${val}" berhasil disalin!`);
+        }
+
+        function deleteLicenseLog(idx) {
+            licenseLogs.splice(idx, 1);
+            localStorage.setItem('edustore_license_logs', JSON.stringify(licenseLogs));
+            renderLicenseLogs();
+            showToast('Catatan lisensi dihapus.');
+        }
+
+        function renderLicenseLogs() {
+            document.getElementById('license-log-count').textContent = licenseLogs.length;
+            const list = document.getElementById('license-log-list');
+            if (licenseLogs.length === 0) {
+                list.innerHTML = `<p class="text-slate-400 text-center py-3">Belum ada riwayat penerbitan kode lisensi.</p>`;
+                return;
+            }
+            list.innerHTML = licenseLogs.map((log, idx) => `
+                <div class="flex items-center justify-between p-2.5 bg-white rounded-xl border border-slate-200">
+                    <div class="min-w-0 pr-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-mono font-bold text-brand-700">${log.token}</span>
+                            <span class="px-1.5 py-0.5 bg-amber-100 text-amber-800 rounded text-[10px] font-bold">${(log.devices || []).length}/${log.limit} Perangkat</span>
+                        </div>
+                        <p class="text-slate-700 font-semibold truncate mt-0.5">${log.buyer} <span class="font-normal text-slate-500">(${log.email})</span></p>
+                        <p class="text-[10px] text-slate-400">Diterbitkan: ${log.date}</p>
+                    </div>
+                    <button onclick="deleteLicenseLog(${idx})" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg shrink-0" title="Cabut / Hapus Lisensi">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function addNewProduct(e) {
+            e.preventDefault();
+            const title = document.getElementById('new-title').value.trim();
+            const category = document.getElementById('new-category').value;
+            const level = document.getElementById('new-level').value;
+            const price = parseInt(document.getElementById('new-price').value, 10);
+            const format = document.getElementById('new-format').value.trim() || 'HTML5 & APK';
+            const image = document.getElementById('new-image').value.trim() || `https://placehold.co/600x400/045D56/FFD000?text=${encodeURIComponent(title.substring(0, 20))}`;
+            const description = document.getElementById('new-desc').value.trim();
+
+            const newProd = {
+                id: 'prod-' + Date.now(),
+                title,
+                category,
+                level,
+                price,
+                rating: 5.0,
+                sold: 1,
+                format,
+                image,
+                description,
+                features: ['Media Pembelajaran Interaktif Siap Pakai', 'Lisensi 1–3 Perangkat Ber-Watermark', 'Panduan Penggunaan Lengkap'],
+                demoQuestion: {
+                    q: `Contoh Kuis Interaktif untuk "${title}". Apakah media ini siap digunakan di kelas?`,
+                    options: ['Ya, Sangat Siap!', 'Bisa untuk Belajar Mandiri'],
+                    answer: 0,
+                    explanation: 'Benar! Media ini dirancang interaktif untuk pembelajaran di kelas maupun mandiri.'
+                }
+            };
+
+            products.unshift(newProd);
+            localStorage.setItem('edustore_products', JSON.stringify(products));
+            e.target.reset();
+            renderProducts();
+            renderAdminProductList();
+            showToast('Produk baru berhasil ditambahkan ke katalog!');
+        }
+
+        function deleteProduct(id) {
+            products = products.filter(p => p.id !== id);
+            localStorage.setItem('edustore_products', JSON.stringify(products));
+            renderProducts();
+            renderAdminProductList();
+            showToast('Produk dihapus dari katalog.');
+        }
+
+        function resetDefaultProducts() {
+            products = [...defaultProducts];
+            localStorage.setItem('edustore_products', JSON.stringify(products));
+            renderProducts();
+            renderAdminProductList();
+            showToast('Katalog dikembalikan ke produk bawaan.');
+        }
+
+        function renderAdminProductList() {
+            document.getElementById('admin-product-count').textContent = products.length;
+            const list = document.getElementById('admin-product-list');
+            list.innerHTML = products.map(p => `
+                <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-200 text-xs">
+                    <div class="min-w-0 pr-2">
+                        <p class="font-bold text-slate-800 truncate">${p.title}</p>
+                        <p class="text-slate-500">${p.category} • ${p.level} • ${formatRupiah(p.price)}</p>
+                    </div>
+                    <button onclick="deleteProduct('${p.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg shrink-0" title="Hapus Produk">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // --- 9. TOAST NOTIFICATION ---
+        let toastTimeout;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
