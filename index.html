@@ -682,7 +682,7 @@
                             <button type="button" onclick="copyExactAmount()" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-bold rounded-lg">Salin Nominal</button>
                         </div>
                         <div id="display-dana-qr-wrapper" class="hidden pt-2 border-t border-sky-200/70 text-center">
-                            <img id="display-dana-qr-img" src="" alt="QR Code DANA" class="w-36 h-36 mx-auto rounded-xl border border-sky-200 object-contain bg-white p-1">
+                            <img id="display-dana-qr-img" src="" referrerpolicy="no-referrer" alt="QR Code DANA" class="w-36 h-36 mx-auto rounded-xl border border-sky-200 object-contain bg-white p-1">
                             <p class="text-[10px] text-sky-700 mt-1">Scan QR di atas menggunakan aplikasi DANA / QRIS</p>
                         </div>
                     </div>
@@ -922,8 +922,8 @@
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">URL Gambar Sampul Produk (Opsional)</label>
-                            <input type="url" id="new-image" placeholder="https://arkamumar75-debug.github.io/sss-edutech/gambar.png" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">URL Gambar Sampul Produk (GitHub / Google Drive)</label>
+                            <input type="url" id="new-image" placeholder="https://drive.google.com/file/d/... atau https://.../gambar.png" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">URL Sampel Gratis (Opsional, jika harga Rp 0)</label>
@@ -1003,8 +1003,8 @@
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             <div>
-                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">URL Gambar Sampul</label>
-                                <input type="url" id="edit-image" placeholder="https://..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-amber-300 bg-white">
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">URL Gambar Sampul (GitHub / Google Drive)</label>
+                                <input type="url" id="edit-image" placeholder="https://drive.google.com/file/d/..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-amber-300 bg-white">
                             </div>
                             <div>
                                 <label class="block text-[11px] font-semibold text-slate-700 mb-1">URL Sampel Gratis (Jika Rp 0)</label>
@@ -1169,6 +1169,22 @@
             return trimmed.replace(/\/u\/\d+\//g, '/');
         }
 
+        function normalizeImageUrl(rawUrl, fallbackText = 'SSS+EduTech') {
+            const clean = String(rawUrl || '').trim();
+            if (!clean) {
+                return `https://placehold.co/600x400/045D56/FFD000?text=${encodeURIComponent(String(fallbackText).slice(0, 22))}`;
+            }
+            const fileMatch = clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (fileMatch && fileMatch[1]) {
+                return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
+            }
+            const idMatch = clean.match(/drive\.google\.com\/(?:open|uc)\?.*id=([a-zA-Z0-9_-]+)/);
+            if (idMatch && idMatch[1]) {
+                return `https://lh3.googleusercontent.com/d/${idMatch[1]}`;
+            }
+            return clean;
+        }
+
         // --- 1. DEFAULT DATA KATALOG PRODUK (BERSIH UNTUK INPUT MANUAL ADMIN / GOOGLE SHEETS) ---
         const DEFAULT_PRODUCTS = [];
 
@@ -1176,7 +1192,7 @@
         const DEFAULT_SETTINGS = {
             waNumber: '6285157888789',
             danaNumber: '0851-5788-8789',
-            danaOwner: 'a.n. Arkam',
+            danaOwner: 'a.n. ARKAM',
             danaQrUrl: 'https://arkamumar75-debug.github.io/sss-edutech/qr-dana.png',
             gasWebAppUrl: 'https://script.google.com/macros/s/AKfycbzApI7yanVwqVIBOPRuZJECE8k6sCWqidCDRb9k1jk8cChvwG_-_HIS7XNEGodvtyg82A/exec',
             adminPin: '123456'
@@ -1257,7 +1273,10 @@
                 const data = await res.json();
                 if (data && data.status === 'success') {
                     if (Array.isArray(data.products)) {
-                        products = data.products;
+                        products = data.products.map(p => ({
+                            ...p,
+                            image: normalizeImageUrl(p.image, p.title || 'SSS EduTech')
+                        }));
                         saveProducts();
                         renderProducts();
                         if (!document.getElementById('admin-modal').classList.contains('hidden')) {
@@ -1409,7 +1428,7 @@
             if (benefitText) benefitText.textContent = loyalty.nextBenefit;
             if (counterText) counterText.textContent = `Riwayat Transaksi: ${loyalty.orderCount}x Pembelian`;
 
-            // Render Status Pesanan Saya (Privasi Terjaga: hanya tampil jika email cocok)
+            // Render Status Pesanan Saya (Privasi Terjaga)
             const ordersVault = document.getElementById('member-orders-vault');
             if (ordersVault) {
                 if (!email) {
@@ -1645,13 +1664,13 @@
                                 ? 'bg-teal-700 text-gold-400'
                                 : 'bg-emerald-700 text-white';
                 const categoryLabel = isFree ? '🎁 SAMPEL GRATIS' : p.category === 'Bundle' ? 'Paket Hemat' : p.category;
-                const safeImg = p.image || 'https://placehold.co/600x400/045D56/FFD000?text=SSS+EduTech';
+                const safeImg = normalizeImageUrl(p.image, p.title || 'SSS EduTech');
 
                 return `
                 <article class="bg-white rounded-2xl border ${isFree ? 'border-amber-300 ring-1 ring-amber-200/60' : 'border-slate-200/90'} overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
                     <div>
                         <div class="relative aspect-video bg-slate-100 overflow-hidden">
-                            <img src="${safeImg}" alt="${p.title}" onerror="this.src='https://placehold.co/600x400/045D56/FFD000?text=SSS+EduTech'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <img src="${safeImg}" referrerpolicy="no-referrer" alt="${p.title}" onerror="this.onerror=null;this.src='https://placehold.co/600x400/045D56/FFD000?text=SSS+EduTech'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                             <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shadow-sm ${badgeColor}">${categoryLabel}</span>
                                 <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/95 text-slate-800 shadow-sm">${p.level}</span>
@@ -1712,13 +1731,14 @@
             const p = products.find(item => item.id === id);
             if (!p) return;
             const isFree = Number(p.price) === 0 || p.isFreeSample;
+            const safeImg = normalizeImageUrl(p.image, p.title || 'SSS EduTech');
             const featuresHtml = (p.features || ['Format Digital Siap Pakai', 'Panduan Penggunaan Lengkap']).map(f =>
                 `<li class="flex items-center gap-2 text-xs text-slate-600"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0"></i>${f}</li>`
             ).join('');
 
             document.getElementById('detail-modal-body').innerHTML = `
                 <div class="relative">
-                    <img src="${p.image || 'https://placehold.co/600x400/045D56/FFD000?text=SSS+EduTech'}" onerror="this.src='https://placehold.co/600x400/045D56/FFD000?text=SSS+EduTech'" class="w-full h-52 object-cover">
+                    <img src="${safeImg}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://placehold.co/600x400/045D56/FFD000?text=SSS+EduTech'" class="w-full h-52 object-cover">
                     <button type="button" onclick="closeDetailModal()" class="absolute top-3 right-3 p-2 bg-slate-900/60 hover:bg-slate-900 text-white rounded-full"><i data-lucide="x" class="w-4 h-4"></i></button>
                 </div>
                 <div class="p-6 space-y-4">
@@ -2023,7 +2043,7 @@
             const qrWrap = document.getElementById('display-dana-qr-wrapper');
             const qrImg = document.getElementById('display-dana-qr-img');
             if (storeSettings.danaQrUrl && qrWrap && qrImg) {
-                qrImg.src = storeSettings.danaQrUrl;
+                qrImg.src = normalizeImageUrl(storeSettings.danaQrUrl, 'QR DANA');
                 qrWrap.classList.remove('hidden');
             } else if (qrWrap) {
                 qrWrap.classList.add('hidden');
@@ -2651,7 +2671,7 @@
                 rating: 5.0,
                 sold: 1,
                 format: 'Karya Mitra Terkurasi',
-                image: `https://placehold.co/600x400/045D56/FFD000?text=${encodeURIComponent(sub.title.slice(0, 20))}`,
+                image: normalizeImageUrl('', sub.title),
                 description: sub.description,
                 features: [`Karya Resmi Mitra: ${sub.authorName}`, 'Telah Dikurasi Tim SSS EduTech', 'Lisensi Resmi 1–3 Perangkat']
             };
@@ -2692,7 +2712,7 @@
                 rating: 5.0,
                 sold: 0,
                 format,
-                image: customImg || `https://placehold.co/600x400/045D56/FFD000?text=${encodeURIComponent(title.slice(0, 22))}`,
+                image: normalizeImageUrl(customImg, title),
                 description: desc,
                 features: ['Konten Kurikulum Merdeka Terbaru', 'Siap Pakai di Kelas & Daring', 'Gratis Panduan Penggunaan', 'Dukungan Teknis SSS EduTech']
             };
@@ -2719,7 +2739,7 @@
             document.getElementById('edit-level').value = p.level || 'SD / MI';
             document.getElementById('edit-price').value = Number(p.price) || 0;
             document.getElementById('edit-format').value = p.format || '';
-            document.getElementById('edit-image').value = (p.image && !p.image.includes('placehold.co')) ? p.image : (p.image || '');
+            document.getElementById('edit-image').value = (p.image && !p.image.includes('placehold.co')) ? p.image : '';
             document.getElementById('edit-sample-url').value = p.sampleUrl || '';
             document.getElementById('edit-desc').value = p.description || '';
 
@@ -2758,7 +2778,7 @@
                 isFreeSample: price === 0,
                 sampleUrl: sampleUrlRaw ? sanitizeDriveLink(sampleUrlRaw) : (products[idx].sampleUrl || 'https://drive.google.com'),
                 format,
-                image: customImg || `https://placehold.co/600x400/045D56/FFD000?text=${encodeURIComponent(title.slice(0, 22))}`,
+                image: normalizeImageUrl(customImg, title),
                 description: desc
             };
 
@@ -2821,10 +2841,12 @@
                 list.innerHTML = `<div class="p-4 bg-white text-center text-xs text-slate-400 italic">Belum ada produk aktif. Tambahkan produk melalui formulir #7 di atas.</div>`;
                 return;
             }
-            list.innerHTML = products.map(p => `
+            list.innerHTML = products.map(p => {
+                const thumbImg = normalizeImageUrl(p.image, 'SSS');
+                return `
                 <div class="p-3 bg-white flex items-center justify-between gap-2 text-xs">
                     <div class="flex items-center gap-2.5 min-w-0">
-                        <img src="${p.image || 'https://placehold.co/120x80/045D56/FFD000?text=SSS'}" onerror="this.src='https://placehold.co/120x80/045D56/FFD000?text=SSS'" class="w-11 h-8 rounded-lg object-cover border border-slate-200 shrink-0">
+                        <img src="${thumbImg}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://placehold.co/120x80/045D56/FFD000?text=SSS'" class="w-11 h-8 rounded-lg object-cover border border-slate-200 shrink-0">
                         <div class="min-w-0">
                             <p class="font-bold text-slate-900 truncate">${p.title}</p>
                             <p class="text-slate-500">${p.category} • ${p.level} • ${formatRupiah(p.price)}</p>
@@ -2834,8 +2856,8 @@
                         <button type="button" onclick="startEditProduct('${p.id}')" class="px-2.5 py-1 bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 rounded-lg font-bold">Edit</button>
                         <button type="button" onclick="confirmDeleteProductBtn(this, '${p.id}')" class="px-2.5 py-1 text-rose-600 hover:bg-rose-50 rounded-lg font-semibold">Hapus</button>
                     </div>
-                </div>
-            `).join('');
+                </div>`;
+            }).join('');
         }
 
         // --- 10. MODAL FAQ ---
