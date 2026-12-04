@@ -1260,9 +1260,9 @@
 
         // --- 2. STATE MANAGEMENT ---
         const DEFAULT_SETTINGS = {
-            waNumber: '6285157888789',
-            danaNumber: '0851-5788-8789',
-            danaOwner: 'a.n. Arkam SSS EduTech Official',
+            waNumber: '6281234567890',
+            danaNumber: '0812-3456-7890',
+            danaOwner: 'a.n. SSS EduTech Official',
             danaQrUrl: '',
             gasWebAppUrl: 'https://script.google.com/macros/s/AKfycbzApI7yanVwqVIBOPRuZJECE8k6sCWqidCDRb9k1jk8cChvwG_-_HIS7XNEGodvtyg82A/exec',
             adminPin: '123456'
@@ -1305,6 +1305,7 @@
         let currentInvoiceId = generateInvoiceCode();
         let currentUniqueCode = Math.floor(Math.random() * 899) + 101;
         let activeCertificateData = null;
+        let activeProcessingOrderId = null;
 
         function getDeviceFingerprint() {
             let devId = safeStorage.getItem('sss_edutech_device_id');
@@ -1442,13 +1443,23 @@
                 ordersVault.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">Belum ada riwayat pesanan tercatat untuk akun ini.</div>`;
             } else {
                 ordersVault.innerHTML = myOrders.map(o => {
-                    const isVerified = licenses.some(l => (l.email || '').toLowerCase() === (o.buyerEmail || '').toLowerCase() && o.items.some(it => l.productTitle.includes(it.slice(0, 12))));
+                    const orderEmail = (o.buyerEmail || '').trim().toLowerCase();
+                    const isVerified = licenses.some(l => {
+                        const licEmail = (l.email || '').trim().toLowerCase();
+                        if (!licEmail || licEmail !== orderEmail) return false;
+                        if (l.orderId && l.orderId === o.id) return true;
+                        const licTitle = (l.productTitle || '').trim().toLowerCase();
+                        return Array.isArray(o.items) && o.items.some(it => {
+                            const itemClean = String(it || '').trim().toLowerCase();
+                            return itemClean && (licTitle === itemClean || licTitle.includes(itemClean) || itemClean.includes(licTitle));
+                        });
+                    });
                     return `
-                        <div class="p-3 rounded-2xl bg-slate-50 border ${isVerified ? 'border-emerald-200' : 'border-amber-300 bg-amber-50/40'} text-xs space-y-1.5">
+                        <div class="p-3 rounded-2xl ${isVerified ? 'bg-emerald-50/60 border-emerald-300' : 'bg-amber-50/40 border-amber-300'} border text-xs space-y-1.5 transition-all">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="font-mono font-bold text-slate-800">${o.id}</span>
                                 ${isVerified
-                                    ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">✓ Selesai & Token Terbit</span>`
+                                    ? `<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold">✓ Selesai & Token Terbit</span>`
                                     : `<span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 text-[10px] font-bold flex items-center gap-1">⏳ Order Sementara Diproses</span>`
                                 }
                             </div>
@@ -1521,9 +1532,14 @@
                     }
                     if (Array.isArray(data.licenses) && data.licenses.length > 0) {
                         data.licenses.forEach(cloudLic => {
-                            const exists = licenses.find(l => l.key === cloudLic.key);
+                            const cleanCloudKey = String(cloudLic.key || '').trim().toUpperCase();
+                            const exists = licenses.find(l => String(l.key || '').trim().toUpperCase() === cleanCloudKey);
                             if (!exists) {
-                                licenses.unshift(cloudLic);
+                                licenses.unshift({
+                                    ...cloudLic,
+                                    key: cleanCloudKey,
+                                    email: String(cloudLic.email || '').trim().toLowerCase()
+                                });
                             }
                         });
                         saveLicensesToStorage();
@@ -2166,24 +2182,40 @@
             showToast('Data lisensi demo diisi. Klik Verifikasi!');
         }
 
-        function verifyLicenseKey(e) {
+        async function verifyLicenseKey(e) {
             if (e && e.preventDefault) e.preventDefault();
             const email = document.getElementById('act-email').value.trim().toLowerCase();
             const key = document.getElementById('act-key').value.trim().toUpperCase();
             const panel = document.getElementById('activation-result-panel');
 
-            const lic = licenses.find(item => item.key === key && item.email.toLowerCase() === email);
+            let lic = licenses.find(item =>
+                String(item.key || '').trim().toUpperCase() === key &&
+                String(item.email || '').trim().toLowerCase() === email
+            );
+
+            // Jika belum ada di cache lokal HP pembeli, tarik data terbaru dari Google Sheets lalu cek ulang
+            if (!lic && (storeSettings.gasWebAppUrl || '').trim()) {
+                panel.className = 'lg:col-span-6 bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-center text-center space-y-2';
+                panel.innerHTML = `<p class="text-xs font-semibold text-brand-700">Memeriksa lisensi di server SSS EduTech...</p>`;
+                await syncFromGoogleSheets(false);
+                lic = licenses.find(item =>
+                    String(item.key || '').trim().toUpperCase() === key &&
+                    String(item.email || '').trim().toLowerCase() === email
+                );
+            }
+
             if (!lic) {
                 panel.className = 'lg:col-span-6 bg-rose-50 p-5 rounded-2xl border border-rose-200 flex flex-col justify-center text-center space-y-2';
                 panel.innerHTML = `
                     <i data-lucide="x-circle" class="w-10 h-10 text-rose-500 mx-auto"></i>
                     <h4 class="font-display font-bold text-sm text-rose-900">Kode Lisensi Tidak Valid</h4>
-                    <p class="text-xs text-rose-700">Pastikan kombinasi Email Pembeli dan Kode Lisensi sesuai dengan yang dikirimkan oleh Admin SSS EduTech.</p>
+                    <p class="text-xs text-rose-700">Pastikan kombinasi Email Pembeli dan Kode Lisensi sesuai dengan yang dikirimkan oleh Admin SSS EduTech (tanpa spasi berlebih).</p>
                 `;
                 refreshIcons();
                 return;
             }
 
+            if (!Array.isArray(lic.registeredDevices)) lic.registeredDevices = [];
             if (!lic.registeredDevices.includes(CURRENT_DEVICE_ID)) {
                 if (lic.registeredDevices.length >= lic.maxDevices) {
                     panel.className = 'lg:col-span-6 bg-amber-50 p-5 rounded-2xl border border-amber-300 flex flex-col justify-center text-center space-y-2';
@@ -2197,6 +2229,16 @@
                 }
                 lic.registeredDevices.push(CURRENT_DEVICE_ID);
                 saveLicensesToStorage();
+            }
+
+            // Otomatis perbarui profil member & ubah status pesanan terkait dari kuning ke hijau
+            if (email && email !== 'guru.hebat@gmail.com') {
+                memberProfile = {
+                    name: lic.ownerName || memberProfile.name,
+                    email: email
+                };
+                saveMemberProfileStorage();
+                refreshMemberUI();
             }
 
             activeCertificateData = lic;
@@ -2221,7 +2263,7 @@
                 </div>
             `;
             refreshIcons();
-            showToast('Perangkat berhasil diaktivasi!');
+            showToast('Perangkat berhasil diaktivasi & status pesanan diperbarui!');
         }
 
         function openCertificateModal() {
@@ -2346,9 +2388,8 @@
             updateCartUI();
             if (storeSettings.gasWebAppUrl) {
                 syncFromGoogleSheets(true);
-            } else {
-                showToast('Pengaturan DANA & WhatsApp berhasil disimpan!');
             }
+            showToast('Pengaturan DANA, WhatsApp & Cloud berhasil disimpan!');
         }
 
         function generateAndSaveLicense() {
@@ -2370,6 +2411,7 @@
 
             const newLic = {
                 key: newKey,
+                orderId: activeProcessingOrderId || '',
                 ownerName,
                 email,
                 productTitle: prod.title,
@@ -2380,9 +2422,11 @@
             };
 
             licenses.unshift(newLic);
+            activeProcessingOrderId = null;
             saveLicensesToStorage();
             pushToGoogleSheets({ action: 'addLicense', license: newLic });
             renderAdminLicenseList();
+            renderAdminOrderList();
             refreshMemberUI();
             copyTextFallback(newKey, `Kode Lisensi ${newKey} diterbitkan & disalin!`);
         }
@@ -2395,7 +2439,7 @@
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
                             <span class="font-mono font-bold text-brand-700">${l.key}</span>
-                            <span class="text-[10px] px-1.5 py-0.5 bg-slate-100 rounded text-slate-600">${l.registeredDevices.length}/${l.maxDevices} dev</span>
+                            <span class="text-[10px] px-1.5 py-0.5 bg-slate-100 rounded text-slate-600">${(l.registeredDevices || []).length}/${l.maxDevices} dev</span>
                         </div>
                         <p class="font-semibold text-slate-800 truncate">${l.ownerName} (${l.email})</p>
                         <p class="text-[10px] text-slate-500 truncate">${l.productTitle}</p>
@@ -2415,6 +2459,8 @@
             licenses.splice(idx, 1);
             saveLicensesToStorage();
             renderAdminLicenseList();
+            renderAdminOrderList();
+            refreshMemberUI();
             showToast('Riwayat lisensi dihapus.');
         }
 
@@ -2457,31 +2503,60 @@
                 list.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada riwayat checkout tercatat.</p>`;
                 return;
             }
-            list.innerHTML = orders.map((o, idx) => `
-                <div class="p-2.5 bg-white rounded-xl border border-emerald-200/80 text-xs flex items-center justify-between gap-2">
+            list.innerHTML = orders.map((o, idx) => {
+                const orderEmail = (o.buyerEmail || '').trim().toLowerCase();
+                const matchedLic = licenses.find(l => {
+                    const licEmail = (l.email || '').trim().toLowerCase();
+                    if (!licEmail || licEmail !== orderEmail) return false;
+                    if (l.orderId && l.orderId === o.id) return true;
+                    const licTitle = (l.productTitle || '').trim().toLowerCase();
+                    return Array.isArray(o.items) && o.items.some(it => {
+                        const itemClean = String(it || '').trim().toLowerCase();
+                        return itemClean && (licTitle === itemClean || licTitle.includes(itemClean) || itemClean.includes(licTitle));
+                    });
+                });
+
+                return `
+                <div class="p-2.5 bg-white rounded-xl border ${matchedLic ? 'border-emerald-300 bg-emerald-50/30' : 'border-amber-200'} text-xs flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <div class="flex items-center gap-1.5">
+                        <div class="flex flex-wrap items-center gap-1.5">
                             <span class="font-mono font-bold text-brand-700">${o.id}</span>
                             <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">${o.paymentMethod}</span>
+                            ${matchedLic
+                                ? `<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">✓ Selesai (${matchedLic.key})</span>`
+                                : `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">⏳ Menunggu Token</span>`
+                            }
                         </div>
-                        <p class="font-semibold text-slate-800 truncate">${o.buyerName} (${o.buyerEmail})</p>
+                        <p class="font-semibold text-slate-800 truncate mt-0.5">${o.buyerName} (${o.buyerEmail})</p>
                         <p class="text-[10px] text-slate-500 truncate">${o.items.join(', ')}</p>
                     </div>
                     <div class="text-right shrink-0 flex flex-col items-end gap-1">
                         <span class="font-display font-extrabold text-emerald-700">${formatRupiah(o.total)}</span>
-                        <button type="button" onclick="quickFillLicenseFromOrder(${idx})" class="px-2 py-0.5 bg-brand-600 hover:bg-brand-700 text-white text-[10px] font-bold rounded-md">Proses</button>
+                        <div class="flex items-center gap-1">
+                            ${matchedLic
+                                ? `<button type="button" onclick="copyTextFallback('${matchedLic.key}', 'Token ${matchedLic.key} disalin!')" class="px-2 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-md">Salin Token</button>`
+                                : `<button type="button" onclick="quickFillLicenseFromOrder(${idx})" class="px-2 py-0.5 bg-brand-600 hover:bg-brand-700 text-white text-[10px] font-bold rounded-md">Proses</button>`
+                            }
+                        </div>
                     </div>
-                </div>
-            `).join('');
+                </div>`;
+            }).join('');
         }
 
         function quickFillLicenseFromOrder(idx) {
             const o = orders[idx];
             if (!o) return;
+            activeProcessingOrderId = o.id;
             document.getElementById('gen-buyer-name').value = o.buyerName;
             document.getElementById('gen-buyer-email').value = o.buyerEmail;
+            const prodSelect = document.getElementById('gen-product-id');
+            if (prodSelect && Array.isArray(o.items) && o.items.length > 0) {
+                const firstItem = String(o.items[0]).toLowerCase();
+                const matchedProd = products.find(p => p.title.toLowerCase().includes(firstItem) || firstItem.includes(p.title.toLowerCase()));
+                if (matchedProd) prodSelect.value = matchedProd.id;
+            }
             document.getElementById('gen-buyer-name').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            showToast(`Data ${o.buyerName} disalin ke form penerbitan lisensi (#3)!`);
+            showToast(`Data ${o.buyerName} & produk disalin ke form lisensi (#3)!`);
         }
 
         function clearOrderHistory() {
