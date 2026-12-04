@@ -323,9 +323,7 @@
                             <i data-lucide="clock" class="w-4 h-4 text-amber-500"></i>
                             Status Pesanan Saya
                         </h3>
-                        <div id="member-orders-vault" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
-                            <!-- Diisi otomatis oleh JS -->
-                        </div>
+                        <div id="member-orders-vault" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
                     </div>
 
                     <!-- Kolom Kanan: Koleksi Produk & Kode Lisensi Aktif -->
@@ -334,9 +332,7 @@
                             <i data-lucide="folder-check" class="w-4 h-4 text-emerald-600"></i>
                             Koleksi Produk & Token Lisensi Saya
                         </h3>
-                        <div id="member-licenses-vault" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
-                            <!-- Diisi otomatis oleh JS -->
-                        </div>
+                        <div id="member-licenses-vault" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
                     </div>
                 </div>
             </div>
@@ -867,7 +863,7 @@
                     </div>
                 </div>
 
-                <!-- 7. Tambah Produk Baru -->
+                <!-- 7. Tambah Produk Baru (Tersinkron ke Google Sheets) -->
                 <form onsubmit="handleAddProduct(event)" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
                     <h4 class="font-display font-bold text-sm text-slate-900">7. Tambah Produk MPI / Gim Edukasi Baru</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -897,7 +893,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Lisensi (Rp) *</label>
-                            <input type="number" id="new-price" required min="10000" step="5000" placeholder="75000" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200">
+                            <input type="number" id="new-price" required min="0" step="5000" placeholder="75000" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Format File / Platform</label>
@@ -919,7 +915,7 @@
                         <textarea id="new-desc" rows="2" required placeholder="Jelaskan fitur utama dan materi pembelajaran..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200"></textarea>
                     </div>
                     <button type="submit" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm">
-                        + Simpan ke Katalog
+                        + Simpan ke Katalog & Google Sheets
                     </button>
                 </form>
 
@@ -1353,7 +1349,6 @@
             const email = (memberProfile.email || '').trim().toLowerCase();
             const info = getMemberLoyaltyInfo(email);
 
-            // Header Badge
             const headerLabel = document.getElementById('header-member-label');
             if (headerLabel) {
                 if (info.discountPct > 0) {
@@ -1365,7 +1360,6 @@
                 }
             }
 
-            // Tab Akun & Aktivasi Card
             const badgeEl = document.getElementById('member-tier-badge');
             const nameEl = document.getElementById('member-display-name');
             const emailEl = document.getElementById('member-display-email');
@@ -1378,7 +1372,6 @@
             if (benefitEl) benefitEl.textContent = info.bonusText;
             if (counterEl) counterEl.textContent = `Riwayat Transaksi: ${info.orderCount}x Pembelian`;
 
-            // Auto-fill inputs
             if (memberProfile.name) {
                 const qName = document.getElementById('member-quick-name');
                 const bName = document.getElementById('buyer-name');
@@ -2015,7 +2008,6 @@
                 `;
             }).join('');
 
-            // Cek Diskon Loyalitas Member Otomatis
             const currentEmail = document.getElementById('buyer-email').value.trim().toLowerCase() || memberProfile.email;
             const loyaltyInfo = getMemberLoyaltyInfo(currentEmail);
             let loyaltyDiscountAmount = 0;
@@ -2081,7 +2073,6 @@
                 return;
             }
 
-            // Simpan Profil Member Langganan secara otomatis
             const loyaltyInfo = getMemberLoyaltyInfo(email);
             memberProfile = { name, email };
             saveMemberProfileStorage();
@@ -2137,7 +2128,6 @@
             const targetWa = storeSettings.waNumber.replace(/[^0-9]/g, '') || '6281234567890';
             const waUrl = `https://wa.me/${targetWa}?text=${encodeURIComponent(message)}`;
 
-            // Reset keranjang & tampilkan pesan balasan halus sistem ("Order Sementara Diproses")
             cart = [];
             currentInvoiceId = generateInvoiceCode();
             currentUniqueCode = Math.floor(Math.random() * 899) + 101;
@@ -2360,6 +2350,7 @@
 
             products.unshift(newProduct);
             saveProducts();
+            pushToGoogleSheets({ action: 'addProduct', product: newProduct });
             renderProducts();
             renderAdminContributorList();
             renderAdminProductList();
@@ -2714,6 +2705,7 @@
                 category,
                 level,
                 price,
+                isFreeSample: price === 0,
                 rating: 5.0,
                 sold: 1,
                 format,
@@ -2724,10 +2716,12 @@
 
             products.unshift(newProd);
             saveProducts();
+            pushToGoogleSheets({ action: 'addProduct', product: newProd });
             renderProducts();
             renderAdminProductList();
+            populateLicenseProductDropdown();
             e.target.reset();
-            showToast('Produk baru berhasil ditambahkan ke katalog!');
+            showToast('Produk baru berhasil disimpan & dikirim ke Google Sheets!');
         }
 
         function deleteProduct(id) {
