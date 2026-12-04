@@ -129,7 +129,6 @@
 
             <!-- Top Action Buttons -->
             <div class="flex items-center gap-1.5 sm:gap-2">
-                <!-- Member Badge Pill -->
                 <button type="button" onclick="switchTab('aktivasi')" id="header-member-pill" class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold text-amber-900 bg-amber-100/80 hover:bg-amber-200/80 border border-amber-300/70 rounded-xl transition-colors" title="Status Akun Member Langganan Guru">
                     <i data-lucide="crown" class="w-3.5 h-3.5 text-amber-600"></i>
                     <span id="header-member-label" class="max-w-[90px] sm:max-w-[130px] truncate">Member Guru</span>
@@ -155,7 +154,7 @@
     <!-- ==================== SINGLE-SCREEN APP VIEWPORT ==================== -->
     <main class="flex-1 overflow-y-auto overflow-x-hidden relative bg-slate-50">
 
-        <!-- VIEW 1: BERANDA (HERO COMPACT 1-LAYAR) -->
+        <!-- VIEW 1: BERANDA -->
         <section id="view-beranda" class="app-tab-panel min-h-full flex flex-col justify-between max-w-6xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
             <div class="my-auto py-2">
                 <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-50 via-white to-amber-50/70 border border-brand-100/90 p-5 sm:p-8 shadow-sm text-center space-y-4">
@@ -203,7 +202,7 @@
                 </div>
             </div>
 
-            <!-- Quick Feature Pills (Compact 3-Column Strip) -->
+            <!-- Quick Feature Pills -->
             <div class="grid grid-cols-3 gap-2.5 sm:gap-4 pt-2">
                 <button type="button" onclick="switchTab('katalog')" class="p-3 sm:p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 text-left transition-all shadow-2xs">
                     <div class="w-8 h-8 rounded-lg bg-brand-50 text-brand-600 flex items-center justify-center mb-2">
@@ -229,7 +228,7 @@
             </div>
         </section>
 
-        <!-- VIEW 2: KATALOG PRODUK (1-LAYAR TERSTRUKTUR) -->
+        <!-- VIEW 2: KATALOG PRODUK -->
         <section id="view-katalog" class="app-tab-panel hidden max-w-6xl mx-auto px-4 sm:px-6 py-4 space-y-4">
             <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-2xs space-y-2.5">
                 <div class="flex flex-col sm:flex-row gap-2">
@@ -288,7 +287,6 @@
 
         <!-- VIEW 3: AKUN MEMBER GURU, STATUS PESANAN & AKTIVASI LISENSI -->
         <section id="view-aktivasi" class="app-tab-panel hidden max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 space-y-5">
-            <!-- Kartu Profil Member Langganan Guru (Tanpa Password) -->
             <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
                 <div class="bg-gradient-to-r from-[#045D56] to-[#02332f] p-5 sm:p-6 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div class="space-y-1">
@@ -319,7 +317,6 @@
 
                 <!-- Status Pesanan Saya & Koleksi Lisensi Tersimpan -->
                 <div class="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5">
-                    <!-- Kolom Kiri: Status Pesanan ("Order Sementara Diproses") -->
                     <div class="lg:col-span-6 space-y-3">
                         <h3 class="font-display font-bold text-sm text-slate-900 flex items-center gap-1.5">
                             <i data-lucide="clock" class="w-4 h-4 text-amber-500"></i>
@@ -328,7 +325,6 @@
                         <div id="member-orders-vault" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
                     </div>
 
-                    <!-- Kolom Kanan: Koleksi Produk & Kode Lisensi Aktif -->
                     <div class="lg:col-span-6 space-y-3">
                         <h3 class="font-display font-bold text-sm text-slate-900 flex items-center gap-1.5">
                             <i data-lucide="folder-check" class="w-4 h-4 text-emerald-600"></i>
@@ -377,7 +373,7 @@
             </div>
         </section>
 
-        <!-- VIEW 4: PORTAL MITRA KONTRIBUTOR (1-LAYAR) -->
+        <!-- VIEW 4: PORTAL MITRA KONTRIBUTOR -->
         <section id="view-mitra" class="app-tab-panel hidden max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6">
             <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
                 <div class="bg-gradient-to-r from-[#045D56] to-[#034742] p-5 sm:p-6 text-white">
@@ -1291,6 +1287,9 @@
         ];
 
         let storeSettings = safeParseJSON(safeStorage.getItem('sss_edutech_settings'), { ...DEFAULT_SETTINGS });
+        if (DEFAULT_SETTINGS.gasWebAppUrl && !storeSettings.gasWebAppUrl) {
+            storeSettings.gasWebAppUrl = DEFAULT_SETTINGS.gasWebAppUrl;
+        }
         let products = safeParseJSON(safeStorage.getItem('sss_edutech_products'), [...DEFAULT_PRODUCTS]);
         let vouchers = safeParseJSON(safeStorage.getItem('sss_edutech_vouchers'), [...DEFAULT_VOUCHERS]);
         let orders = safeParseJSON(safeStorage.getItem('sss_edutech_orders'), []);
@@ -1607,7 +1606,7 @@
             showToast(successMsg);
         }
 
-        // --- 3. TAB NAVIGATION (SINGLE-SCREEN APP) ---
+        // --- 3. TAB NAVIGATION ---
         function switchTab(tabName) {
             ['beranda', 'katalog', 'aktivasi', 'mitra'].forEach(t => {
                 const viewEl = document.getElementById(`view-${t}`);
@@ -2624,6 +2623,11 @@
         function deleteProduct(id) {
             products = products.filter(p => p.id !== id);
             saveProducts();
+            const url = (storeSettings.gasWebAppUrl || '').trim();
+            if (url) {
+                const sep = url.includes('?') ? '&' : '?';
+                fetch(`${url}${sep}action=deleteProduct&id=${encodeURIComponent(id)}`).catch(() => {});
+            }
             renderProducts();
             renderAdminProductList();
             showToast('Produk dihapus dari katalog.');
