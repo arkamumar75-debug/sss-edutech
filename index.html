@@ -98,7 +98,7 @@
 <body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-700 min-h-screen flex flex-col">
 
     <!-- ==================== TOP APP BAR ==================== -->
-    <header class="sticky top-0 shrink-0 z-40 glass-nav border-b border-slate-200/80 shadow-xs">
+    <header class="sticky top-0 shrink-0 z-40 glass-nav border-b border-slate-200/80 shadow-sm">
         <div class="max-w-6xl mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
             <!-- Brand Logo -->
             <button type="button" onclick="switchTab('beranda')" class="flex items-center gap-2.5 text-left group focus:outline-none">
@@ -188,7 +188,7 @@
                 <!-- Banner Program Loyalitas Member Guru -->
                 <div class="max-w-xl mx-auto p-3.5 rounded-2xl bg-gradient-to-r from-amber-100/80 via-amber-50 to-teal-50 border border-amber-300/70 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-left">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-amber-500 text-[#02332f] flex items-center justify-center shrink-0 font-bold shadow-xs">
+                        <div class="w-9 h-9 rounded-xl bg-amber-500 text-[#02332f] flex items-center justify-center shrink-0 font-bold shadow-sm">
                             <i data-lucide="award" class="w-4 h-4"></i>
                         </div>
                         <div>
@@ -202,7 +202,7 @@
 
             <!-- Quick Feature Pills -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
-                <button type="button" onclick="switchTab('katalog')" class="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 text-left transition-all shadow-xs flex items-center sm:block gap-3">
+                <button type="button" onclick="switchTab('katalog')" class="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 text-left transition-all shadow-sm flex items-center sm:block gap-3">
                     <div class="w-9 h-9 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center sm:mb-2 shrink-0">
                         <i data-lucide="monitor-play" class="w-4 h-4"></i>
                     </div>
@@ -211,7 +211,7 @@
                         <p class="text-[11px] text-slate-500">Mendukung HP, Laptop & Papan IFP</p>
                     </div>
                 </button>
-                <button type="button" onclick="switchTab('aktivasi')" class="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 text-left transition-all shadow-xs flex items-center sm:block gap-3">
+                <button type="button" onclick="switchTab('aktivasi')" class="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 text-left transition-all shadow-sm flex items-center sm:block gap-3">
                     <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center sm:mb-2 shrink-0">
                         <i data-lucide="shield-check" class="w-4 h-4"></i>
                     </div>
@@ -220,7 +220,7 @@
                         <p class="text-[11px] text-slate-500">Koleksi Produk & Diskon Member</p>
                     </div>
                 </button>
-                <button type="button" onclick="switchTab('mitra')" class="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 text-left transition-all shadow-xs flex items-center sm:block gap-3">
+                <button type="button" onclick="switchTab('mitra')" class="p-4 rounded-2xl bg-white border border-slate-200/80 hover:border-brand-300 text-left transition-all shadow-sm flex items-center sm:block gap-3">
                     <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center sm:mb-2 shrink-0">
                         <i data-lucide="coins" class="w-4 h-4"></i>
                     </div>
@@ -234,7 +234,7 @@
 
         <!-- VIEW 2: KATALOG PRODUK -->
         <section id="view-katalog" class="app-tab-panel hidden max-w-6xl mx-auto px-4 sm:px-6 py-4 space-y-4">
-            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-xs space-y-2.5">
+            <div class="bg-white p-3.5 rounded-2xl border border-slate-200/80 shadow-sm space-y-2.5">
                 <div class="flex flex-col sm:flex-row gap-2">
                     <div class="relative flex-1">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
@@ -282,10 +282,11 @@
             <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-2"></div>
 
             <!-- Empty State -->
-            <div id="empty-state" class="hidden text-center py-10 bg-white rounded-2xl border border-slate-200">
-                <i data-lucide="search-x" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
-                <h3 class="font-display font-bold text-sm text-slate-900">Produk tidak ditemukan</h3>
-                <button type="button" onclick="resetAllFilters()" class="mt-3 px-4 py-1.5 bg-brand-600 text-white text-xs font-semibold rounded-xl">Reset Pencarian</button>
+            <div id="empty-state" class="hidden text-center py-10 bg-white rounded-2xl border border-slate-200 px-4">
+                <i data-lucide="package-open" class="w-10 h-10 text-slate-300 mx-auto mb-2"></i>
+                <h3 id="empty-state-title" class="font-display font-bold text-sm text-slate-900">Belum ada produk di katalog</h3>
+                <p id="empty-state-desc" class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Katalog produk sedang disiapkan oleh Admin SSS EduTech. Silakan cek kembali beberapa saat lagi.</p>
+                <button type="button" id="empty-state-reset-btn" onclick="resetAllFilters()" class="mt-3 px-4 py-1.5 bg-brand-600 text-white text-xs font-semibold rounded-xl">Reset Pencarian</button>
             </div>
         </section>
 
@@ -314,7 +315,7 @@
                         <input type="text" id="member-quick-name" placeholder="Nama Lengkap & Gelar Anda..." class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-brand-500">
                         <input type="email" id="member-quick-email" placeholder="Masukkan Email Gmail Member Anda..." class="px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-brand-500">
                     </div>
-                    <button type="button" onclick="saveQuickMemberProfile()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-xs shrink-0">
+                    <button type="button" onclick="saveQuickMemberProfile()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm shrink-0">
                         Simpan / Muat Akun Gmail
                     </button>
                 </div>
@@ -372,7 +373,7 @@
                 <!-- Activation Result / Vault -->
                 <div id="activation-result-panel" class="lg:col-span-6 bg-slate-50 p-4 rounded-2xl border border-dashed border-slate-300 min-h-[210px] flex flex-col justify-center">
                     <div class="text-center space-y-2 py-4">
-                        <div class="w-10 h-10 rounded-full bg-white text-slate-400 flex items-center justify-center mx-auto shadow-xs">
+                        <div class="w-10 h-10 rounded-full bg-white text-slate-400 flex items-center justify-center mx-auto shadow-sm">
                             <i data-lucide="lock" class="w-5 h-5"></i>
                         </div>
                         <h3 class="font-display font-bold text-sm text-slate-800">Status Akses Produk</h3>
@@ -561,7 +562,7 @@
     <!-- ==================== MODAL: ORDER SEMENTARA DIPROSES ==================== -->
     <div id="order-processing-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 text-center space-y-4">
-            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto shadow-xs">
+            <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto shadow-sm">
                 <i data-lucide="clock" class="w-7 h-7 animate-pulse"></i>
             </div>
             <div class="space-y-1.5">
@@ -668,7 +669,7 @@
                                 <p id="display-dana-number" class="font-display font-extrabold text-base text-sky-950 tracking-wide">0812-3456-7890</p>
                                 <p id="display-dana-owner" class="text-[11px] font-semibold text-sky-800">a.n. SSS EduTech Official</p>
                             </div>
-                            <button type="button" onclick="copyDanaNumber()" class="px-3 py-1.5 bg-[#118EEA] hover:bg-sky-600 text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-xs">
+                            <button type="button" onclick="copyDanaNumber()" class="px-3 py-1.5 bg-[#118EEA] hover:bg-sky-600 text-white text-xs font-bold rounded-lg flex items-center gap-1 shadow-sm">
                                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                                 Salin No.
                             </button>
@@ -783,7 +784,7 @@
                             <button type="button" onclick="testCloudConnection()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shrink-0">Tes Koneksi</button>
                         </div>
                     </div>
-                    <button type="submit" class="px-4 py-2 bg-[#118EEA] hover:bg-sky-600 text-white text-xs font-bold rounded-xl shadow-xs">
+                    <button type="submit" class="px-4 py-2 bg-[#118EEA] hover:bg-sky-600 text-white text-xs font-bold rounded-xl shadow-sm">
                         Simpan Pengaturan DANA, WA & Cloud
                     </button>
                 </form>
@@ -810,7 +811,7 @@
                     <div>
                         <input type="url" id="gen-drive-link" placeholder="Tautan Google Drive / Web App Produk (https://...)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
                     </div>
-                    <button type="button" onclick="generateAndSaveLicense()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1.5">
+                    <button type="button" onclick="generateAndSaveLicense()" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5">
                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-gold-400"></i>
                         Terbitkan Kode & Simpan ke Riwayat
                     </button>
@@ -878,7 +879,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Produk *</label>
-                            <input type="text" id="new-title" required placeholder="Contoh: MPI Pecahan Kelas 4" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200">
+                            <input type="text" id="new-title" required placeholder="Contoh: MPI Pecahan Kelas 4" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori *</label>
@@ -901,8 +902,8 @@
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Lisensi (Rp) *</label>
-                            <input type="number" id="new-price" required min="0" step="5000" placeholder="75000" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">Harga Lisensi (Rp) * <span class="text-[10px] font-normal text-amber-700">(Isi 0 = Sampel Gratis)</span></label>
+                            <input type="number" id="new-price" required min="0" step="5000" placeholder="75000" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Format File / Platform</label>
@@ -919,9 +920,19 @@
                             </datalist>
                         </div>
                     </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">URL Gambar Sampul Produk (Opsional)</label>
+                            <input type="url" id="new-image" placeholder="https://arkamumar75-debug.github.io/sss-edutech/gambar.png" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">URL Sampel Gratis (Opsional, jika harga Rp 0)</label>
+                            <input type="url" id="new-sample-url" placeholder="https://drive.google.com/file/d/..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white">
+                        </div>
+                    </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-600 mb-1">Deskripsi Singkat *</label>
-                        <textarea id="new-desc" rows="2" required placeholder="Jelaskan fitur utama dan materi pembelajaran..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200"></textarea>
+                        <textarea id="new-desc" rows="2" required placeholder="Jelaskan fitur utama dan materi pembelajaran..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white"></textarea>
                     </div>
                     <button type="submit" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm">
                         + Simpan ke Katalog & Google Sheets
@@ -939,12 +950,77 @@
                     <div id="admin-contrib-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
                 </div>
 
-                <!-- 9. Daftar Produk Aktif -->
-                <div class="space-y-2">
+                <!-- 9. Daftar Produk Aktif & Mode Edit -->
+                <div class="space-y-3">
                     <div class="flex items-center justify-between">
-                        <h4 class="font-display font-bold text-sm text-slate-900">9. Daftar Produk Aktif</h4>
-                        <button type="button" onclick="resetDefaultProducts()" class="text-xs text-rose-600 hover:underline font-medium">Reset ke Default</button>
+                        <h4 class="font-display font-bold text-sm text-slate-900">9. Daftar Produk Aktif (<span id="admin-product-count">0</span>)</h4>
+                        <button type="button" onclick="clearAllCatalogProducts()" class="text-xs text-rose-600 hover:underline font-medium">Kosongkan Katalog Lokal</button>
                     </div>
+
+                    <!-- Panel Edit Produk (Muncul saat tombol Edit diklik) -->
+                    <form id="edit-product-form" onsubmit="handleUpdateProduct(event)" class="hidden p-4 rounded-2xl bg-amber-50/90 border border-amber-300 space-y-3">
+                        <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+                            <h5 class="font-display font-bold text-xs text-amber-950 flex items-center gap-1.5">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5 text-amber-700"></i>
+                                Edit Detail Produk Aktif
+                            </h5>
+                            <button type="button" onclick="cancelEditProduct()" class="text-[11px] font-bold text-slate-600 hover:text-slate-900">Batal Edit ✕</button>
+                        </div>
+                        <input type="hidden" id="edit-prod-id">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Judul Produk *</label>
+                                <input type="text" id="edit-title" required class="w-full px-3 py-1.5 text-xs rounded-xl border border-amber-300 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Kategori *</label>
+                                <select id="edit-category" class="w-full px-3 py-1.5 text-xs rounded-xl border border-amber-300 bg-white">
+                                    <option value="MPI">MPI</option>
+                                    <option value="Gim Edukasi">Gim Edukasi</option>
+                                    <option value="Perangkat Pembelajaran">Perangkat Pembelajaran</option>
+                                    <option value="Bundle">Paket Hemat</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Jenjang *</label>
+                                <select id="edit-level" class="w-full px-3 py-1.5 text-xs rounded-xl border border-amber-300 bg-white">
+                                    <option value="SD / MI">SD / MI</option>
+                                    <option value="SMP / MTs">SMP / MTs</option>
+                                    <option value="SMA / SMK">SMA / SMK</option>
+                                    <option value="PAUD / TK">PAUD / TK</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Harga (Rp) * (0 = Gratis)</label>
+                                <input type="number" id="edit-price" required min="0" step="5000" class="w-full px-3 py-1.5 text-xs rounded-xl border border-amber-300 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">Format File</label>
+                                <input type="text" id="edit-format" list="format-options" class="w-full px-3 py-1.5 text-xs rounded-xl border border-amber-300 bg-white">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">URL Gambar Sampul</label>
+                                <input type="url" id="edit-image" placeholder="https://..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-amber-300 bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-slate-700 mb-1">URL Sampel Gratis (Jika Rp 0)</label>
+                                <input type="url" id="edit-sample-url" placeholder="https://drive.google.com/..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-amber-300 bg-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-semibold text-slate-700 mb-1">Deskripsi Singkat *</label>
+                            <textarea id="edit-desc" rows="2" required class="w-full px-3 py-1.5 text-xs rounded-xl border border-amber-300 bg-white"></textarea>
+                        </div>
+                        <div class="flex justify-end gap-2">
+                            <button type="button" onclick="cancelEditProduct()" class="px-3.5 py-1.5 bg-white border border-slate-300 text-slate-700 text-xs font-bold rounded-xl">Batal</button>
+                            <button type="submit" class="px-4 py-1.5 bg-amber-500 hover:bg-amber-600 text-[#02332f] text-xs font-extrabold rounded-xl shadow-sm">Simpan Perubahan</button>
+                        </div>
+                    </form>
+
                     <div id="admin-product-list" class="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden"></div>
                 </div>
             </div>
@@ -1093,192 +1169,15 @@
             return trimmed.replace(/\/u\/\d+\//g, '/');
         }
 
-        // --- 1. DEFAULT DATA KATALOG PRODUK ---
-        const DEFAULT_PRODUCTS = [
-            {
-                id: 'mpi-tata-surya',
-                title: 'MPI Eksplorasi Tata Surya & Gerhana 3D',
-                category: 'MPI',
-                level: 'SD / MI',
-                price: 75000,
-                rating: 4.9,
-                sold: 142,
-                format: 'HTML5 Web, EXE Windows & APK Android',
-                image: 'https://placehold.co/600x400/045D56/FFD000?text=MPI+Tata+Surya+3D',
-                description: 'Media Pembelajaran Interaktif IPAS Kelas 6 Kurikulum Merdeka. Dilengkapi simulasi rotasi planet interaktif, animasi gerhana matahari/bulan, LKPD digital, dan kuis evaluasi otomatis dengan skor.',
-                features: ['Simulasi Rotasi & Revolusi Interaktif', 'Narasi Audio Bahasa Indonesia', 'Bank Soal Acak + Rekap Nilai Siswa', 'Bisa dijalankan Offline di Laptop & Android'],
-                demoQuestion: {
-                    q: 'Planet manakah di tata surya kita yang memiliki cincin paling jelas dan tersusun dari bongkahan es serta batuan?',
-                    options: ['Mars', 'Saturnus', 'Venus', 'Merkurius'],
-                    answer: 1,
-                    explanation: 'Tepat sekali! Saturnus terkenal dengan sistem cincin megahnya yang tersusun dari partikel es dan batuan.'
-                }
-            },
-            {
-                id: 'gim-petualangan-aljabar',
-                title: 'Gim Edukasi: Petualangan Kerajaan Aljabar',
-                category: 'Gim Edukasi',
-                level: 'SMP / MTs',
-                price: 85000,
-                rating: 5.0,
-                sold: 98,
-                format: 'HTML5 Web & APK Android',
-                image: 'https://placehold.co/600x400/034742/FFD000?text=Gim+Kerajaan+Aljabar',
-                description: 'Gim petualangan RPG 2D berbasis Matematika SMP Kelas 7. Siswa menyelesaikan misi membuka gerbang kastil dengan memecahkan persamaan linear satu variabel dan operasi bentuk aljabar.',
-                features: ['5 Level Tantangan & Boss Quiz', 'Sistem Poin, Nyawa & Papan Skor Kelas', 'Cocok untuk Ice Breaking maupun Asesmen Formatif', 'Ringan dijalankan di Chromebook & HP Siswa'],
-                demoQuestion: {
-                    q: 'Untuk membuka Gerbang Kastil Pertama, tentukan nilai x jika: 3x + 5 = 20',
-                    options: ['x = 3', 'x = 5', 'x = 15', 'x = 8'],
-                    answer: 1,
-                    explanation: 'Hebat! 3x = 20 - 5 → 3x = 15 → x = 5. Gerbang kastil terbuka!'
-                }
-            },
-            {
-                id: 'mpi-reaksi-kimia',
-                title: 'Virtual Lab: Larutan Asam Basa & Titrasi',
-                category: 'MPI',
-                level: 'SMA / SMK',
-                price: 95000,
-                rating: 4.8,
-                sold: 76,
-                format: 'HTML5 Web & Windows Desktop',
-                image: 'https://placehold.co/600x400/064e3b/fde047?text=Virtual+Lab+Asam+Basa',
-                description: 'Laboratorium virtual Kimia SMA Kelas 11. Siswa dapat menguji berbagai larutan dengan kertas lakmus, indikator universal, dan pH meter digital secara aman tanpa risiko bahan kimia.',
-                features: ['Simulasi Perubahan Warna Indikator Akurat', 'Grafik Kurva Titrasi Real-Time', 'Panduan Praktikum & Laporan Otomatis', 'Mendukung Layar Sentuh Papan Interaktif (IFP)'],
-                demoQuestion: {
-                    q: 'Jika suatu larutan diuji menggunakan kertas lakmus merah dan warnanya berubah menjadi biru, sifat larutan tersebut adalah...',
-                    options: ['Asam Kuat', 'Netral', 'Basa', 'Garam Asam'],
-                    answer: 2,
-                    explanation: 'Benar! Larutan bersifat basa akan mengubah kertas lakmus merah menjadi berwarna biru.'
-                }
-            },
-            {
-                id: 'gim-alfabet-hewan',
-                title: 'Gim PAUD: Tebak Suara Hewan & Huruf A-Z',
-                category: 'Gim Edukasi',
-                level: 'PAUD / TK',
-                price: 55000,
-                rating: 4.9,
-                sold: 210,
-                format: 'APK Android & HTML5 Web',
-                image: 'https://placehold.co/600x400/045D56/fef08a?text=Gim+PAUD+Huruf+%26+Hewan',
-                description: 'Gim edukasi penuh warna untuk anak usia dini. Melatih pengenalan huruf vokal/konsonan, berhitung 1-20, dan mencocokkan suara hewan dengan efek suara ceria.',
-                features: ['Ilustrasi Ramah Anak & Warna Cerah', 'Navigasi Tombol Besar Mudah Disentuh', 'Tanpa Iklan (100% Aman untuk Anak)', 'Bisa Diproyeksikan di Kelas TK/PAUD'],
-                demoQuestion: {
-                    q: 'Hewan berkaki empat yang berbunyi "Mooo..." dan menghasilkan susu segar adalah...',
-                    options: ['Kucing', 'Sapi', 'Ayam', 'Bebek'],
-                    answer: 1,
-                    explanation: 'Yey! Sapi berbunyi "Mooo" dan sangat bermanfaat bagi manusia.'
-                }
-            },
-            {
-                id: 'mpi-sistem-pencernaan',
-                title: 'MPI Interaktif Sistem Pencernaan Manusia',
-                category: 'MPI',
-                level: 'SMP / MTs',
-                price: 75000,
-                rating: 4.9,
-                sold: 115,
-                format: 'HTML5 Web & APK Android',
-                image: 'https://placehold.co/600x400/02332f/FFD000?text=MPI+Sistem+Pencernaan',
-                description: 'Eksplorasi perjalanan makanan dari mulut hingga usus besar dengan animasi enzim pencernaan, uji kandungan nutrisi makanan (amilum, protein, lemak), dan kuis interaktif.',
-                features: ['Anatomi Interaktif Klik per Organ', 'Simulasi Uji Makanan (Lugol, Biuret, Benedict)', 'Materi Terstruktur Sesuai CP Kurikulum Merdeka', 'Termasuk Modul Panduan Guru PDF'],
-                demoQuestion: {
-                    q: 'Enzim ptialin (amilase) yang terdapat di dalam rongga mulut berfungsi untuk mengubah amilum menjadi...',
-                    options: ['Asam Amino', 'Maltosa / Glukosa', 'Asam Lemak', 'Pepton'],
-                    answer: 1,
-                    explanation: 'Tepat! Enzim ptialin dalam air liur memecah karbohidrat kompleks (amilum) menjadi gula sederhana (maltosa).'
-                }
-            },
-            {
-                id: 'bundle-sd-lengkap',
-                title: 'Paket Hemat 5 MPI & Gim Tematik SD/MI',
-                category: 'Bundle',
-                level: 'SD / MI',
-                price: 249000,
-                rating: 5.0,
-                sold: 64,
-                format: 'All-in-One (HTML5, APK, EXE)',
-                image: 'https://placehold.co/600x400/045D56/FFD000?text=Paket+Hemat+5+MPI+SD',
-                description: 'Paket super hemat berisi 5 judul MPI & Gim Edukasi terlaris untuk jenjang SD (Tata Surya, Pecahan, Pahlawan Nasional, Rantai Makanan, dan Bangun Ruang). Hemat lebih dari Rp 120.000!',
-                features: ['5 Judul Lengkap Multi-Platform', 'Gratis Update Materi Selama 1 Tahun', 'Bonus Template Kuis Interaktif PowerPoint', 'Prioritas Dukungan Teknis via WhatsApp'],
-                demoQuestion: {
-                    q: 'Dalam rantai makanan di sawah: Padi → Tikus → Ular → Elang. Berperan sebagai apakah Ular?',
-                    options: ['Produsen', 'Konsumen Tingkat I', 'Konsumen Tingkat II', 'Pengurai'],
-                    answer: 2,
-                    explanation: 'Benar! Tikus adalah Konsumen I (pemakan padi), sehingga Ular adalah Konsumen Tingkat II.'
-                }
-            },
-            {
-                id: 'perangkat-sd-lengkap',
-                title: 'Paket Lengkap Perangkat Pembelajaran SD/MI (CP, ATP, KKTP, RPM Digital, Prota, Promes)',
-                category: 'Perangkat Pembelajaran',
-                docTypes: ['CP', 'ATP', 'KKTP', 'RPM Digital (Modul)', 'Prota', 'Promes'],
-                level: 'SD / MI',
-                price: 65000,
-                rating: 5.0,
-                sold: 189,
-                format: 'Microsoft Word (.docx) & Excel (.xlsx) Editable',
-                image: 'https://placehold.co/600x400/045D56/FFD000?text=Perangkat+Ajar+SD+Lengkap',
-                description: 'Administrasi guru lengkap Kurikulum Merdeka revisi terbaru mencakup Capaian Pembelajaran (CP), Alur Tujuan Pembelajaran (ATP), KKTP, RPM Digital (Modul), Program Tahunan (Prota), dan Program Semester (Promes) siap edit.',
-                features: ['Lengkap: CP, ATP, KKTP, RPM Digital (Modul), Prota & Promes', 'Format Word (.docx) & Excel (.xlsx) 100% Editable', 'Dilengkapi Rubrik Asesmen Formatif & Sumatif', 'Tersedia untuk Semester Ganjil & Genap'],
-                demoQuestion: {
-                    q: 'Urutan penyusunan perangkat pembelajaran Kurikulum Merdeka yang sistematis sebelum mengajar di kelas adalah...',
-                    options: ['Promes → Prota → CP', 'CP → ATP → KKTP & RPM Digital (Modul)', 'KKTP → CP → Prota', 'Prota → CP → ATP'],
-                    answer: 1,
-                    explanation: 'Tepat! Guru menganalisis Capaian Pembelajaran (CP), menyusun Alur Tujuan Pembelajaran (ATP), lalu merancang KKTP dan RPM Digital (Modul).'
-                }
-            },
-            {
-                id: 'perangkat-smp-lengkap',
-                title: 'Perangkat Ajar SMP/MTs Kurikulum Merdeka (CP, ATP, KKTP, RPM Digital, Prota & Promes)',
-                category: 'Perangkat Pembelajaran',
-                docTypes: ['CP', 'ATP', 'KKTP', 'RPM Digital (Modul)', 'Prota', 'Promes'],
-                level: 'SMP / MTs',
-                price: 75000,
-                rating: 4.9,
-                sold: 134,
-                format: 'Microsoft Word (.docx) & Excel (.xlsx) Editable',
-                image: 'https://placehold.co/600x400/034742/FFD000?text=Perangkat+Ajar+SMP+Lengkap',
-                description: 'Paket perangkat pembelajaran terintegrasi pembelajaran berdiferensiasi dan P5 untuk jenjang SMP/MTs. Mencakup CP terbaru, ATP, KKTP, RPM Digital (Modul), Prota, dan Promes yang rapi dan siap cetak.',
-                features: ['Mencakup CP, ATP, KKTP, RPM Digital (Modul), Prota & Promes', 'Terintegrasi Pembelajaran Berdiferensiasi & LKPD', 'Kalender Pendidikan & Pekan Efektif Otomatis (Excel)', 'Mudah disesuaikan dengan identitas sekolah'],
-                demoQuestion: {
-                    q: 'Apa fungsi utama dokumen KKTP dalam Kurikulum Merdeka?',
-                    options: ['Menentukan jadwal libur sekolah', 'Menjadi indikator ketercapaian tujuan pembelajaran peserta didik', 'Menggantikan rapor semester', 'Menghitung jam mengajar guru'],
-                    answer: 1,
-                    explanation: 'Benar! KKTP (Kriteria Ketercapaian Tujuan Pembelajaran) digunakan guru untuk mengukur sejauh mana siswa telah mencapai tujuan pembelajaran.'
-                }
-            },
-            {
-                id: 'free-sample-01',
-                title: 'Sampel Gratis: 1 RPM Digital (Modul) & Template Kuis Interaktif',
-                category: 'Perangkat Pembelajaran',
-                docTypes: ['RPM Digital (Modul)'],
-                level: 'SD / MI',
-                price: 0,
-                isFreeSample: true,
-                sampleUrl: 'https://drive.google.com',
-                rating: 5.0,
-                sold: 412,
-                format: 'Word (.docx) & PowerPoint (.pptx) Sampel',
-                image: 'https://placehold.co/600x400/b45309/fef08a?text=SAMPEL+GRATIS+SSS+EDUTECH',
-                description: 'Unduh gratis contoh 1 file RPM Digital (Modul) Kurikulum Merdeka lengkap dengan lembar asesmen serta template kuis interaktif dari SSS EduTech untuk melihat kualitas sebelum membeli paket lengkap.',
-                features: ['100% Gratis Tanpa Biaya Transfer', 'Format Word (.docx) & PPT Siap Edit', 'Cocok untuk Referensi Administrasi Guru', 'Bisa Langsung Diunduh & Dibagikan ke Rekan Guru'],
-                demoQuestion: {
-                    q: 'Apakah sampel perangkat ajar gratis dari SSS EduTech boleh diedit sesuai kebutuhan kelas Anda?',
-                    options: ['Ya, 100% bebas diedit untuk mengajar!', 'Tidak bisa dibuka'],
-                    answer: 0,
-                    explanation: 'Tentu saja! Silakan unduh sampel gratis ini dan sesuaikan dengan satuan pendidikan Bapak/Ibu.'
-                }
-            }
-        ];
+        // --- 1. DEFAULT DATA KATALOG PRODUK (BERSIH UNTUK INPUT MANUAL ADMIN / GOOGLE SHEETS) ---
+        const DEFAULT_PRODUCTS = [];
 
         // --- 2. STATE MANAGEMENT ---
         const DEFAULT_SETTINGS = {
             waNumber: '6285157888789',
             danaNumber: '0851-5788-8789',
             danaOwner: 'a.n. Arkam',
-            danaQrUrl: '',
+            danaQrUrl: 'https://arkamumar75-debug.github.io/sss-edutech/qr-dana.png',
             gasWebAppUrl: 'https://script.google.com/macros/s/AKfycbzApI7yanVwqVIBOPRuZJECE8k6sCWqidCDRb9k1jk8cChvwG_-_HIS7XNEGodvtyg82A/exec',
             adminPin: '123456'
         };
@@ -1288,56 +1187,46 @@
             { code: 'MERDEKA10', discountPct: 10 }
         ];
 
-        const DEFAULT_LICENSES = [
-            {
-                key: 'SSS-DEMO-3DEV-2026',
-                ownerName: 'Ibu Siti Aminah, S.Pd. (Demo)',
-                email: 'guru.hebat@gmail.com',
-                productTitle: 'MPI Eksplorasi Tata Surya & Gerhana 3D',
-                maxDevices: 3,
-                registeredDevices: [],
-                driveLink: 'https://drive.google.com',
-                issuedAt: '04 Des 2026'
-            }
-        ];
+        const DEFAULT_LICENSES = [];
 
         let storeSettings = safeParseJSON(safeStorage.getItem('sss_edutech_settings'), { ...DEFAULT_SETTINGS });
         if (DEFAULT_SETTINGS.gasWebAppUrl && !storeSettings.gasWebAppUrl) {
             storeSettings.gasWebAppUrl = DEFAULT_SETTINGS.gasWebAppUrl;
         }
-        let products = safeParseJSON(safeStorage.getItem('sss_edutech_products'), [...DEFAULT_PRODUCTS]);
+        let products = safeParseJSON(safeStorage.getItem('sss_edutech_products'), []);
         let vouchers = safeParseJSON(safeStorage.getItem('sss_edutech_vouchers'), [...DEFAULT_VOUCHERS]);
         let orders = safeParseJSON(safeStorage.getItem('sss_edutech_orders'), []);
-        let licenses = safeParseJSON(safeStorage.getItem('sss_edutech_licenses'), [...DEFAULT_LICENSES]);
+        let licenses = safeParseJSON(safeStorage.getItem('sss_edutech_licenses'), []);
         let contributorSubmissions = safeParseJSON(safeStorage.getItem('sss_edutech_contributors'), []);
         let memberProfile = safeParseJSON(safeStorage.getItem('sss_edutech_member_profile'), { name: '', email: '' });
 
         let cart = [];
-        let selectedCategory = 'Semua';
-        let selectedDocType = 'Semua';
-        let selectedPayment = 'DANA';
+        let currentCategory = 'Semua';
+        let currentDocType = 'Semua';
         let activeVoucher = null;
-        let currentInvoiceId = generateInvoiceCode();
-        let currentUniqueCode = Math.floor(Math.random() * 899) + 101;
         let activeCertificateData = null;
+        let selectedPayment = 'DANA';
+        let currentUniqueCode = Math.floor(Math.random() * 899) + 101;
+        let currentInvoiceId = generateInvoiceCode();
         let activeProcessingOrderId = null;
 
-        function getDeviceFingerprint() {
+        function generateInvoiceCode() {
+            const d = new Date();
+            const datePart = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+            const rand = Math.floor(100 + Math.random() * 900);
+            return `INV-${datePart}-${rand}`;
+        }
+
+        function getOrCreateDeviceId() {
             let devId = safeStorage.getItem('sss_edutech_device_id');
             if (!devId) {
-                devId = 'DEV-' + Math.random().toString(36).substring(2, 6).toUpperCase() + '-' + Date.now().toString(36).slice(-4).toUpperCase();
+                const rand = Math.random().toString(36).substring(2, 8).toUpperCase();
+                devId = `DEV-${rand}`;
                 safeStorage.setItem('sss_edutech_device_id', devId);
             }
             return devId;
         }
-        const CURRENT_DEVICE_ID = getDeviceFingerprint();
-
-        function generateInvoiceCode() {
-            const now = new Date();
-            const ymd = now.getFullYear().toString() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
-            const rand = Math.floor(100 + Math.random() * 900);
-            return `INV-${ymd}-${rand}`;
-        }
+        const CURRENT_DEVICE_ID = getOrCreateDeviceId();
 
         function saveProducts() { safeStorage.setItem('sss_edutech_products', JSON.stringify(products)); }
         function saveSettingsToStorage() { safeStorage.setItem('sss_edutech_settings', JSON.stringify(storeSettings)); }
@@ -1347,336 +1236,257 @@
         function saveContributorsToStorage() { safeStorage.setItem('sss_edutech_contributors', JSON.stringify(contributorSubmissions)); }
         function saveMemberProfileStorage() { safeStorage.setItem('sss_edutech_member_profile', JSON.stringify(memberProfile)); }
 
-        // --- LOYALTY MEMBER & REPEAT ORDER CALCULATION ---
-        function getMemberLoyaltyInfo(emailInput) {
-            const cleanEmail = (emailInput || memberProfile.email || '').trim().toLowerCase();
-            if (!cleanEmail) {
-                return { email: '', orderCount: 0, tierName: 'Member Guru Baru', discountPct: 0, bonusText: 'Diskon 10% di Pembelian Ke-2' };
-            }
-            const pastOrders = orders.filter(o => (o.buyerEmail || '').trim().toLowerCase() === cleanEmail);
-            const pastLicenses = licenses.filter(l => (l.email || '').trim().toLowerCase() === cleanEmail && l.key !== 'SSS-DEMO-3DEV-2026');
-            const totalCount = Math.max(pastOrders.length, pastLicenses.length);
-
-            if (totalCount >= 2) {
-                return {
-                    email: cleanEmail,
-                    orderCount: totalCount,
-                    tierName: 'Guru VIP Langganan',
-                    discountPct: 15,
-                    bonusText: 'Diskon Otomatis 15% + Bonus 1 Produk Pilihan!'
-                };
-            } else if (totalCount === 1) {
-                return {
-                    email: cleanEmail,
-                    orderCount: totalCount,
-                    tierName: 'Guru Setia (Repeat Order)',
-                    discountPct: 10,
-                    bonusText: 'Diskon Otomatis 10% Aktif Sekarang!'
-                };
-            }
-            return {
-                email: cleanEmail,
-                orderCount: 0,
-                tierName: 'Member Guru Baru',
-                discountPct: 0,
-                bonusText: 'Diskon 10% di Pembelian Ke-2'
-            };
-        }
-
-        function saveQuickMemberProfile() {
-            const nameVal = document.getElementById('member-quick-name').value.trim();
-            const emailVal = document.getElementById('member-quick-email').value.trim().toLowerCase();
-            if (!emailVal) {
-                showToast('Masukkan alamat Email Gmail Anda terlebih dahulu.');
-                return;
-            }
-            memberProfile = {
-                name: nameVal || memberProfile.name || 'Bapak/Ibu Guru',
-                email: emailVal
-            };
-            saveMemberProfileStorage();
-            refreshMemberUI();
-            updateCartUI();
-            showToast(`Akun Member (${emailVal}) berhasil dimuat!`);
-        }
-
-        function refreshMemberUI() {
-            const email = (memberProfile.email || '').trim().toLowerCase();
-            const info = getMemberLoyaltyInfo(email);
-
-            const headerLabel = document.getElementById('header-member-label');
-            if (headerLabel) {
-                if (info.discountPct > 0) {
-                    headerLabel.textContent = `${info.tierName.split(' ')[0]} (-${info.discountPct}%)`;
-                } else if (memberProfile.name) {
-                    headerLabel.textContent = memberProfile.name.split(' ')[0];
-                } else {
-                    headerLabel.textContent = 'Member Guru';
-                }
-            }
-
-            const badgeEl = document.getElementById('member-tier-badge');
-            const nameEl = document.getElementById('member-display-name');
-            const emailEl = document.getElementById('member-display-email');
-            const benefitEl = document.getElementById('member-benefit-text');
-            const counterEl = document.getElementById('member-order-counter');
-
-            if (badgeEl) badgeEl.textContent = info.tierName;
-            if (nameEl) nameEl.textContent = memberProfile.name ? `Halo, ${memberProfile.name}` : 'Akun Langganan & Koleksi Guru';
-            if (emailEl) emailEl.textContent = email ? `Email Terdaftar: ${email} (Login Otomatis Tanpa Password)` : 'Masukkan Email Gmail Anda di bawah untuk memuat riwayat order & diskon otomatis.';
-            if (benefitEl) benefitEl.textContent = info.bonusText;
-            if (counterEl) counterEl.textContent = `Riwayat Transaksi: ${info.orderCount}x Pembelian`;
-
-            if (memberProfile.name) {
-                const qName = document.getElementById('member-quick-name');
-                const bName = document.getElementById('buyer-name');
-                if (qName && !qName.value) qName.value = memberProfile.name;
-                if (bName && !bName.value) bName.value = memberProfile.name;
-            }
-            if (email) {
-                const qEmail = document.getElementById('member-quick-email');
-                const bEmail = document.getElementById('buyer-email');
-                const aEmail = document.getElementById('act-email');
-                if (qEmail && !qEmail.value) qEmail.value = email;
-                if (bEmail && !bEmail.value) bEmail.value = email;
-                if (aEmail && !aEmail.value) aEmail.value = email;
-            }
-
-            renderMemberOrdersAndLicenses(email);
-        }
-
-        function renderMemberOrdersAndLicenses(email) {
-            const ordersVault = document.getElementById('member-orders-vault');
-            const licensesVault = document.getElementById('member-licenses-vault');
-            if (!ordersVault || !licensesVault) return;
-
-            const myOrders = email
-                ? orders.filter(o => (o.buyerEmail || '').trim().toLowerCase() === email)
-                : [];
-
-            if (!email) {
-                ordersVault.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">Masukkan Email Gmail Member Anda di atas untuk melihat status pesanan Anda.</div>`;
-            } else if (myOrders.length === 0) {
-                ordersVault.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">Belum ada riwayat pesanan tercatat untuk akun <strong>${email}</strong>.</div>`;
-            } else {
-                ordersVault.innerHTML = myOrders.map(o => {
-                    const orderEmail = (o.buyerEmail || '').trim().toLowerCase();
-                    const isVerified = licenses.some(l => {
-                        const licEmail = (l.email || '').trim().toLowerCase();
-                        if (!licEmail || licEmail !== orderEmail) return false;
-                        if (l.orderId && String(l.orderId).trim() === String(o.id).trim()) return true;
-                        const licTitle = (l.productTitle || '').trim().toLowerCase();
-                        return Array.isArray(o.items) && o.items.some(it => {
-                            const itemClean = String(it || '').trim().toLowerCase();
-                            return itemClean && (licTitle === itemClean || licTitle.includes(itemClean) || itemClean.includes(licTitle));
-                        });
-                    });
-                    return `
-                        <div class="p-3 rounded-2xl ${isVerified ? 'bg-emerald-50/60 border-emerald-300' : 'bg-amber-50/40 border-amber-300'} border text-xs space-y-1.5 transition-all">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="font-mono font-bold text-slate-800">${o.id}</span>
-                                ${isVerified
-                                    ? `<span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold">✓ Selesai & Token Terbit</span>`
-                                    : `<span class="px-2 py-0.5 rounded-md bg-amber-200/80 text-amber-950 text-[10px] font-bold flex items-center gap-1">⏳ Order Sementara Diproses</span>`
-                                }
-                            </div>
-                            <p class="font-semibold text-slate-900 line-clamp-1">${o.items.join(', ')}</p>
-                            <div class="flex items-center justify-between text-[11px] text-slate-500">
-                                <span>${o.date}</span>
-                                <span class="font-bold text-brand-700">${formatRupiah(o.total)}</span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            const myLicenses = email
-                ? licenses.filter(l => (l.email || '').trim().toLowerCase() === email)
-                : [];
-
-            if (myLicenses.length === 0) {
-                licensesVault.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center text-xs text-slate-500">Koleksi token lisensi yang sudah diverifikasi Admin akan muncul otomatis di sini.</div>`;
-            } else {
-                licensesVault.innerHTML = myLicenses.map(l => `
-                    <div class="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200 text-xs space-y-1.5">
-                        <div class="flex items-center justify-between gap-2">
-                            <span class="font-mono font-bold text-brand-700">${l.key}</span>
-                            <button type="button" onclick="quickActivateFromVault('${l.email}', '${l.key}')" class="px-2.5 py-1 bg-brand-600 hover:bg-brand-700 text-white text-[10px] font-bold rounded-lg">Buka Akses</button>
-                        </div>
-                        <p class="font-bold text-slate-900 truncate">${l.productTitle}</p>
-                        <p class="text-[10px] text-slate-500">Terbit: ${l.issuedAt} • Maks. ${l.maxDevices} Perangkat</p>
-                    </div>
-                `).join('');
-            }
-        }
-
-        function quickActivateFromVault(email, key) {
-            document.getElementById('act-email').value = email;
-            document.getElementById('act-key').value = key;
-            verifyLicenseKey({ preventDefault: () => {} });
-        }
-
-        function onBuyerEmailChange() {
-            const emailVal = document.getElementById('buyer-email').value.trim().toLowerCase();
-            if (emailVal.includes('@')) {
-                memberProfile.email = emailVal;
-                const nameVal = document.getElementById('buyer-name').value.trim();
-                if (nameVal) memberProfile.name = nameVal;
-                saveMemberProfileStorage();
-                refreshMemberUI();
-            }
-            updateCartUI();
-        }
-
-        // --- CLOUD SYNC GOOGLE SHEETS (APPS SCRIPT) ---
-        async function syncFromGoogleSheets(manualNotify = false) {
+        // --- 2B. CLOUD SYNC ENGINE (GOOGLE SHEETS REAL-TIME) ---
+        function pushToGoogleSheets(payload) {
             const url = (storeSettings.gasWebAppUrl || '').trim();
-            if (!url) {
-                if (manualNotify) showToast('URL Google Apps Script belum diisi di Pengaturan #2.');
-                return;
-            }
+            if (!url) return;
             try {
                 const sep = url.includes('?') ? '&' : '?';
-                const res = await fetch(`${url}${sep}_t=${Date.now()}`);
+                const dataParam = payload.product || payload.order || payload.license || payload.deviceData || payload.settings || {};
+                const fullUrl = `${url}${sep}action=${encodeURIComponent(payload.action)}&data=${encodeURIComponent(JSON.stringify(dataParam))}`;
+                fetch(fullUrl, { method: 'GET' }).catch(() => {});
+            } catch (e) {}
+        }
+
+        async function syncFromGoogleSheets(showNotify = false) {
+            const url = (storeSettings.gasWebAppUrl || '').trim();
+            if (!url) return;
+            try {
+                const sep = url.includes('?') ? '&' : '?';
+                const res = await fetch(`${url}${sep}t=${Date.now()}`);
                 const data = await res.json();
                 if (data && data.status === 'success') {
+                    if (Array.isArray(data.products)) {
+                        products = data.products;
+                        saveProducts();
+                        renderProducts();
+                        if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+                            renderAdminProductList();
+                            const prodSelect = document.getElementById('gen-product-id');
+                            if (prodSelect) {
+                                prodSelect.innerHTML = products.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
+                            }
+                        }
+                    }
+                    if (Array.isArray(data.licenses)) {
+                        licenses = data.licenses;
+                        saveLicensesToStorage();
+                        if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+                            renderAdminLicenseList();
+                        }
+                    }
+                    if (Array.isArray(data.orders)) {
+                        const cloudIds = new Set(data.orders.map(o => String(o.id).trim()));
+                        const localUnsynced = orders.filter(o => !cloudIds.has(String(o.id).trim()));
+                        orders = [...localUnsynced, ...data.orders];
+                        saveOrdersToStorage();
+                        if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+                            renderAdminOrderList();
+                        }
+                    }
                     if (data.settings && typeof data.settings === 'object') {
                         if (data.settings.waNumber) storeSettings.waNumber = data.settings.waNumber;
                         if (data.settings.danaNumber) storeSettings.danaNumber = data.settings.danaNumber;
                         if (data.settings.danaOwner) storeSettings.danaOwner = data.settings.danaOwner;
                         if (data.settings.danaQrUrl !== undefined) storeSettings.danaQrUrl = data.settings.danaQrUrl;
                         saveSettingsToStorage();
-                    }
-                    if (Array.isArray(data.products) && data.products.length > 0) {
-                        const sheetIds = new Set(data.products.map(p => String(p.id).trim()));
-                        const localOnly = products.filter(p => !sheetIds.has(String(p.id).trim()));
-                        products = [...data.products, ...localOnly];
-                        saveProducts();
-                        renderProducts();
-                    }
-                    if (Array.isArray(data.licenses) && data.licenses.length > 0) {
-                        data.licenses.forEach(cloudLic => {
-                            const cleanCloudKey = String(cloudLic.key || '').trim().toUpperCase();
-                            const existingIdx = licenses.findIndex(l => String(l.key || '').trim().toUpperCase() === cleanCloudKey);
-                            if (existingIdx === -1) {
-                                licenses.unshift({
-                                    ...cloudLic,
-                                    key: cleanCloudKey,
-                                    email: String(cloudLic.email || '').trim().toLowerCase(),
-                                    driveLink: sanitizeDriveLink(cloudLic.driveLink)
-                                });
-                            } else {
-                                const mergedDevs = Array.from(new Set([
-                                    ...(licenses[existingIdx].registeredDevices || []),
-                                    ...(cloudLic.registeredDevices || [])
-                                ]));
-                                licenses[existingIdx] = {
-                                    ...licenses[existingIdx],
-                                    ...cloudLic,
-                                    key: cleanCloudKey,
-                                    email: String(cloudLic.email || '').trim().toLowerCase(),
-                                    driveLink: sanitizeDriveLink(cloudLic.driveLink),
-                                    registeredDevices: mergedDevs
-                                };
-                            }
-                        });
-                        saveLicensesToStorage();
-                    }
-                    if (Array.isArray(data.orders) && data.orders.length > 0) {
-                        data.orders.forEach(cloudOrd => {
-                            const cleanOrdId = String(cloudOrd.id || '').trim();
-                            const exists = orders.find(o => String(o.id || '').trim() === cleanOrdId);
-                            if (!exists) {
-                                orders.unshift({
-                                    ...cloudOrd,
-                                    id: cleanOrdId,
-                                    buyerEmail: String(cloudOrd.buyerEmail || '').trim().toLowerCase()
-                                });
-                            }
-                        });
-                        saveOrdersToStorage();
+                        updateCartUI();
                     }
                     refreshMemberUI();
-                    if (!document.getElementById('admin-modal').classList.contains('hidden')) {
-                        renderAdminProductList();
-                        renderAdminOrderList();
-                        renderAdminLicenseList();
-                    }
-                    if (manualNotify) showToast('✓ Data Produk, Pesanan & Lisensi disinkronkan!');
+                    if (showNotify) showToast('Sinkronisasi Cloud Google Sheets berhasil!');
                 }
             } catch (err) {
-                if (manualNotify) showToast('Gagal terhubung ke Cloud. Periksa URL /exec Anda.');
+                if (showNotify) showToast('Gagal terhubung ke Cloud. Periksa URL Web App.');
             }
-        }
-
-        function pushToGoogleSheets(payload) {
-            const url = (storeSettings.gasWebAppUrl || '').trim();
-            if (!url) return;
-            const action = payload.action;
-            const rawData = payload.product || payload.order || payload.license || payload.settings || payload.deviceData || {};
-            const separator = url.includes('?') ? '&' : '?';
-            const targetUrl = `${url}${separator}action=${encodeURIComponent(action)}&data=${encodeURIComponent(JSON.stringify(rawData))}`;
-
-            fetch(targetUrl)
-                .then(r => r.json())
-                .then(res => {
-                    if (res && res.status === 'success' && action !== 'registerDevice') {
-                        showToast('✓ Tersimpan permanen ke Google Sheets!');
-                    }
-                })
-                .catch(() => {
-                    const img = new Image();
-                    img.src = targetUrl;
-                });
         }
 
         async function testCloudConnection() {
             const inputUrl = document.getElementById('admin-gas-url').value.trim();
             if (!inputUrl) {
-                showToast('Tempelkan URL Web App Google Apps Script terlebih dahulu.');
+                showToast('Masukkan URL Google Apps Script terlebih dahulu.');
                 return;
             }
             storeSettings.gasWebAppUrl = inputUrl;
             saveSettingsToStorage();
-            showToast('Menghubungkan ke Google Sheets...');
+            showToast('Menguji koneksi ke Google Sheets...');
             await syncFromGoogleSheets(true);
         }
 
-        function formatRupiah(num) {
-            if (Number(num) === 0) return 'GRATIS (Rp 0)';
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num);
+        // --- 2C. AKUN LANGGANAN MEMBER & SISTEM LOYALITAS (TANPA PASSWORD) ---
+        function getMemberLoyaltyInfo(email) {
+            const cleanEmail = (email || '').trim().toLowerCase();
+            if (!cleanEmail) {
+                return { orderCount: 0, discountPct: 0, tierName: 'Member Guru Baru', nextBenefit: 'Diskon 10% di Pembelian Ke-2', bonusText: '' };
+            }
+            const pastOrders = orders.filter(o => (o.buyerEmail || '').trim().toLowerCase() === cleanEmail);
+            const pastLicenses = licenses.filter(l => (l.email || '').trim().toLowerCase() === cleanEmail && l.key !== 'SSS-DEMO-3DEV-2026');
+            const totalHistory = Math.max(pastOrders.length, pastLicenses.length);
+
+            if (totalHistory >= 2) {
+                return {
+                    orderCount: totalHistory,
+                    discountPct: 15,
+                    tierName: 'Member Platinum Guru Setia',
+                    nextBenefit: 'Diskon 15% + Bonus 1 Produk Pilihan!',
+                    bonusText: 'Selamat! Pembelian ke-3+ Anda berhak atas Diskon 15% & Bonus 1 Produk Gratis (klaim via WA Admin).'
+                };
+            } else if (totalHistory === 1) {
+                return {
+                    orderCount: totalHistory,
+                    discountPct: 10,
+                    tierName: 'Member Gold Guru',
+                    nextBenefit: 'Diskon 10% Aktif Sekarang!',
+                    bonusText: 'Diskon 10% otomatis diterapkan untuk pembelian ke-2 Anda!'
+                };
+            }
+            return {
+                orderCount: 0,
+                discountPct: 0,
+                tierName: 'Member Guru Baru',
+                nextBenefit: 'Diskon 10% di Pembelian Ke-2',
+                bonusText: ''
+            };
         }
 
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+        function saveQuickMemberProfile() {
+            const nameVal = document.getElementById('member-quick-name').value.trim();
+            const emailVal = document.getElementById('member-quick-email').value.trim().toLowerCase();
+            if (!emailVal || !emailVal.includes('@')) {
+                showToast('Masukkan alamat Email Gmail yang valid untuk memuat akun Anda.');
+                return;
+            }
+            memberProfile = { name: nameVal || memberProfile.name || 'Guru Hebat', email: emailVal };
+            saveMemberProfileStorage();
+            refreshMemberUI();
+            syncFromGoogleSheets(true);
+            showToast(`Akun Member ${emailVal} berhasil dimuat!`);
         }
 
-        function copyTextFallback(text, successMsg) {
-            const el = document.createElement('textarea');
-            el.value = text;
-            document.body.appendChild(el);
-            el.select();
-            try { document.execCommand('copy'); } catch (e) {}
-            document.body.removeChild(el);
-            showToast(successMsg);
+        function onBuyerEmailChange() {
+            const val = document.getElementById('buyer-email').value.trim().toLowerCase();
+            if (val && val.includes('@')) {
+                memberProfile.email = val;
+                const bName = document.getElementById('buyer-name').value.trim();
+                if (bName) memberProfile.name = bName;
+                saveMemberProfileStorage();
+                refreshMemberUI();
+            }
+            updateCartUI();
         }
 
-        // --- 3. TAB NAVIGATION ---
-        function switchTab(tabName) {
-            ['beranda', 'katalog', 'aktivasi', 'mitra'].forEach(t => {
-                const viewEl = document.getElementById(`view-${t}`);
-                if (viewEl) {
-                    if (t === tabName) {
-                        viewEl.classList.remove('hidden');
+        function refreshMemberUI() {
+            const email = (memberProfile.email || '').trim().toLowerCase();
+            const name = (memberProfile.name || '').trim();
+            const loyalty = getMemberLoyaltyInfo(email);
+
+            const headerLabel = document.getElementById('header-member-label');
+            if (headerLabel) {
+                headerLabel.textContent = email ? (name ? name.split(',')[0] : email.split('@')[0]) : 'Member Guru';
+            }
+
+            const qName = document.getElementById('member-quick-name');
+            const qEmail = document.getElementById('member-quick-email');
+            if (qName && name && !qName.value) qName.value = name;
+            if (qEmail && email && !qEmail.value) qEmail.value = email;
+
+            const bName = document.getElementById('buyer-name');
+            const bEmail = document.getElementById('buyer-email');
+            if (bName && name && !bName.value) bName.value = name;
+            if (bEmail && email && !bEmail.value) bEmail.value = email;
+
+            const actEmail = document.getElementById('act-email');
+            if (actEmail && email && !actEmail.value) actEmail.value = email;
+
+            const tierBadge = document.getElementById('member-tier-badge');
+            const dispName = document.getElementById('member-display-name');
+            const dispEmail = document.getElementById('member-display-email');
+            const benefitText = document.getElementById('member-benefit-text');
+            const counterText = document.getElementById('member-order-counter');
+
+            if (tierBadge) tierBadge.textContent = loyalty.tierName;
+            if (dispName) dispName.textContent = name ? `Halo, ${name}` : 'Akun Langganan & Koleksi Guru';
+            if (dispEmail) dispEmail.textContent = email ? `Terhubung dengan akun: ${email}` : 'Masuk praktis cukup dengan Email Gmail (tanpa password) untuk menyimpan riwayat order & klaim diskon loyalitas.';
+            if (benefitText) benefitText.textContent = loyalty.nextBenefit;
+            if (counterText) counterText.textContent = `Riwayat Transaksi: ${loyalty.orderCount}x Pembelian`;
+
+            // Render Status Pesanan Saya (Privasi Terjaga: hanya tampil jika email cocok)
+            const ordersVault = document.getElementById('member-orders-vault');
+            if (ordersVault) {
+                if (!email) {
+                    ordersVault.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500 text-center">Masukkan alamat <strong>Email Gmail Anda</strong> di atas untuk melihat status pesanan pribadi Anda.</div>`;
+                } else {
+                    const myOrders = orders.filter(o => (o.buyerEmail || '').trim().toLowerCase() === email);
+                    if (myOrders.length === 0) {
+                        ordersVault.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-400 text-center">Belum ada riwayat pesanan untuk akun <strong>${email}</strong>.</div>`;
                     } else {
-                        viewEl.classList.add('hidden');
+                        ordersVault.innerHTML = myOrders.map(o => {
+                            const hasLicense = licenses.some(l =>
+                                (l.email || '').trim().toLowerCase() === email &&
+                                (
+                                    (l.orderId && String(l.orderId).trim() === String(o.id).trim()) ||
+                                    (Array.isArray(o.items) && o.items.some(it => String(l.productTitle || '').toLowerCase().includes(String(it || '').toLowerCase())))
+                                )
+                            );
+                            return `
+                            <div class="p-3 rounded-2xl border ${hasLicense ? 'bg-emerald-50/60 border-emerald-200' : 'bg-amber-50/70 border-amber-300'} text-xs space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono font-bold text-slate-800">${o.id}</span>
+                                    ${hasLicense
+                                        ? `<span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">✓ Selesai & Token Terbit</span>`
+                                        : `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-[#02332f] text-[10px] font-extrabold animate-pulse">⏳ Order Sementara Diproses</span>`
+                                    }
+                                </div>
+                                <p class="font-semibold text-slate-900">${Array.isArray(o.items) ? o.items.join(', ') : o.items}</p>
+                                <div class="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
+                                    <span>${o.date}</span>
+                                    <span class="font-bold text-slate-800">${formatRupiah(o.total)}</span>
+                                </div>
+                            </div>`;
+                        }).join('');
                     }
                 }
-            });
+            }
+
+            // Render Koleksi Produk & Token Lisensi Saya (Privasi Terjaga)
+            const licVault = document.getElementById('member-licenses-vault');
+            if (licVault) {
+                if (!email) {
+                    licVault.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500 text-center">Masukkan <strong>Email Gmail Anda</strong> di atas untuk melihat koleksi produk & token lisensi pribadi Anda.</div>`;
+                } else {
+                    const myLicenses = licenses.filter(l => (l.email || '').trim().toLowerCase() === email && l.key !== 'SSS-DEMO-3DEV-2026');
+                    if (myLicenses.length === 0) {
+                        licVault.innerHTML = `<div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-400 text-center">Belum ada token lisensi terbit untuk akun <strong>${email}</strong>.</div>`;
+                    } else {
+                        licVault.innerHTML = myLicenses.map(l => `
+                            <div class="p-3 rounded-2xl bg-brand-50/60 border border-brand-200 text-xs space-y-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-mono font-bold text-brand-700">${l.key}</span>
+                                    <span class="text-[10px] px-2 py-0.5 bg-white rounded-md border border-brand-200 text-slate-600">${(l.registeredDevices || []).length}/${l.maxDevices} Perangkat</span>
+                                </div>
+                                <p class="font-bold text-slate-900">${l.productTitle}</p>
+                                <div class="flex items-center gap-1.5 pt-1">
+                                    <button type="button" onclick="quickActivateFromVault('${l.email}', '${l.key}')" class="px-3 py-1 bg-brand-600 hover:bg-brand-700 text-white text-[11px] font-bold rounded-lg">Buka & Unduh</button>
+                                    <button type="button" onclick="copyTextFallback('${l.key}', 'Kode token disalin!')" class="px-2.5 py-1 bg-white border border-slate-200 text-slate-700 text-[11px] font-semibold rounded-lg">Salin Token</button>
+                                </div>
+                            </div>
+                        `).join('');
+                    }
+                }
+            }
+            refreshIcons();
+        }
+
+        function quickActivateFromVault(email, key) {
+            document.getElementById('act-email').value = email;
+            document.getElementById('act-key').value = key;
+            verifyLicenseKey();
+        }
+
+        // --- 3. TAB NAVIGATION & UTILITIES ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.app-tab-panel').forEach(panel => panel.classList.add('hidden'));
+            const activePanel = document.getElementById(`view-${tabName}`);
+            if (activePanel) activePanel.classList.remove('hidden');
 
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
                 if (btn.dataset.tab === tabName) {
@@ -1694,89 +1504,129 @@
                 }
             });
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
             if (tabName === 'aktivasi') {
                 refreshMemberUI();
+                syncFromGoogleSheets(false);
             }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
             refreshIcons();
         }
 
-        // --- 4. KATALOG & FILTER ---
-        function setFilter(cat) {
-            selectedCategory = cat;
-            if (cat !== 'Perangkat Pembelajaran') {
-                selectedDocType = 'Semua';
-            }
-
-            const subFilterBar = document.getElementById('doc-type-subfilters');
-            if (subFilterBar) {
-                if (cat === 'Perangkat Pembelajaran') {
-                    subFilterBar.classList.remove('hidden');
-                } else {
-                    subFilterBar.classList.add('hidden');
-                }
-            }
-
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                const text = btn.textContent.trim();
-                const isActive = text === cat || (cat === 'Bundle' && text === 'Paket Hemat') || (cat === 'Gratis' && text.includes('Sampel Gratis'));
-                if (isActive) {
-                    btn.className = 'filter-btn active shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white';
-                } else if (text.includes('Sampel Gratis')) {
-                    btn.className = 'filter-btn shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200';
-                } else {
-                    btn.className = 'filter-btn shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200';
-                }
-            });
-
-            updateDocTypeButtonsUI();
-            renderProducts();
+        function formatRupiah(num) {
+            if (Number(num) === 0) return 'GRATIS (Rp 0)';
+            return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
         }
 
-        function setDocTypeFilter(docType) {
-            selectedDocType = docType;
-            updateDocTypeButtonsUI();
-            renderProducts();
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 3200);
+            refreshIcons();
         }
 
-        function updateDocTypeButtonsUI() {
-            document.querySelectorAll('.doc-filter-btn').forEach(btn => {
-                const isActive = btn.textContent.trim() === selectedDocType || (selectedDocType === 'Semua' && btn.textContent.trim() === 'Semua Dokumen');
-                btn.className = isActive
-                    ? 'doc-filter-btn active shrink-0 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500 text-[#02332f]'
-                    : 'doc-filter-btn shrink-0 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-white text-slate-600 border border-slate-200';
-            });
+        function copyTextFallback(text, successMsg) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast(successMsg);
         }
 
+        // --- 4. FILTER & RENDER KATALOG ---
         function filterFreeSamples() {
             switchTab('katalog');
             setFilter('Gratis');
         }
 
         function resetAllFilters() {
-            document.getElementById('search-input').value = '';
-            document.getElementById('level-filter').value = 'Semua';
-            selectedDocType = 'Semua';
+            const sInput = document.getElementById('search-input');
+            const lFilter = document.getElementById('level-filter');
+            if (sInput) sInput.value = '';
+            if (lFilter) lFilter.value = 'Semua';
             setFilter('Semua');
         }
 
+        function setFilter(cat) {
+            currentCategory = cat;
+            currentDocType = 'Semua';
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isFreeBtn = btn.textContent.includes('Gratis');
+                const isSelected = (cat === 'Gratis' && isFreeBtn) ||
+                    (cat === 'Bundle' && btn.textContent.includes('Paket')) ||
+                    btn.textContent.trim() === cat;
+
+                if (isSelected) {
+                    btn.className = isFreeBtn
+                        ? 'filter-btn active shrink-0 px-3 py-1 rounded-lg text-xs font-extrabold bg-amber-500 text-[#02332f] shadow-sm'
+                        : 'filter-btn active shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-brand-600 text-white';
+                } else {
+                    btn.className = isFreeBtn
+                        ? 'filter-btn shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200'
+                        : 'filter-btn shrink-0 px-3 py-1 rounded-lg text-xs font-semibold bg-white text-slate-600 border border-slate-200';
+                }
+            });
+
+            const subFilterBar = document.getElementById('doc-type-subfilters');
+            if (subFilterBar) {
+                if (cat === 'Perangkat Pembelajaran') {
+                    subFilterBar.classList.remove('hidden');
+                    setDocTypeFilter('Semua', false);
+                } else {
+                    subFilterBar.classList.add('hidden');
+                }
+            }
+            renderProducts();
+        }
+
+        function setDocTypeFilter(docType, shouldRender = true) {
+            currentDocType = docType;
+            document.querySelectorAll('.doc-filter-btn').forEach(btn => {
+                const label = btn.textContent.trim();
+                const isMatch = (docType === 'Semua' && label === 'Semua Dokumen') || label === docType;
+                btn.className = isMatch
+                    ? 'doc-filter-btn active shrink-0 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500 text-[#02332f]'
+                    : 'doc-filter-btn shrink-0 px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-white text-slate-600 border border-slate-200';
+            });
+            if (shouldRender) renderProducts();
+        }
+
         function renderProducts() {
+            const query = (document.getElementById('search-input')?.value || '').toLowerCase();
+            const level = document.getElementById('level-filter')?.value || 'Semua';
             const grid = document.getElementById('product-grid');
             const emptyState = document.getElementById('empty-state');
-            const searchTerm = document.getElementById('search-input').value.toLowerCase();
-            const levelFilter = document.getElementById('level-filter').value;
 
             const filtered = products.filter(p => {
                 const isFree = Number(p.price) === 0 || p.isFreeSample;
-                const matchCat = selectedCategory === 'Semua' || (selectedCategory === 'Gratis' ? isFree : p.category === selectedCategory);
-                const matchDocType = selectedCategory !== 'Perangkat Pembelajaran' || selectedDocType === 'Semua' || (p.docTypes && p.docTypes.includes(selectedDocType)) || p.title.toLowerCase().includes(selectedDocType.toLowerCase());
-                const matchLevel = levelFilter === 'Semua' || p.level === levelFilter;
-                const matchSearch = p.title.toLowerCase().includes(searchTerm) || p.description.toLowerCase().includes(searchTerm);
-                return matchCat && matchDocType && matchLevel && matchSearch;
+                const matchCat = currentCategory === 'Semua'
+                    || (currentCategory === 'Gratis' && isFree)
+                    || p.category === currentCategory;
+                const matchLevel = level === 'Semua' || p.level === level;
+                const matchDocType = currentCategory !== 'Perangkat Pembelajaran'
+                    || currentDocType === 'Semua'
+                    || p.docType === currentDocType
+                    || (p.title || '').toLowerCase().includes(currentDocType.split(' ')[0].toLowerCase());
+                const matchQuery = (p.title || '').toLowerCase().includes(query) || (p.description || '').toLowerCase().includes(query);
+                return matchCat && matchLevel && matchDocType && matchQuery;
             });
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
+                const titleEl = document.getElementById('empty-state-title');
+                const descEl = document.getElementById('empty-state-desc');
+                const resetBtnEl = document.getElementById('empty-state-reset-btn');
+                if (products.length === 0) {
+                    if (titleEl) titleEl.textContent = 'Etalase Katalog Siap Diisi Admin';
+                    if (descEl) descEl.textContent = 'Belum ada produk yang ditayangkan. Admin dapat menambahkan produk melalui Panel Admin atau menghubungkan Google Sheets.';
+                    if (resetBtnEl) resetBtnEl.classList.add('hidden');
+                } else {
+                    if (titleEl) titleEl.textContent = 'Produk tidak ditemukan';
+                    if (descEl) descEl.textContent = 'Tidak ada produk yang cocok dengan kata kunci atau filter jenjang yang dipilih.';
+                    if (resetBtnEl) resetBtnEl.classList.remove('hidden');
+                }
                 emptyState.classList.remove('hidden');
                 refreshIcons();
                 return;
@@ -1798,13 +1648,13 @@
                 const safeImg = p.image || 'https://placehold.co/600x400/045D56/FFD000?text=SSS+EduTech';
 
                 return `
-                <article class="bg-white rounded-2xl border ${isFree ? 'border-amber-300 ring-1 ring-amber-200/60' : 'border-slate-200/90'} overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
+                <article class="bg-white rounded-2xl border ${isFree ? 'border-amber-300 ring-1 ring-amber-200/60' : 'border-slate-200/90'} overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
                     <div>
                         <div class="relative aspect-video bg-slate-100 overflow-hidden">
                             <img src="${safeImg}" alt="${p.title}" onerror="this.src='https://placehold.co/600x400/045D56/FFD000?text=SSS+EduTech'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
                             <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1">
-                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shadow-xs ${badgeColor}">${categoryLabel}</span>
-                                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/95 text-slate-800 shadow-xs">${p.level}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-bold shadow-sm ${badgeColor}">${categoryLabel}</span>
+                                <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-white/95 text-slate-800 shadow-sm">${p.level}</span>
                             </div>
                         </div>
                         <div class="p-3.5 space-y-1.5">
@@ -1828,11 +1678,11 @@
                                 <i data-lucide="play" class="w-3.5 h-3.5"></i>
                             </button>
                             ${isFree ? `
-                                <button type="button" onclick="downloadFreeSample('${p.id}')" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-[#02332f] text-xs font-extrabold rounded-xl shadow-xs flex items-center gap-1">
+                                <button type="button" onclick="downloadFreeSample('${p.id}')" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-[#02332f] text-xs font-extrabold rounded-xl shadow-sm flex items-center gap-1">
                                     <i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh
                                 </button>
                             ` : `
-                                <button type="button" onclick="addToCart('${p.id}')" class="px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-xs flex items-center gap-1">
+                                <button type="button" onclick="addToCart('${p.id}')" class="px-3 py-1.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1">
                                     <i data-lucide="plus" class="w-3.5 h-3.5"></i> Beli
                                 </button>
                             `}
@@ -1910,8 +1760,18 @@
         }
 
         function openDemoModal(product) {
-            const p = product || products[0];
-            if (!p) return;
+            const p = product || products[0] || {
+                id: 'demo-umum',
+                title: 'Simulasi Interaktif SSS EduTech',
+                price: 0,
+                isFreeSample: false,
+                demoQuestion: {
+                    q: 'Manakah pendekatan pembelajaran yang paling efektif meningkatkan partisipasi aktif siswa di era digital?',
+                    options: ['Media Pembelajaran Interaktif (MPI) & Gim Edukasi', 'Hanya membaca teks panjang tanpa interaksi'],
+                    answer: 0,
+                    explanation: 'Tepat sekali! Kombinasi visual, audio, dan kuis interaktif membuat siswa jauh lebih fokus dan antusias belajar.'
+                }
+            };
             const isFree = Number(p.price) === 0 || p.isFreeSample;
             document.getElementById('demo-modal-title').textContent = `Demo: ${p.title}`;
             const dq = p.demoQuestion || {
@@ -1938,35 +1798,59 @@
             `;
 
             const buyBtn = document.getElementById('demo-buy-btn');
-            if (isFree) {
+            if (p.id === 'demo-umum') {
+                buyBtn.className = 'px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5';
+                buyBtn.innerHTML = `<i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Lihat Katalog`;
+                buyBtn.onclick = () => {
+                    closeDemoModal();
+                    switchTab('katalog');
+                };
+            } else if (isFree) {
                 buyBtn.className = 'px-4 py-2 bg-amber-500 hover:bg-amber-600 text-[#02332f] text-xs font-extrabold rounded-xl shadow-sm flex items-center gap-1.5';
                 buyBtn.innerHTML = `<i data-lucide="download" class="w-3.5 h-3.5"></i> Unduh Sampel Gratis`;
+                buyBtn.onclick = () => {
+                    closeDemoModal();
+                    addToCart(p.id);
+                };
             } else {
                 buyBtn.className = 'px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center gap-1.5';
                 buyBtn.innerHTML = `<i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> Beli Versi Lengkap`;
+                buyBtn.onclick = () => {
+                    closeDemoModal();
+                    addToCart(p.id);
+                };
             }
-            buyBtn.onclick = () => {
-                closeDemoModal();
-                addToCart(p.id);
-            };
             document.getElementById('demo-modal').classList.remove('hidden');
             refreshIcons();
         }
 
+        function closeDemoModal() {
+            document.getElementById('demo-modal').classList.add('hidden');
+        }
+
         function checkDemoAnswer(selectedIdx, correctIdx, explanation) {
             const fb = document.getElementById('demo-feedback');
-            fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+            if (!fb) return;
+            fb.classList.remove('hidden');
             if (selectedIdx === correctIdx) {
-                fb.classList.add('bg-emerald-50', 'text-emerald-800', 'border', 'border-emerald-200');
-                fb.innerHTML = `<strong>🎉 Jawaban Benar!</strong> ${explanation}`;
+                fb.className = 'p-3.5 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-900';
+                fb.innerHTML = `<strong class="text-emerald-700">✓ Jawaban Benar!</strong> ${explanation}`;
             } else {
-                fb.classList.add('bg-rose-50', 'text-rose-800', 'border', 'border-rose-200');
-                fb.innerHTML = `<strong>💡 Belum Tepat!</strong> Coba pilih jawaban lainnya untuk melihat pembahasan interaktif.`;
+                fb.className = 'p-3.5 rounded-xl text-xs font-medium bg-amber-50 border border-amber-200 text-amber-950';
+                fb.innerHTML = `<strong class="text-amber-700">Hampir Tepat!</strong> Coba perhatikan kembali opsi lainnya. ${explanation}`;
             }
         }
-        function closeDemoModal() { document.getElementById('demo-modal').classList.add('hidden'); }
 
-        // --- 6. KERANJANG, VOUCHER, LOYALITAS MEMBER & PEMBAYARAN DANA ---
+        // --- 6. KERANJANG & CHECKOUT DANA KODE UNIK ---
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+            if (!drawer.classList.contains('hidden')) {
+                updateCartUI();
+            }
+            refreshIcons();
+        }
+
         function addToCart(id) {
             const p = products.find(item => item.id === id);
             if (!p) return;
@@ -1974,16 +1858,16 @@
                 downloadFreeSample(id);
                 return;
             }
-            if (!cart.find(item => item.id === id)) {
-                cart.push({ ...p });
-                currentInvoiceId = generateInvoiceCode();
-                currentUniqueCode = Math.floor(Math.random() * 899) + 101;
-                showToast(`"${p.title}" ditambahkan ke keranjang!`);
-            } else {
+            if (cart.some(item => item.id === id)) {
                 showToast('Produk sudah ada di keranjang.');
+                toggleCartDrawer();
+                return;
             }
+            cart.push({ id: p.id, title: p.title, price: Number(p.price) || 0, level: p.level });
+            currentUniqueCode = Math.floor(Math.random() * 899) + 101;
+            currentInvoiceId = generateInvoiceCode();
             updateCartUI();
-            toggleCartDrawer(true);
+            showToast(`"${p.title}" masuk keranjang!`);
         }
 
         function removeFromCart(id) {
@@ -1991,228 +1875,240 @@
             updateCartUI();
         }
 
+        function selectPaymentMethod(method) {
+            selectedPayment = method;
+            const btnDana = document.getElementById('pay-btn-dana');
+            const btnBank = document.getElementById('pay-btn-bank');
+            const danaBox = document.getElementById('dana-payment-box');
+            const uniqueRow = document.getElementById('cart-unique-row');
+
+            if (method === 'DANA') {
+                btnDana.className = 'p-2.5 rounded-xl border-2 border-[#118EEA] bg-[#118EEA]/10 text-left transition-all';
+                btnBank.className = 'p-2.5 rounded-xl border border-slate-200 bg-white text-left transition-all';
+                if (danaBox) danaBox.classList.remove('hidden');
+                if (uniqueRow) uniqueRow.classList.remove('hidden');
+            } else {
+                btnBank.className = 'p-2.5 rounded-xl border-2 border-brand-600 bg-brand-50/60 text-left transition-all';
+                btnDana.className = 'p-2.5 rounded-xl border border-slate-200 bg-white text-left transition-all';
+                if (danaBox) danaBox.classList.add('hidden');
+                if (uniqueRow) uniqueRow.classList.add('hidden');
+            }
+            updateCartUI();
+        }
+
         function applyVoucher() {
-            const code = document.getElementById('voucher-input').value.trim().toUpperCase();
+            const codeInput = (document.getElementById('voucher-input')?.value || '').trim().toUpperCase();
             const fb = document.getElementById('voucher-feedback');
-            const found = vouchers.find(v => v.code === code);
-            fb.classList.remove('hidden', 'text-emerald-600', 'text-rose-600');
+            if (!codeInput) {
+                activeVoucher = null;
+                if (fb) fb.classList.add('hidden');
+                updateCartUI();
+                return;
+            }
+            const found = vouchers.find(v => String(v.code).trim().toUpperCase() === codeInput);
             if (found) {
                 activeVoucher = found;
-                fb.classList.add('text-emerald-600');
-                fb.textContent = `✓ Voucher ${found.code} aktif! Diskon tambahan ${found.discountPct}% diterapkan.`;
+                if (fb) {
+                    fb.className = 'text-[11px] mt-1 text-emerald-600 font-bold';
+                    fb.textContent = `✓ Voucher ${found.code} aktif! Diskon ${found.discountPct}% diterapkan.`;
+                    fb.classList.remove('hidden');
+                }
             } else {
                 activeVoucher = null;
-                fb.classList.add('text-rose-600');
-                fb.textContent = '✕ Kode voucher tidak ditemukan atau sudah berakhir.';
+                if (fb) {
+                    fb.className = 'text-[11px] mt-1 text-rose-600 font-semibold';
+                    fb.textContent = 'Kode voucher tidak ditemukan atau sudah kedaluwarsa.';
+                    fb.classList.remove('hidden');
+                }
             }
             updateCartUI();
         }
 
         function updateCartUI() {
             const badge = document.getElementById('cart-badge');
-            const container = document.getElementById('cart-items-container');
-            const formSec = document.getElementById('checkout-form-section');
-            const footerSec = document.getElementById('cart-footer');
-            const multiplier = parseFloat(document.getElementById('license-tier')?.value || 1);
+            const itemsContainer = document.getElementById('cart-items-container');
+            const formSection = document.getElementById('checkout-form-section');
+            const footer = document.getElementById('cart-footer');
+
+            if (badge) {
+                badge.textContent = cart.length;
+                if (cart.length > 0) badge.classList.remove('hidden');
+                else badge.classList.add('hidden');
+            }
+
+            if (!itemsContainer) return;
 
             if (cart.length === 0) {
-                badge.classList.add('hidden');
-                formSec.classList.add('hidden');
-                footerSec.classList.add('hidden');
-                const lb = document.getElementById('checkout-loyalty-banner');
-                if (lb) lb.classList.add('hidden');
-                container.innerHTML = `
-                    <div class="text-center py-12 space-y-2">
-                        <i data-lucide="shopping-bag" class="w-12 h-12 text-slate-300 mx-auto"></i>
-                        <p class="text-sm font-semibold text-slate-700">Keranjang masih kosong</p>
-                        <p class="text-xs text-slate-400">Pilih MPI atau Gim Edukasi dari katalog untuk mulai berbelanja.</p>
+                itemsContainer.innerHTML = `
+                    <div class="text-center py-10 space-y-2">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                            <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        </div>
+                        <p class="font-display font-bold text-sm text-slate-800">Keranjang Belanja Kosong</p>
+                        <p class="text-xs text-slate-500">Pilih produk MPI, Gim Edukasi, atau Perangkat Ajar di Katalog.</p>
                     </div>`;
+                if (formSection) formSection.classList.add('hidden');
+                if (footer) footer.classList.add('hidden');
                 refreshIcons();
                 return;
             }
 
-            badge.textContent = cart.length;
-            badge.classList.remove('hidden');
-            formSec.classList.remove('hidden');
-            footerSec.classList.remove('hidden');
+            if (formSection) formSection.classList.remove('hidden');
+            if (footer) footer.classList.remove('hidden');
 
-            document.getElementById('checkout-invoice-id').textContent = currentInvoiceId;
-            document.getElementById('display-dana-number').textContent = storeSettings.danaNumber;
-            document.getElementById('display-dana-owner').textContent = storeSettings.danaOwner;
-            const qrWrap = document.getElementById('display-dana-qr-wrapper');
-            if (storeSettings.danaQrUrl) {
-                document.getElementById('display-dana-qr-img').src = storeSettings.danaQrUrl;
-                qrWrap.classList.remove('hidden');
-            } else {
-                qrWrap.classList.add('hidden');
-            }
-
-            let subtotal = 0;
-            container.innerHTML = cart.map(item => {
-                const itemPrice = Math.round(item.price * multiplier);
-                subtotal += itemPrice;
+            const tierMultiplier = Number(document.getElementById('license-tier')?.value || 1);
+            itemsContainer.innerHTML = cart.map(item => {
+                const itemTotal = Math.round(item.price * tierMultiplier);
                 return `
-                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <span class="text-[10px] font-bold text-brand-600 uppercase">${item.category} • ${item.level}</span>
-                        <h5 class="font-display font-bold text-xs text-slate-900 truncate">${item.title}</h5>
-                        <span class="font-bold text-xs text-slate-700">${formatRupiah(itemPrice)}</span>
+                        <p class="font-bold text-xs text-slate-900 truncate">${item.title}</p>
+                        <p class="text-[11px] text-slate-500">${item.level} • <strong class="text-brand-600">${formatRupiah(itemTotal)}</strong></p>
                     </div>
-                    <button type="button" onclick="removeFromCart('${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                    <button type="button" onclick="removeFromCart('${item.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg shrink-0" title="Hapus">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
                 </div>`;
             }).join('');
 
-            const emailForLoyalty = (document.getElementById('buyer-email')?.value || memberProfile.email || '').trim().toLowerCase();
-            const loyaltyInfo = getMemberLoyaltyInfo(emailForLoyalty);
-            const loyaltyDiscountAmt = loyaltyInfo.discountPct > 0 ? Math.round(subtotal * (loyaltyInfo.discountPct / 100)) : 0;
+            const subtotal = cart.reduce((sum, item) => sum + Math.round(item.price * tierMultiplier), 0);
+            const buyerEmail = (document.getElementById('buyer-email')?.value || memberProfile.email || '').trim().toLowerCase();
+            const loyalty = getMemberLoyaltyInfo(buyerEmail);
 
             const loyaltyBanner = document.getElementById('checkout-loyalty-banner');
             const loyaltyRow = document.getElementById('cart-loyalty-row');
-            if (loyaltyDiscountAmt > 0) {
-                loyaltyBanner.classList.remove('hidden');
-                document.getElementById('checkout-loyalty-title').textContent = `${loyaltyInfo.tierName} — Diskon ${loyaltyInfo.discountPct}% Aktif!`;
-                document.getElementById('checkout-loyalty-desc').textContent = loyaltyInfo.bonusText;
-                loyaltyRow.classList.remove('hidden');
-                document.getElementById('cart-loyalty-label').textContent = `Diskon Member (${loyaltyInfo.discountPct}%):`;
-                document.getElementById('cart-loyalty-discount').textContent = `- ${formatRupiah(loyaltyDiscountAmt)}`;
+            let loyaltyDiscountAmt = 0;
+
+            if (loyalty.discountPct > 0) {
+                loyaltyDiscountAmt = Math.round(subtotal * (loyalty.discountPct / 100));
+                if (loyaltyBanner) {
+                    loyaltyBanner.classList.remove('hidden');
+                    document.getElementById('checkout-loyalty-title').textContent = `${loyalty.tierName} (Diskon ${loyalty.discountPct}%)`;
+                    document.getElementById('checkout-loyalty-desc').textContent = loyalty.bonusText;
+                }
+                if (loyaltyRow) {
+                    loyaltyRow.classList.remove('hidden');
+                    document.getElementById('cart-loyalty-label').textContent = `Diskon Member (${loyalty.discountPct}%):`;
+                    document.getElementById('cart-loyalty-discount').textContent = `- ${formatRupiah(loyaltyDiscountAmt)}`;
+                }
             } else {
-                loyaltyBanner.classList.add('hidden');
-                loyaltyRow.classList.add('hidden');
+                if (loyaltyBanner) loyaltyBanner.classList.add('hidden');
+                if (loyaltyRow) loyaltyRow.classList.add('hidden');
             }
 
-            const afterLoyalty = Math.max(0, subtotal - loyaltyDiscountAmt);
-            const discountAmount = activeVoucher ? Math.round(afterLoyalty * (activeVoucher.discountPct / 100)) : 0;
-            const uniqueAddition = selectedPayment === 'DANA' ? currentUniqueCode : 0;
-            const grandTotal = Math.max(0, afterLoyalty - discountAmount + uniqueAddition);
+            let voucherDiscountAmt = 0;
+            const discountRow = document.getElementById('cart-discount-row');
+            if (activeVoucher) {
+                voucherDiscountAmt = Math.round((subtotal - loyaltyDiscountAmt) * (activeVoucher.discountPct / 100));
+                if (discountRow) {
+                    discountRow.classList.remove('hidden');
+                    document.getElementById('cart-discount').textContent = `- ${formatRupiah(voucherDiscountAmt)}`;
+                }
+            } else if (discountRow) {
+                discountRow.classList.add('hidden');
+            }
+
+            const uniqueAdd = selectedPayment === 'DANA' ? currentUniqueCode : 0;
+            const grandTotal = Math.max(0, subtotal - loyaltyDiscountAmt - voucherDiscountAmt + uniqueAdd);
 
             document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
-            const discRow = document.getElementById('cart-discount-row');
-            if (discountAmount > 0) {
-                discRow.classList.remove('hidden');
-                document.getElementById('cart-discount').textContent = `- ${formatRupiah(discountAmount)}`;
-            } else {
-                discRow.classList.add('hidden');
-            }
-
-            const uniqueRow = document.getElementById('cart-unique-row');
-            if (selectedPayment === 'DANA') {
-                uniqueRow.classList.remove('hidden');
-                document.getElementById('cart-unique-code').textContent = `+ Rp ${currentUniqueCode}`;
-            } else {
-                uniqueRow.classList.add('hidden');
-            }
-
+            document.getElementById('cart-unique-code').textContent = `+ Rp ${uniqueAdd}`;
             document.getElementById('cart-total').textContent = formatRupiah(grandTotal);
+
+            document.getElementById('checkout-invoice-id').textContent = currentInvoiceId;
+            document.getElementById('display-dana-number').textContent = storeSettings.danaNumber || '0812-3456-7890';
+            document.getElementById('display-dana-owner').textContent = storeSettings.danaOwner || 'a.n. SSS EduTech Official';
             document.getElementById('dana-exact-amount').textContent = formatRupiah(grandTotal);
-            window._latestGrandTotal = grandTotal;
+
+            const qrWrap = document.getElementById('display-dana-qr-wrapper');
+            const qrImg = document.getElementById('display-dana-qr-img');
+            if (storeSettings.danaQrUrl && qrWrap && qrImg) {
+                qrImg.src = storeSettings.danaQrUrl;
+                qrWrap.classList.remove('hidden');
+            } else if (qrWrap) {
+                qrWrap.classList.add('hidden');
+            }
+
+            window.__latestCheckoutTotal = grandTotal;
             refreshIcons();
         }
 
-        function selectPaymentMethod(method) {
-            selectedPayment = method;
-            const btnDana = document.getElementById('pay-btn-dana');
-            const btnBank = document.getElementById('pay-btn-bank');
-            const danaBox = document.getElementById('dana-payment-box');
-            const submitBtn = document.getElementById('checkout-submit-btn');
-
-            if (method === 'DANA') {
-                btnDana.className = 'p-2.5 rounded-xl border-2 border-[#118EEA] bg-[#118EEA]/10 text-left transition-all';
-                btnBank.className = 'p-2.5 rounded-xl border border-slate-200 bg-white text-left transition-all';
-                danaBox.classList.remove('hidden');
-                submitBtn.className = 'w-full py-3 bg-[#118EEA] hover:bg-sky-600 text-white text-sm font-bold rounded-xl shadow-md flex items-center justify-center gap-2 transition-all';
-                submitBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> Saya Sudah Transfer DANA (Konfirmasi WA)`;
-            } else {
-                btnBank.className = 'p-2.5 rounded-xl border-2 border-brand-600 bg-brand-50 text-left transition-all';
-                btnDana.className = 'p-2.5 rounded-xl border border-slate-200 bg-white text-left transition-all';
-                danaBox.classList.add('hidden');
-                submitBtn.className = 'w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-xl shadow-md flex items-center justify-center gap-2 transition-all';
-                submitBtn.innerHTML = `<i data-lucide="message-circle" class="w-4 h-4"></i> Konfirmasi Pesanan via WhatsApp`;
-            }
-            updateCartUI();
-        }
-
         function copyDanaNumber() {
-            copyTextFallback(storeSettings.danaNumber.replace(/[^0-9]/g, ''), 'Nomor DANA disalin ke clipboard!');
+            copyTextFallback(storeSettings.danaNumber || '', 'Nomor DANA berhasil disalin!');
         }
 
         function copyExactAmount() {
-            copyTextFallback(String(window._latestGrandTotal || 0), 'Nominal transfer tepat disalin!');
-        }
-
-        function toggleCartDrawer(forceOpen) {
-            const drawer = document.getElementById('cart-drawer');
-            if (forceOpen === true) drawer.classList.remove('hidden');
-            else drawer.classList.toggle('hidden');
-            updateCartUI();
+            copyTextFallback(String(window.__latestCheckoutTotal || 0), 'Nominal transfer unik berhasil disalin!');
         }
 
         function processWhatsAppCheckout() {
-            const buyerName = document.getElementById('buyer-name').value.trim();
-            const buyerEmail = document.getElementById('buyer-email').value.trim().toLowerCase();
-            const agreed = document.getElementById('copyright-agree').checked;
+            const buyerName = (document.getElementById('buyer-name')?.value || '').trim();
+            const buyerEmail = (document.getElementById('buyer-email')?.value || '').trim().toLowerCase();
+            const agree = document.getElementById('copyright-agree')?.checked;
 
             if (!buyerName || !buyerEmail || !buyerEmail.includes('@')) {
-                showToast('Mohon isi Nama Lengkap dan alamat Email Gmail yang valid.');
+                showToast('Lengkapi Nama Lengkap & Email Gmail yang valid.');
                 return;
             }
-            if (!agreed) {
-                showToast('Mohon centang persetujuan lisensi resmi terlebih dahulu.');
+            if (!agree) {
+                showToast('Centang persetujuan lisensi resmi terlebih dahulu.');
                 return;
             }
+            if (cart.length === 0) return;
 
             memberProfile = { name: buyerName, email: buyerEmail };
             saveMemberProfileStorage();
 
-            const tierSelect = document.getElementById('license-tier');
-            const tierLabel = tierSelect.options[tierSelect.selectedIndex].text.split('(')[0].trim();
-            const grandTotal = window._latestGrandTotal || 0;
-            const itemTitles = cart.map(item => item.title);
-
+            const totalAmount = window.__latestCheckoutTotal || 0;
+            const itemTitles = cart.map(c => c.title);
             const newOrder = {
                 id: currentInvoiceId,
-                date: new Date().toLocaleString('id-ID'),
+                date: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
                 buyerName,
                 buyerEmail,
                 paymentMethod: selectedPayment,
-                total: grandTotal,
+                total: totalAmount,
                 items: itemTitles
             };
+
             orders.unshift(newOrder);
             saveOrdersToStorage();
             pushToGoogleSheets({ action: 'addOrder', order: newOrder });
-            refreshMemberUI();
 
-            const itemLines = cart.map((item, idx) => `${idx + 1}. ${item.title} (${item.level})`).join('%0A');
-            const paymentDetail = selectedPayment === 'DANA'
-                ? `*Metode Bayar:* E-Wallet DANA (${storeSettings.danaNumber})%0A*Kode Unik:* +Rp ${currentUniqueCode}`
-                : `*Metode Bayar:* Transfer Bank`;
-
-            const message = `Halo Admin *SSS EduTech*, saya telah melakukan pemesanan produk digital:%0A%0A` +
-                `*No. Invoice:* ${currentInvoiceId}%0A` +
-                `*Nama / Sekolah:* ${buyerName}%0A` +
-                `*Email Lisensi:* ${buyerEmail}%0A` +
-                `*Paket Lisensi:* ${tierLabel}%0A` +
-                `${paymentDetail}%0A%0A` +
-                `*Daftar Produk:*%0A${itemLines}%0A%0A` +
-                `*Total Transfer:* ${formatRupiah(grandTotal)}%0A%0A` +
-                `Berikut saya lampirkan bukti transfer untuk verifikasi & aktivasi lisensi. Terima kasih!`;
-
-            const waPhone = storeSettings.waNumber.replace(/[^0-9]/g, '') || '6281234567890';
-            window.open(`https://wa.me/${waPhone}?text=${message}`, '_blank');
-
-            document.getElementById('order-processing-summary').innerHTML = `
-                <div class="flex justify-between"><span class="text-slate-500">No. Invoice:</span><span class="font-mono font-bold text-slate-900">${currentInvoiceId}</span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Akun Member:</span><span class="font-semibold text-brand-700">${buyerEmail}</span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Total Transfer:</span><span class="font-bold text-slate-900">${formatRupiah(grandTotal)}</span></div>
-                <div class="flex justify-between"><span class="text-slate-500">Status Sistem:</span><span class="font-bold text-amber-700">⏳ Order Sementara Diproses</span></div>
-            `;
+            const waTarget = (storeSettings.waNumber || '6281234567890').replace(/\D/g, '');
+            const msg = [
+                `Halo Admin *SSS EduTech*, saya sudah melakukan pemesanan & transfer:`,
+                ``,
+                `🧾 *Invoice:* ${newOrder.id}`,
+                `👤 *Nama / Sekolah:* ${buyerName}`,
+                `📧 *Email Gmail:* ${buyerEmail}`,
+                `📦 *Produk:* ${itemTitles.join(', ')}`,
+                `💳 *Metode:* ${selectedPayment}`,
+                `💰 *Total Transfer:* ${formatRupiah(totalAmount)}`,
+                ``,
+                `Mohon verifikasi pembayaran dan terbitkan Kode Token Lisensi saya. Terima kasih! 🙏`
+            ].join('\n');
 
             cart = [];
             activeVoucher = null;
-            currentInvoiceId = generateInvoiceCode();
-            toggleCartDrawer(false);
+            updateCartUI();
+            refreshMemberUI();
+            toggleCartDrawer();
+
+            const summaryEl = document.getElementById('order-processing-summary');
+            if (summaryEl) {
+                summaryEl.innerHTML = `
+                    <p><strong>No. Invoice:</strong> <span class="font-mono text-brand-700">${newOrder.id}</span></p>
+                    <p><strong>Pembeli:</strong> ${buyerName} (${buyerEmail})</p>
+                    <p><strong>Produk:</strong> ${itemTitles.join(', ')}</p>
+                    <p><strong>Total Transfer:</strong> <span class="font-bold text-brand-700">${formatRupiah(totalAmount)}</span></p>
+                `;
+            }
             document.getElementById('order-processing-modal').classList.remove('hidden');
             refreshIcons();
+
+            const waUrl = `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank');
         }
 
         function closeOrderProcessingModal() {
@@ -2220,60 +2116,80 @@
         }
 
         function requestCustomOrder() {
-            const waPhone = storeSettings.waNumber.replace(/[^0-9]/g, '') || '6281234567890';
-            const text = `Halo Tim *SSS EduTech*, saya ingin berkonsultasi mengenai pemesanan khusus (Custom) MPI / Gim Edukasi / Perangkat Pembelajaran sesuai materi ajar saya.`;
-            window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(text)}`, '_blank');
+            const waTarget = (storeSettings.waNumber || '6281234567890').replace(/\D/g, '');
+            const msg = `Halo Admin *SSS EduTech*, saya ingin konsultasi / memesan custom Perangkat Pembelajaran, MPI, atau Gim Edukasi.`;
+            window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
-        // --- 7. PORTAL AKTIVASI LISENSI & SERTIFIKAT ---
+        // --- 7. AKTIVASI LISENSI & SERTIFIKAT RESMI ---
         function fillDemoLicense() {
-            document.getElementById('act-email').value = 'guru.hebat@gmail.com';
+            document.getElementById('act-email').value = 'guru.demo@gmail.com';
             document.getElementById('act-key').value = 'SSS-DEMO-3DEV-2026';
-            showToast('Data lisensi demo diisi. Klik Verifikasi!');
+            showToast('Contoh email & kode demo diisikan. Silakan klik Verifikasi!');
         }
 
         async function verifyLicenseKey(e) {
-            if (e && e.preventDefault) e.preventDefault();
-            const email = document.getElementById('act-email').value.trim().toLowerCase();
-            const key = document.getElementById('act-key').value.trim().toUpperCase();
+            if (e) e.preventDefault();
+            const email = (document.getElementById('act-email')?.value || '').trim().toLowerCase();
+            const key = (document.getElementById('act-key')?.value || '').trim().toUpperCase();
             const panel = document.getElementById('activation-result-panel');
 
-            let lic = licenses.find(item =>
-                String(item.key || '').trim().toUpperCase() === key &&
-                String(item.email || '').trim().toLowerCase() === email
-            );
-
-            if (!lic && (storeSettings.gasWebAppUrl || '').trim()) {
-                panel.className = 'lg:col-span-6 bg-slate-50 p-5 rounded-2xl border border-slate-200 flex flex-col justify-center text-center space-y-2';
-                panel.innerHTML = `<p class="text-xs font-semibold text-brand-700">Memeriksa lisensi di server SSS EduTech...</p>`;
-                await syncFromGoogleSheets(false);
-                lic = licenses.find(item =>
-                    String(item.key || '').trim().toUpperCase() === key &&
-                    String(item.email || '').trim().toLowerCase() === email
-                );
-            }
-
-            if (!lic) {
-                panel.className = 'lg:col-span-6 bg-rose-50 p-5 rounded-2xl border border-rose-200 flex flex-col justify-center text-center space-y-2';
-                panel.innerHTML = `
-                    <i data-lucide="x-circle" class="w-10 h-10 text-rose-500 mx-auto"></i>
-                    <h4 class="font-display font-bold text-sm text-rose-900">Kode Lisensi Tidak Valid</h4>
-                    <p class="text-xs text-rose-700">Pastikan kombinasi Email Pembeli dan Kode Lisensi sesuai dengan yang dikirimkan oleh Admin SSS EduTech (tanpa spasi berlebih).</p>
-                `;
-                refreshIcons();
+            if (!email || !key) {
+                showToast('Masukkan Email dan Kode Lisensi terlebih dahulu.');
                 return;
             }
 
-            if (!Array.isArray(lic.registeredDevices)) lic.registeredDevices = [];
-            if (!lic.registeredDevices.includes(CURRENT_DEVICE_ID)) {
-                if (lic.registeredDevices.length >= lic.maxDevices) {
-                    panel.className = 'lg:col-span-6 bg-amber-50 p-5 rounded-2xl border border-amber-300 flex flex-col justify-center text-center space-y-2';
+            if (key === 'SSS-DEMO-3DEV-2026') {
+                renderActivatedLicensePanel({
+                    key,
+                    ownerName: 'Guru Demo Kurikulum Merdeka',
+                    email,
+                    productTitle: 'Simulasi Paket MPI & Gim Edukasi SSS EduTech',
+                    maxDevices: 3,
+                    driveLink: 'https://drive.google.com',
+                    issuedAt: new Date().toLocaleDateString('id-ID'),
+                    registeredDevices: [CURRENT_DEVICE_ID]
+                });
+                return;
+            }
+
+            await syncFromGoogleSheets(false);
+            const lic = licenses.find(l =>
+                String(l.key || '').trim().toUpperCase() === key &&
+                String(l.email || '').trim().toLowerCase() === email
+            );
+
+            if (!lic) {
+                if (panel) {
                     panel.innerHTML = `
-                        <i data-lucide="alert-triangle" class="w-10 h-10 text-amber-600 mx-auto"></i>
-                        <h4 class="font-display font-bold text-sm text-amber-950">Batas Perangkat Tercapai (${lic.registeredDevices.length}/${lic.maxDevices})</h4>
-                        <p class="text-xs text-amber-800">Kode lisensi ini sudah aktif di maksimal perangkat yang diizinkan. Hubungi Admin jika perlu reset perangkat.</p>
-                    `;
+                        <div class="text-center space-y-2 py-4">
+                            <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
+                                <i data-lucide="shield-x" class="w-5 h-5"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-sm text-rose-900">Kode Lisensi Tidak Cocok</h3>
+                            <p class="text-xs text-slate-600 max-w-xs mx-auto">Pastikan Email Gmail dan Kode Token sesuai dengan yang dikirimkan Admin SSS EduTech.</p>
+                        </div>`;
                     refreshIcons();
+                }
+                showToast('Email atau Kode Lisensi tidak ditemukan.');
+                return;
+            }
+
+            lic.registeredDevices = Array.isArray(lic.registeredDevices) ? lic.registeredDevices : [];
+            if (!lic.registeredDevices.includes(CURRENT_DEVICE_ID)) {
+                if (lic.registeredDevices.length >= (Number(lic.maxDevices) || 3)) {
+                    if (panel) {
+                        panel.innerHTML = `
+                            <div class="text-center space-y-2 py-4">
+                                <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto">
+                                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                                </div>
+                                <h3 class="font-display font-bold text-sm text-amber-950">Batas Maksimal ${lic.maxDevices} Perangkat Tercapai</h3>
+                                <p class="text-xs text-slate-600 max-w-xs mx-auto">Kode lisensi ini sudah aktif di ${lic.registeredDevices.length} perangkat. Hubungi Admin jika Anda berganti perangkat.</p>
+                            </div>`;
+                        refreshIcons();
+                    }
+                    showToast(`Batas maksimal ${lic.maxDevices} perangkat telah tercapai!`);
                     return;
                 }
                 lic.registeredDevices.push(CURRENT_DEVICE_ID);
@@ -2284,113 +2200,112 @@
                 });
             }
 
-            if (email && email !== 'guru.hebat@gmail.com') {
-                memberProfile = {
-                    name: lic.ownerName || memberProfile.name,
-                    email: email
-                };
-                saveMemberProfileStorage();
-                refreshMemberUI();
-            }
+            memberProfile = { name: lic.ownerName, email: lic.email };
+            saveMemberProfileStorage();
+            refreshMemberUI();
+            renderActivatedLicensePanel(lic);
+            showToast('Lisensi berhasil diverifikasi & aktif di perangkat ini!');
+        }
 
-            const cleanDriveUrl = sanitizeDriveLink(lic.driveLink);
+        function renderActivatedLicensePanel(lic) {
+            const panel = document.getElementById('activation-result-panel');
+            if (!panel) return;
             activeCertificateData = lic;
-            panel.className = 'lg:col-span-6 bg-emerald-50/70 p-5 rounded-2xl border border-emerald-200 space-y-3';
+            const cleanLink = sanitizeDriveLink(lic.driveLink);
+            const usedCount = (lic.registeredDevices || []).length || 1;
+
+            panel.className = 'lg:col-span-6 bg-emerald-50/70 p-4 rounded-2xl border border-emerald-300 space-y-3';
             panel.innerHTML = `
-                <div class="flex items-center justify-between">
-                    <span class="px-2.5 py-1 bg-emerald-600 text-white text-[11px] font-bold rounded-lg">✓ Lisensi Aktif</span>
-                    <span class="text-xs font-semibold text-emerald-800">Perangkat: ${lic.registeredDevices.length}/${lic.maxDevices}</span>
+                <div class="flex items-start justify-between gap-2">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">✓ LISENSI AKTIF RESMI</span>
+                        <h3 class="font-display font-extrabold text-sm sm:text-base text-slate-900 mt-1">${lic.productTitle}</h3>
+                        <p class="text-xs text-slate-600">Pemilik: <strong>${lic.ownerName}</strong> (${lic.email})</p>
+                    </div>
+                    <span class="text-[11px] font-bold text-emerald-800 bg-white px-2.5 py-1 rounded-lg border border-emerald-200 shrink-0">${usedCount}/${lic.maxDevices} Perangkat</span>
                 </div>
-                <div>
-                    <p class="text-[11px] text-slate-500">Pemilik Lisensi:</p>
-                    <p class="font-display font-bold text-sm text-slate-900">${lic.ownerName}</p>
-                    <p class="text-xs font-semibold text-brand-700 mt-0.5">${lic.productTitle}</p>
+                <div class="p-3 bg-white rounded-xl border border-emerald-200/80 text-[11px] text-slate-600">
+                    Gunakan akun Gmail <strong>${lic.email}</strong> saat membuka tautan Google Drive di bawah ini agar akses langsung terbuka.
                 </div>
-                <div class="pt-2 flex flex-col sm:flex-row gap-2">
-                    <a href="${cleanDriveUrl}" target="_blank" class="flex-1 py-2.5 px-3 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl text-center flex items-center justify-center gap-1.5 shadow-sm">
-                        <i data-lucide="download" class="w-4 h-4"></i> Akses / Unduh Produk
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <a href="${cleanLink}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold rounded-xl shadow-sm flex items-center justify-center gap-1.5">
+                        <i data-lucide="external-link" class="w-4 h-4 text-gold-400"></i>
+                        Akses / Unduh Produk
                     </a>
-                    <button type="button" onclick="openCertificateModal()" class="flex-1 py-2.5 px-3 bg-amber-500 hover:bg-amber-600 text-[#02332f] text-xs font-extrabold rounded-xl flex items-center justify-center gap-1.5 shadow-sm">
-                        <i data-lucide="award" class="w-4 h-4"></i> Lihat Sertifikat
+                    <button type="button" onclick="openCertificateModal()" class="py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-[#02332f] text-xs font-extrabold rounded-xl shadow-sm flex items-center justify-center gap-1.5">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        Sertifikat Lisensi
                     </button>
                 </div>
             `;
             refreshIcons();
-            showToast('Perangkat berhasil diaktivasi & status pesanan diperbarui!');
         }
 
         function openCertificateModal() {
             if (!activeCertificateData) return;
-            document.getElementById('cert-owner-name').textContent = activeCertificateData.ownerName;
-            document.getElementById('cert-owner-email').textContent = activeCertificateData.email;
-            document.getElementById('cert-product-title').textContent = activeCertificateData.productTitle;
-            document.getElementById('cert-device-quota').textContent = `Hak Guna Resmi: Maksimal ${activeCertificateData.maxDevices} Perangkat • Terdaftar pada ${CURRENT_DEVICE_ID}`;
-            document.getElementById('cert-license-key').textContent = activeCertificateData.key;
-            document.getElementById('cert-issue-date').textContent = `Diterbitkan: ${activeCertificateData.issuedAt}`;
+            document.getElementById('cert-owner-name').textContent = activeCertificateData.ownerName || '-';
+            document.getElementById('cert-owner-email').textContent = activeCertificateData.email || '-';
+            document.getElementById('cert-product-title').textContent = activeCertificateData.productTitle || '-';
+            document.getElementById('cert-device-quota').textContent = `Hak Guna Resmi: Maksimal ${activeCertificateData.maxDevices || 3} Perangkat`;
+            document.getElementById('cert-license-key').textContent = activeCertificateData.key || '-';
+            document.getElementById('cert-issue-date').textContent = `Diterbitkan: ${activeCertificateData.issuedAt || new Date().toLocaleDateString('id-ID')}`;
             document.getElementById('certificate-modal').classList.remove('hidden');
             refreshIcons();
         }
         function closeCertificateModal() { document.getElementById('certificate-modal').classList.add('hidden'); }
         function printCertificate() { window.print(); }
 
-        // --- 8. PORTAL MITRA KONTRIBUTOR & KALKULATOR ROYALTI ---
+        // --- 8. SIMULASI & PENGAJUAN MITRA KONTRIBUTOR ---
         function calculateRoyaltySim() {
-            const price = Math.max(0, Number(document.getElementById('sim-price').value) || 0);
-            const qty = Math.max(0, Number(document.getElementById('sim-qty').value) || 0);
+            const price = Number(document.getElementById('sim-price')?.value || 0);
+            const qty = Number(document.getElementById('sim-qty')?.value || 0);
             const gross = price * qty;
             const fee = Math.round(gross * 0.2);
             const net = gross - fee;
-            document.getElementById('sim-gross').textContent = formatRupiah(gross);
-            document.getElementById('sim-fee').textContent = `- ${formatRupiah(fee)}`;
-            document.getElementById('sim-net').textContent = formatRupiah(net);
+
+            const gEl = document.getElementById('sim-gross');
+            const fEl = document.getElementById('sim-fee');
+            const nEl = document.getElementById('sim-net');
+            if (gEl) gEl.textContent = formatRupiah(gross);
+            if (fEl) fEl.textContent = `- ${formatRupiah(fee)}`;
+            if (nEl) nEl.textContent = formatRupiah(net);
         }
 
         function submitContributorProduct(e) {
             e.preventDefault();
-            const submission = {
-                id: 'MITRA-' + Date.now().toString().slice(-6),
-                date: new Date().toLocaleDateString('id-ID'),
+            const sub = {
+                id: 'contrib-' + Date.now(),
                 authorName: document.getElementById('contrib-name').value.trim(),
                 authorWa: document.getElementById('contrib-wa').value.trim(),
                 title: document.getElementById('contrib-title').value.trim(),
-                price: Number(document.getElementById('contrib-price').value),
+                price: Number(document.getElementById('contrib-price').value) || 65000,
                 category: document.getElementById('contrib-category').value,
                 level: document.getElementById('contrib-level').value,
-                driveLink: sanitizeDriveLink(document.getElementById('contrib-link').value),
+                driveLink: document.getElementById('contrib-link').value.trim(),
                 description: document.getElementById('contrib-desc').value.trim(),
                 status: 'Menunggu Kurasi',
-                salesCount: 0
+                submittedAt: new Date().toLocaleDateString('id-ID')
             };
-
-            contributorSubmissions.unshift(submission);
+            contributorSubmissions.unshift(sub);
             saveContributorsToStorage();
             e.target.reset();
-            showToast('Pengajuan produk berhasil dikirim ke kurasi Admin!');
-
-            const waPhone = storeSettings.waNumber.replace(/[^0-9]/g, '') || '6281234567890';
-            const waText = `Halo Admin *SSS EduTech*, saya mendaftarkan karya baru sebagai *Mitra Kontributor (Royalti 80%)*:%0A%0A` +
-                `*ID Pengajuan:* ${submission.id}%0A` +
-                `*Nama Kreator:* ${submission.authorName}%0A` +
-                `*Judul Karya:* ${submission.title}%0A` +
-                `*Kategori/Jenjang:* ${submission.category} (${submission.level})%0A` +
-                `*Usulan Harga:* ${formatRupiah(submission.price)}%0A` +
-                `*Tautan Pratinjau:* ${submission.driveLink}%0A%0A` +
-                `Mohon berkenan untuk dikurasi. Terima kasih!`;
-            window.open(`https://wa.me/${waPhone}?text=${waText}`, '_blank');
+            showToast('Pengajuan karya Anda berhasil dikirim ke kurasi SSS EduTech!');
         }
 
-        // --- 9. ADMIN GATE (PIN LOCK) & KELOLA TOKO ---
+        // --- 9. PANEL ADMIN & KELOLA TOKO ---
         function openAdminGate() {
             document.getElementById('admin-pin-input').value = '';
             document.getElementById('admin-pin-modal').classList.remove('hidden');
             setTimeout(() => document.getElementById('admin-pin-input').focus(), 100);
+            refreshIcons();
         }
         function closeAdminPinModal() { document.getElementById('admin-pin-modal').classList.add('hidden'); }
 
         function verifyAdminPin(e) {
             e.preventDefault();
-            const entered = document.getElementById('admin-pin-input').value.trim();
-            if (entered === storeSettings.adminPin) {
+            const inputPin = document.getElementById('admin-pin-input').value.trim();
+            const validPin = String(storeSettings.adminPin || '123456').trim();
+            if (inputPin === validPin) {
                 closeAdminPinModal();
                 openAdminModal();
             } else {
@@ -2399,20 +2314,25 @@
         }
 
         function openAdminModal() {
-            document.getElementById('admin-wa-number').value = storeSettings.waNumber;
-            document.getElementById('admin-dana-number').value = storeSettings.danaNumber;
-            document.getElementById('admin-dana-owner').value = storeSettings.danaOwner;
+            document.getElementById('admin-wa-number').value = storeSettings.waNumber || '';
+            document.getElementById('admin-dana-number').value = storeSettings.danaNumber || '';
+            document.getElementById('admin-dana-owner').value = storeSettings.danaOwner || '';
             document.getElementById('admin-dana-qr').value = storeSettings.danaQrUrl || '';
             document.getElementById('admin-gas-url').value = storeSettings.gasWebAppUrl || '';
 
             const prodSelect = document.getElementById('gen-product-id');
-            prodSelect.innerHTML = products.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
+            if (prodSelect) {
+                prodSelect.innerHTML = products.length > 0
+                    ? products.map(p => `<option value="${p.id}">${p.title}</option>`).join('')
+                    : `<option value="general">Paket Produk SSS EduTech</option>`;
+            }
 
-            renderAdminProductList();
+            renderAdminLicenseList();
             renderAdminVoucherList();
             renderAdminOrderList();
-            renderAdminLicenseList();
             renderAdminContributorList();
+            renderAdminProductList();
+
             document.getElementById('admin-modal').classList.remove('hidden');
             refreshIcons();
         }
@@ -2421,7 +2341,7 @@
         function saveAdminPin() {
             const newPin = document.getElementById('admin-new-pin').value.trim();
             if (newPin.length < 4) {
-                showToast('PIN minimal 4 karakter.');
+                showToast('PIN baru minimal 4 karakter.');
                 return;
             }
             storeSettings.adminPin = newPin;
@@ -2438,11 +2358,8 @@
             storeSettings.danaQrUrl = document.getElementById('admin-dana-qr').value.trim();
             storeSettings.gasWebAppUrl = document.getElementById('admin-gas-url').value.trim();
             saveSettingsToStorage();
+            pushToGoogleSheets({ action: 'saveSettings', settings: storeSettings });
             updateCartUI();
-            if (storeSettings.gasWebAppUrl) {
-                pushToGoogleSheets({ action: 'saveSettings', settings: storeSettings });
-                syncFromGoogleSheets(true);
-            }
             showToast('Pengaturan DANA, WhatsApp & Cloud berhasil disimpan!');
         }
 
@@ -2454,94 +2371,95 @@
             const driveLink = sanitizeDriveLink(document.getElementById('gen-drive-link').value);
 
             if (!ownerName || !email || !email.includes('@')) {
-                showToast('Isi Nama Pembeli dan Email Gmail yang valid terlebih dahulu.');
+                showToast('Isi Nama Pembeli & Email Gmail pembeli terlebih dahulu.');
                 return;
             }
 
-            const prod = products.find(p => p.id === prodId) || products[0];
-            const prefix = ownerName.replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 4).padEnd(4, 'X');
-            const randToken = Math.random().toString(36).substring(2, 6).toUpperCase();
-            const newKey = `SSS-${prefix}-${maxDevices}DEV-${randToken}`;
+            const prod = products.find(p => p.id === prodId);
+            const productTitle = prod ? prod.title : 'Paket Produk SSS EduTech';
+            const cleanPrefix = ownerName.replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 4) || 'GURU';
+            const randSuffix = Math.random().toString(36).substring(2, 6).toUpperCase();
+            const key = `SSS-${cleanPrefix}-${maxDevices}DEV-${randSuffix}`;
 
             const newLic = {
-                key: newKey,
-                orderId: activeProcessingOrderId || '',
+                key,
                 ownerName,
                 email,
-                productTitle: prod.title,
+                productTitle,
                 maxDevices,
-                registeredDevices: [],
                 driveLink,
-                issuedAt: new Date().toLocaleDateString('id-ID')
+                issuedAt: new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }),
+                orderId: activeProcessingOrderId || '',
+                registeredDevices: []
             };
 
             licenses.unshift(newLic);
-            activeProcessingOrderId = null;
             saveLicensesToStorage();
             pushToGoogleSheets({ action: 'addLicense', license: newLic });
+
+            activeProcessingOrderId = null;
+            document.getElementById('gen-buyer-name').value = '';
+            document.getElementById('gen-buyer-email').value = '';
+            document.getElementById('gen-drive-link').value = '';
+
             renderAdminLicenseList();
             renderAdminOrderList();
             refreshMemberUI();
-            copyTextFallback(newKey, `Kode Lisensi ${newKey} diterbitkan & disalin!`);
+            copyTextFallback(key, `Token ${key} diterbitkan & disalin!`);
         }
 
         function sendLicenseWhatsApp(ownerName, email, key, productTitle) {
-            const appUrl = window.location.origin + window.location.pathname;
-            const msg = `Terima kasih Kak *${ownerName}*, pembayaran telah kami verifikasi! 🙏%0A%0A` +
-                `Berikut akses lisensi resmi *SSS EduTech* Anda:%0A` +
-                `📦 *Produk:* ${productTitle}%0A` +
-                `📧 *Email Terdaftar:* ${email}%0A` +
-                `🔑 *Kode Token Lisensi:* *${key}*%0A%0A` +
-                `*Langkah Membuka Produk & Cetak Sertifikat:*%0A` +
-                `1. Buka aplikasi SSS EduTech: ${appUrl}%0A` +
-                `2. Pilih menu *Akun & Aktivasi*%0A` +
-                `3. Masukkan Email & Kode Token di atas, lalu klik *Verifikasi & Aktifkan Perangkat*%0A` +
-                `4. Klik *Akses / Unduh Produk* (pastikan login di Google Drive menggunakan email Gmail terdaftar di atas)%0A%0A` +
-                `Selamat mengajar! 🎓✨`;
-            window.open(`https://wa.me/?text=${msg}`, '_blank');
+            const waTarget = (storeSettings.waNumber || '6281234567890').replace(/\D/g, '');
+            const msg = [
+                `Terima kasih Kak *${ownerName}*, pembayaran Anda telah kami verifikasi! 🙏`,
+                ``,
+                `Berikut akses lisensi resmi *SSS EduTech* untuk produk *${productTitle}*:`,
+                `📧 *Email Terdaftar:* ${email}`,
+                `🔑 *Kode Token Lisensi:* *${key}*`,
+                ``,
+                `*Cara Membuka Produk & Cetak Sertifikat:*`,
+                `1. Buka web SSS EduTech: https://arkamumar75-debug.github.io/sss-edutech/`,
+                `2. Pilih menu *Akun & Aktivasi*`,
+                `3. Masukkan Email & Kode Token di atas lalu klik *Verifikasi & Aktifkan Perangkat*`,
+                `4. Klik *Akses / Unduh Produk* (pastikan Google Drive login menggunakan email terdaftar di atas).`,
+                ``,
+                `Selamat mengajar! 🎓✨`
+            ].join('\n');
+            window.open(`https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
         function renderAdminLicenseList() {
-            document.getElementById('license-log-count').textContent = licenses.length;
+            const countEl = document.getElementById('license-log-count');
+            if (countEl) countEl.textContent = licenses.length;
             const list = document.getElementById('admin-license-list');
-            list.innerHTML = licenses.map((l, idx) => `
-                <div class="p-2.5 bg-white rounded-xl border border-brand-200/70 text-xs flex items-center justify-between gap-2">
+            if (!list) return;
+            if (licenses.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada token lisensi yang diterbitkan.</p>`;
+                return;
+            }
+            list.innerHTML = licenses.map(l => `
+                <div class="p-2.5 bg-white rounded-xl border border-brand-200/80 text-xs flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <div class="flex items-center gap-1.5">
                             <span class="font-mono font-bold text-brand-700">${l.key}</span>
                             <span class="text-[10px] px-1.5 py-0.5 bg-slate-100 rounded text-slate-600">${(l.registeredDevices || []).length}/${l.maxDevices} dev</span>
                         </div>
                         <p class="font-semibold text-slate-800 truncate">${l.ownerName} (${l.email})</p>
-                        <p class="text-[10px] text-slate-500 truncate">${l.productTitle}</p>
+                        <p class="text-[11px] text-slate-500 truncate">${l.productTitle}</p>
                     </div>
                     <div class="flex items-center gap-1 shrink-0">
-                        <button type="button" onclick="sendLicenseWhatsApp('${String(l.ownerName).replace(/'/g, "\\'")}', '${l.email}', '${l.key}', '${String(l.productTitle).replace(/'/g, "\\'")}')" class="p-1.5 bg-emerald-50 text-emerald-700 rounded-lg hover:bg-emerald-100" title="Kirim Token via WA">
-                            <i data-lucide="send" class="w-3.5 h-3.5"></i>
-                        </button>
-                        <button type="button" onclick="copyTextFallback('${l.key}', 'Kode lisensi disalin!')" class="p-1.5 bg-brand-50 text-brand-700 rounded-lg hover:bg-brand-100" title="Salin Kode">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                        </button>
-                        ${idx > 0 ? `<button type="button" onclick="deleteLicense(${idx})" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>` : ''}
+                        <button type="button" onclick="copyTextFallback('${l.key}', 'Kode token disalin!')" class="px-2 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold">Salin</button>
+                        <button type="button" onclick="sendLicenseWhatsApp('${String(l.ownerName).replace(/'/g, "\\'")}', '${l.email}', '${l.key}', '${String(l.productTitle).replace(/'/g, "\\'")}')" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[11px] font-bold">Kirim WA</button>
                     </div>
                 </div>
             `).join('');
-            refreshIcons();
-        }
-
-        function deleteLicense(idx) {
-            licenses.splice(idx, 1);
-            saveLicensesToStorage();
-            renderAdminLicenseList();
-            renderAdminOrderList();
-            refreshMemberUI();
-            showToast('Riwayat lisensi dihapus.');
         }
 
         function addNewVoucher() {
-            const code = document.getElementById('admin-voucher-code').value.trim().toUpperCase();
-            const pct = Number(document.getElementById('admin-voucher-pct').value);
-            if (!code || pct < 1 || pct > 95) {
-                showToast('Masukkan kode voucher dan persentase diskon (1–95%).');
+            const code = (document.getElementById('admin-voucher-code')?.value || '').trim().toUpperCase();
+            const pct = Number(document.getElementById('admin-voucher-pct')?.value || 0);
+            if (!code || pct < 5 || pct > 90) {
+                showToast('Masukkan kode voucher dan diskon 5%–90%.');
                 return;
             }
             vouchers = vouchers.filter(v => v.code !== code);
@@ -2550,7 +2468,7 @@
             document.getElementById('admin-voucher-code').value = '';
             document.getElementById('admin-voucher-pct').value = '';
             renderAdminVoucherList();
-            showToast(`Voucher ${code} (${pct}%) ditambahkan!`);
+            showToast(`Voucher ${code} (${pct}%) berhasil ditambahkan!`);
         }
 
         function deleteVoucher(code) {
@@ -2561,10 +2479,15 @@
 
         function renderAdminVoucherList() {
             const list = document.getElementById('admin-voucher-list');
+            if (!list) return;
+            if (vouchers.length === 0) {
+                list.innerHTML = `<span class="text-xs text-slate-400 italic">Tidak ada voucher aktif.</span>`;
+                return;
+            }
             list.innerHTML = vouchers.map(v => `
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-xs font-mono font-bold text-amber-900">
-                    ${v.code} (-${v.discountPct}%)
-                    <button type="button" onclick="deleteVoucher('${v.code}')" class="text-rose-500 hover:text-rose-700">×</button>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-amber-300 text-xs font-mono font-bold text-amber-950">
+                    ${v.code} (${v.discountPct}%)
+                    <button type="button" onclick="deleteVoucher('${v.code}')" class="text-rose-500 hover:text-rose-700 font-sans">✕</button>
                 </span>
             `).join('');
         }
@@ -2590,150 +2513,161 @@
                 });
 
                 return `
-                <div class="p-2.5 bg-white rounded-xl border ${matchedLic ? 'border-emerald-300 bg-emerald-50/30' : 'border-amber-200'} text-xs flex items-center justify-between gap-2">
+                <div class="p-2.5 bg-white rounded-xl border ${matchedLic ? 'border-emerald-200' : 'border-amber-300 bg-amber-50/30'} text-xs flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <div class="flex flex-wrap items-center gap-1.5">
                             <span class="font-mono font-bold text-brand-700">${o.id}</span>
-                            <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">${o.paymentMethod}</span>
+                            <span class="text-[10px] text-slate-400">${o.date}</span>
                             ${matchedLic
-                                ? `<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">✓ Selesai (${matchedLic.key})</span>`
-                                : `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px] font-bold">⏳ Menunggu Token</span>`
+                                ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">✓ Selesai (${matchedLic.key})</span>`
+                                : `<span class="px-1.5 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-extrabold">⏳ Menunggu Token</span>`
                             }
                         </div>
-                        <p class="font-semibold text-slate-800 truncate mt-0.5">${o.buyerName} (${o.buyerEmail})</p>
-                        <p class="text-[10px] text-slate-500 truncate">${o.items.join(', ')}</p>
+                        <p class="font-semibold text-slate-800 truncate">${o.buyerName} (${o.buyerEmail})</p>
+                        <p class="text-[11px] text-slate-500 truncate">${Array.isArray(o.items) ? o.items.join(', ') : o.items} • <strong>${formatRupiah(o.total)}</strong></p>
                     </div>
-                    <div class="text-right shrink-0 flex flex-col items-end gap-1">
-                        <span class="font-display font-extrabold text-emerald-700">${formatRupiah(o.total)}</span>
-                        <div class="flex items-center gap-1">
-                            ${matchedLic
-                                ? `<button type="button" onclick="sendLicenseWhatsApp('${String(o.buyerName).replace(/'/g, "\\'")}', '${o.buyerEmail}', '${matchedLic.key}', '${String(matchedLic.productTitle).replace(/'/g, "\\'")}')" class="px-2 py-0.5 bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold rounded-md">Kirim WA</button>
-                                   <button type="button" onclick="copyTextFallback('${matchedLic.key}', 'Token ${matchedLic.key} disalin!')" class="px-2 py-0.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-bold rounded-md">Salin</button>`
-                                : `<button type="button" onclick="quickFillLicenseFromOrder(${idx})" class="px-2 py-0.5 bg-brand-600 hover:bg-brand-700 text-white text-[10px] font-bold rounded-md">Proses</button>`
-                            }
-                        </div>
+                    <div class="flex items-center gap-1 shrink-0">
+                        ${matchedLic
+                            ? `<button type="button" onclick="sendLicenseWhatsApp('${String(matchedLic.ownerName).replace(/'/g, "\\'")}', '${matchedLic.email}', '${matchedLic.key}', '${String(matchedLic.productTitle).replace(/'/g, "\\'")}')" class="px-2.5 py-1 bg-emerald-600 text-white rounded-lg text-[11px] font-bold hover:bg-emerald-700">Kirim WA</button>`
+                            : `<button type="button" onclick="prefillLicenseFromOrder(${idx})" class="px-2.5 py-1 bg-amber-500 text-[#02332f] rounded-lg text-[11px] font-extrabold hover:bg-amber-600">Proses</button>`
+                        }
                     </div>
                 </div>`;
             }).join('');
         }
 
-        function quickFillLicenseFromOrder(idx) {
+        function prefillLicenseFromOrder(idx) {
             const o = orders[idx];
             if (!o) return;
             activeProcessingOrderId = o.id;
             document.getElementById('gen-buyer-name').value = o.buyerName;
             document.getElementById('gen-buyer-email').value = o.buyerEmail;
-            const prodSelect = document.getElementById('gen-product-id');
-            if (prodSelect && Array.isArray(o.items) && o.items.length > 0) {
-                const firstItem = String(o.items[0]).toLowerCase();
-                const matchedProd = products.find(p => p.title.toLowerCase().includes(firstItem) || firstItem.includes(p.title.toLowerCase()));
-                if (matchedProd) prodSelect.value = matchedProd.id;
+            if (Array.isArray(o.items) && o.items.length > 0) {
+                const targetTitle = String(o.items[0]).trim().toLowerCase();
+                const matchedProd = products.find(p => String(p.title || '').trim().toLowerCase() === targetTitle);
+                if (matchedProd) {
+                    document.getElementById('gen-product-id').value = matchedProd.id;
+                }
             }
-            document.getElementById('gen-buyer-name').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            showToast(`Data ${o.buyerName} & produk disalin ke form lisensi (#3)!`);
+            document.getElementById('gen-drive-link').focus();
+            showToast(`Data order ${o.id} disiapkan. Tempel link Drive lalu klik Terbitkan!`);
         }
 
         function clearOrderHistory() {
             orders = [];
             saveOrdersToStorage();
             renderAdminOrderList();
-            showToast('Riwayat transaksi lokal dibersihkan.');
+            showToast('Riwayat checkout lokal dibersihkan.');
         }
 
-        function renderAdminContributorList() {
-            document.getElementById('admin-contrib-count').textContent = contributorSubmissions.length;
-            const list = document.getElementById('admin-contrib-list');
-            if (contributorSubmissions.length === 0) {
-                list.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada pengajuan karya dari mitra kontributor.</p>`;
-                return;
-            }
-            list.innerHTML = contributorSubmissions.map((sub, idx) => {
-                const matchedProd = products.find(p => p.contributorId === sub.id);
-                const soldCount = matchedProd ? matchedProd.sold : (sub.salesCount || 0);
-                const authorRoyalty = Math.round(sub.price * soldCount * 0.8);
-                const platformFee = Math.round(sub.price * soldCount * 0.2);
-
-                return `
-                <div class="p-3 bg-white rounded-xl border border-purple-200/80 text-xs space-y-1.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-bold text-slate-900 truncate">${sub.title}</span>
-                        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${sub.status === 'Disetujui' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${sub.status}</span>
-                    </div>
-                    <p class="text-[11px] text-slate-600">Kreator: <strong>${sub.authorName}</strong> (${sub.authorWa}) • Harga: <strong>${formatRupiah(sub.price)}</strong></p>
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-[11px]">
-                        <span class="text-emerald-700 font-bold">Royalti Kreator (80%): ${formatRupiah(authorRoyalty)} (${soldCount}x)</span>
-                        <span class="text-slate-500">Platform (20%): ${formatRupiah(platformFee)}</span>
-                    </div>
-                    <div class="flex items-center justify-end gap-1.5 pt-1">
-                        <a href="${sub.driveLink}" target="_blank" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-semibold">Cek File</a>
-                        ${sub.status !== 'Disetujui' ? `<button type="button" onclick="approveContributorProduct(${idx})" class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold">Setujui & Tayangkan</button>` : ''}
-                    </div>
-                </div>`;
-            }).join('');
-        }
-
-        function approveContributorProduct(idx) {
-            const sub = contributorSubmissions[idx];
-            if (!sub) return;
-            sub.status = 'Disetujui';
-            saveContributorsToStorage();
-
-            const newProd = {
-                id: 'prod-' + sub.id.toLowerCase(),
-                contributorId: sub.id,
-                title: sub.title,
-                category: sub.category,
-                level: sub.level,
-                price: sub.price,
-                rating: 5.0,
-                sold: 0,
-                format: 'Karya Mitra Terkurasi (Digital)',
-                image: `https://placehold.co/600x400/045D56/FFD000?text=${encodeURIComponent(sub.title.slice(0, 22))}`,
-                description: `${sub.description} (Karya Mitra Kontributor: ${sub.authorName})`,
-                features: [`Karya Resmi ${sub.authorName}`, 'Terkurasi oleh Tim SSS EduTech', 'Mendukung Pembelajaran Interaktif', 'Lisensi Resmi 1–3 Perangkat']
-            };
-            products.unshift(newProd);
-            saveProducts();
-            pushToGoogleSheets({ action: 'addProduct', product: newProd });
-            renderProducts();
-            renderAdminProductList();
-            renderAdminContributorList();
-            showToast(`Karya "${sub.title}" disetujui & tayang di katalog!`);
-        }
-
+        // --- 9B. BACKUP & RESTORE TOKO ---
         function exportStoreBackup() {
-            const backupPayload = { exportedAt: new Date().toISOString(), storeSettings, products, vouchers, orders, licenses, contributorSubmissions };
-            const blob = new Blob([JSON.stringify(backupPayload, null, 2)], { type: 'application/json' });
+            const backup = {
+                version: 'SSS-EduTech-2.0',
+                exportedAt: new Date().toISOString(),
+                settings: storeSettings,
+                products,
+                vouchers,
+                orders,
+                licenses,
+                contributors: contributorSubmissions
+            };
+            const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `backup-sss-edutech-${new Date().toISOString().slice(0, 10)}.json`;
+            a.download = `Backup-SSSEduTech-${new Date().toISOString().slice(0, 10)}.json`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('File backup JSON berhasil diunduh!');
         }
 
-        function importStoreBackup(event) {
-            const file = event.target.files[0];
+        function importStoreBackup(e) {
+            const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(e) {
+            reader.onload = function (evt) {
                 try {
-                    const data = JSON.parse(e.target.result);
-                    if (data.storeSettings) { storeSettings = { ...DEFAULT_SETTINGS, ...data.storeSettings }; saveSettingsToStorage(); }
+                    const data = JSON.parse(evt.target.result);
+                    if (data.settings) { storeSettings = { ...DEFAULT_SETTINGS, ...data.settings }; saveSettingsToStorage(); }
                     if (Array.isArray(data.products)) { products = data.products; saveProducts(); }
                     if (Array.isArray(data.vouchers)) { vouchers = data.vouchers; saveVouchersToStorage(); }
                     if (Array.isArray(data.orders)) { orders = data.orders; saveOrdersToStorage(); }
                     if (Array.isArray(data.licenses)) { licenses = data.licenses; saveLicensesToStorage(); }
-                    if (Array.isArray(data.contributorSubmissions)) { contributorSubmissions = data.contributorSubmissions; saveContributorsToStorage(); }
+                    if (Array.isArray(data.contributors)) { contributorSubmissions = data.contributors; saveContributorsToStorage(); }
                     renderProducts();
                     openAdminModal();
-                    showToast('Data toko berhasil dipulihkan!');
+                    showToast('Data toko berhasil dipulihkan dari file backup!');
                 } catch (err) {
-                    showToast('File backup tidak valid.');
+                    showToast('Format file backup tidak valid.');
                 }
             };
             reader.readAsText(file);
+        }
+
+        // --- 9C. KURASI MITRA KONTRIBUTOR ---
+        function renderAdminContributorList() {
+            document.getElementById('admin-contrib-count').textContent = contributorSubmissions.length;
+            const list = document.getElementById('admin-contrib-list');
+            if (contributorSubmissions.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-400 italic">Belum ada pengajuan karya dari Mitra Kontributor.</p>`;
+                return;
+            }
+            list.innerHTML = contributorSubmissions.map((c, idx) => {
+                const creatorRoyalty = Math.round(c.price * 0.8);
+                return `
+                <div class="p-3 bg-white rounded-xl border border-purple-200 text-xs space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-purple-900">${c.title}</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold ${c.status === 'Disetujui & Tayang' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">${c.status}</span>
+                    </div>
+                    <p class="text-slate-600">Kreator: <strong>${c.authorName}</strong> (WA: ${c.authorWa}) • ${c.category} (${c.level})</p>
+                    <p class="text-[11px] text-slate-500">Harga: <strong>${formatRupiah(c.price)}</strong> • Hak Kreator (80%): <strong class="text-emerald-600">${formatRupiah(creatorRoyalty)}/sale</strong></p>
+                    <div class="pt-1 flex items-center justify-between gap-2">
+                        <a href="${c.driveLink}" target="_blank" class="text-brand-600 font-semibold hover:underline flex items-center gap-1"><i data-lucide="external-link" class="w-3 h-3"></i> Cek Karya</a>
+                        <div class="flex gap-1.5">
+                            ${c.status !== 'Disetujui & Tayang' ? `<button type="button" onclick="approveContributorProduct(${idx})" class="px-2.5 py-1 bg-emerald-600 text-white font-bold rounded-lg hover:bg-emerald-700">Setujui & Tayangkan</button>` : ''}
+                            <button type="button" onclick="deleteContributorSubmission(${idx})" class="px-2 py-1 text-rose-600 hover:bg-rose-50 rounded-lg font-semibold">Hapus</button>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+            refreshIcons();
+        }
+
+        function approveContributorProduct(idx) {
+            const sub = contributorSubmissions[idx];
+            if (!sub) return;
+            sub.status = 'Disetujui & Tayang';
+            saveContributorsToStorage();
+
+            const approvedProd = {
+                id: 'mitra-prod-' + Date.now(),
+                title: `${sub.title} (Karya ${sub.authorName})`,
+                category: sub.category,
+                level: sub.level,
+                price: sub.price,
+                isFreeSample: false,
+                rating: 5.0,
+                sold: 1,
+                format: 'Karya Mitra Terkurasi',
+                image: `https://placehold.co/600x400/045D56/FFD000?text=${encodeURIComponent(sub.title.slice(0, 20))}`,
+                description: sub.description,
+                features: [`Karya Resmi Mitra: ${sub.authorName}`, 'Telah Dikurasi Tim SSS EduTech', 'Lisensi Resmi 1–3 Perangkat']
+            };
+            products.unshift(approvedProd);
+            saveProducts();
+            pushToGoogleSheets({ action: 'addProduct', product: approvedProd });
+            renderProducts();
+            renderAdminProductList();
+            renderAdminContributorList();
+            showToast('Karya mitra disetujui dan otomatis tayang di Katalog!');
+        }
+
+        function deleteContributorSubmission(idx) {
+            contributorSubmissions.splice(idx, 1);
+            saveContributorsToStorage();
+            renderAdminContributorList();
         }
 
         function handleAddProduct(e) {
@@ -2743,6 +2677,8 @@
             const level = document.getElementById('new-level').value;
             const price = Number(document.getElementById('new-price').value);
             const format = document.getElementById('new-format').value.trim() || 'Digital File';
+            const customImg = document.getElementById('new-image').value.trim();
+            const sampleUrlRaw = document.getElementById('new-sample-url').value.trim();
             const desc = document.getElementById('new-desc').value.trim();
 
             const newProd = {
@@ -2752,10 +2688,11 @@
                 level,
                 price,
                 isFreeSample: price === 0,
+                sampleUrl: sampleUrlRaw ? sanitizeDriveLink(sampleUrlRaw) : 'https://drive.google.com',
                 rating: 5.0,
-                sold: 1,
+                sold: 0,
                 format,
-                image: `https://placehold.co/600x400/045D56/FFD000?text=${encodeURIComponent(title.slice(0, 22))}`,
+                image: customImg || `https://placehold.co/600x400/045D56/FFD000?text=${encodeURIComponent(title.slice(0, 22))}`,
                 description: desc,
                 features: ['Konten Kurikulum Merdeka Terbaru', 'Siap Pakai di Kelas & Daring', 'Gratis Panduan Penggunaan', 'Dukungan Teknis SSS EduTech']
             };
@@ -2765,8 +2702,94 @@
             pushToGoogleSheets({ action: 'addProduct', product: newProd });
             renderProducts();
             renderAdminProductList();
+            const prodSelect = document.getElementById('gen-product-id');
+            if (prodSelect) {
+                prodSelect.innerHTML = products.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
+            }
             e.target.reset();
             showToast('Produk baru berhasil ditambahkan ke katalog!');
+        }
+
+        function startEditProduct(id) {
+            const p = products.find(item => item.id === id);
+            if (!p) return;
+            document.getElementById('edit-prod-id').value = p.id;
+            document.getElementById('edit-title').value = p.title || '';
+            document.getElementById('edit-category').value = p.category || 'MPI';
+            document.getElementById('edit-level').value = p.level || 'SD / MI';
+            document.getElementById('edit-price').value = Number(p.price) || 0;
+            document.getElementById('edit-format').value = p.format || '';
+            document.getElementById('edit-image').value = (p.image && !p.image.includes('placehold.co')) ? p.image : (p.image || '');
+            document.getElementById('edit-sample-url').value = p.sampleUrl || '';
+            document.getElementById('edit-desc').value = p.description || '';
+
+            const form = document.getElementById('edit-product-form');
+            form.classList.remove('hidden');
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            refreshIcons();
+        }
+
+        function cancelEditProduct() {
+            const form = document.getElementById('edit-product-form');
+            if (form) form.classList.add('hidden');
+        }
+
+        function handleUpdateProduct(e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-prod-id').value;
+            const idx = products.findIndex(item => item.id === id);
+            if (idx === -1) return;
+
+            const title = document.getElementById('edit-title').value.trim();
+            const category = document.getElementById('edit-category').value;
+            const level = document.getElementById('edit-level').value;
+            const price = Number(document.getElementById('edit-price').value);
+            const format = document.getElementById('edit-format').value.trim() || 'Digital File';
+            const customImg = document.getElementById('edit-image').value.trim();
+            const sampleUrlRaw = document.getElementById('edit-sample-url').value.trim();
+            const desc = document.getElementById('edit-desc').value.trim();
+
+            const updatedProd = {
+                ...products[idx],
+                title,
+                category,
+                level,
+                price,
+                isFreeSample: price === 0,
+                sampleUrl: sampleUrlRaw ? sanitizeDriveLink(sampleUrlRaw) : (products[idx].sampleUrl || 'https://drive.google.com'),
+                format,
+                image: customImg || `https://placehold.co/600x400/045D56/FFD000?text=${encodeURIComponent(title.slice(0, 22))}`,
+                description: desc
+            };
+
+            products[idx] = updatedProd;
+            saveProducts();
+            pushToGoogleSheets({ action: 'updateProduct', product: updatedProd });
+            renderProducts();
+            renderAdminProductList();
+            const prodSelect = document.getElementById('gen-product-id');
+            if (prodSelect) {
+                prodSelect.innerHTML = products.map(p => `<option value="${p.id}">${p.title}</option>`).join('');
+            }
+            cancelEditProduct();
+            showToast('Perubahan produk berhasil disimpan!');
+        }
+
+        function confirmDeleteProductBtn(btn, id) {
+            if (btn.dataset.confirmed === 'true') {
+                deleteProduct(id);
+            } else {
+                btn.dataset.confirmed = 'true';
+                btn.textContent = 'Yakin Hapus?';
+                btn.className = 'px-2.5 py-1 bg-rose-600 text-white rounded-lg font-bold shrink-0';
+                setTimeout(() => {
+                    if (btn && btn.parentNode) {
+                        btn.dataset.confirmed = 'false';
+                        btn.textContent = 'Hapus';
+                        btn.className = 'px-2.5 py-1 text-rose-600 hover:bg-rose-50 rounded-lg font-semibold shrink-0';
+                    }
+                }, 3500);
+            }
         }
 
         function deleteProduct(id) {
@@ -2782,23 +2805,35 @@
             showToast('Produk dihapus dari katalog.');
         }
 
-        function resetDefaultProducts() {
-            products = [...DEFAULT_PRODUCTS];
+        function clearAllCatalogProducts() {
+            products = [];
             saveProducts();
             renderProducts();
             renderAdminProductList();
-            showToast('Katalog dikembalikan ke produk awal.');
+            showToast('Katalog lokal berhasil dikosongkan.');
         }
 
         function renderAdminProductList() {
+            const countEl = document.getElementById('admin-product-count');
+            if (countEl) countEl.textContent = products.length;
             const list = document.getElementById('admin-product-list');
+            if (products.length === 0) {
+                list.innerHTML = `<div class="p-4 bg-white text-center text-xs text-slate-400 italic">Belum ada produk aktif. Tambahkan produk melalui formulir #7 di atas.</div>`;
+                return;
+            }
             list.innerHTML = products.map(p => `
-                <div class="p-3 bg-white flex items-center justify-between gap-3 text-xs">
-                    <div class="min-w-0">
-                        <p class="font-bold text-slate-900 truncate">${p.title}</p>
-                        <p class="text-slate-500">${p.category} • ${p.level} • ${formatRupiah(p.price)}</p>
+                <div class="p-3 bg-white flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <img src="${p.image || 'https://placehold.co/120x80/045D56/FFD000?text=SSS'}" onerror="this.src='https://placehold.co/120x80/045D56/FFD000?text=SSS'" class="w-11 h-8 rounded-lg object-cover border border-slate-200 shrink-0">
+                        <div class="min-w-0">
+                            <p class="font-bold text-slate-900 truncate">${p.title}</p>
+                            <p class="text-slate-500">${p.category} • ${p.level} • ${formatRupiah(p.price)}</p>
+                        </div>
                     </div>
-                    <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 text-rose-600 hover:bg-rose-50 rounded-lg font-semibold shrink-0">Hapus</button>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="startEditProduct('${p.id}')" class="px-2.5 py-1 bg-amber-50 text-amber-800 hover:bg-amber-100 border border-amber-200 rounded-lg font-bold">Edit</button>
+                        <button type="button" onclick="confirmDeleteProductBtn(this, '${p.id}')" class="px-2.5 py-1 text-rose-600 hover:bg-rose-50 rounded-lg font-semibold">Hapus</button>
+                    </div>
                 </div>
             `).join('');
         }
